@@ -1,0 +1,405 @@
+<!doctype html>
+<!-- Built by _examples/div/build.py from _examples/div/page.html: edit that file, not projects/div/index.html.
+     Every template and result below is inserted from _examples/div/templates and the output of render.php. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Div: turn models into any text | Divengine</title>
+    <meta
+      name="description"
+      content="Div is an open-source template engine and code generator for PHP. It merges models with templates to write source code, configuration, documentation or HTML, in the syntax you choose."
+    />
+    <meta property="og:title" content="Div: turn models into any text" />
+    <meta
+      property="og:description"
+      content="A template engine and code generator for PHP: one model, many outputs, in the syntax you choose."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/div/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#try">Try it</a>
+          <a href="#dialects">Dialects</a>
+          <a href="#install">Install</a>
+          <a href="../../#projects">All projects</a>
+        </nav>
+        <a
+          class="button button-ghost"
+          href="https://github.com/divengine/div"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+      </header>
+
+      <main id="main">
+        <!-- Hero: the promise, and one model lighting up several outputs -->
+        <section class="pl-hero" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Div {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Turn models into <span class="hero-mark">any text</span></h1>
+            <p class="lead">
+              Div is a template engine and code generator. It merges your data
+              with templates to write source code, configuration, documentation
+              or HTML. Write the rules once, and let Div write the repetitive
+              part. In PHP, developed since 2011.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#try">Try the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/div/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/div" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; composer require divengine/div</p>
+          </div>
+          <div class="pl-fan" data-play data-reveal role="img" aria-label="One model, product.json, becomes a PHP class, an SQL table, a TypeScript interface, a Markdown page and an HTML form">
+            <figure class="pl-code">
+              <figcaption>Model <span>product.json</span></figcaption>
+<pre>{{model}}</pre>
+            </figure>
+            <div class="pl-flow-arrow a1" aria-hidden="true"><i></i></div>
+            <div class="pl-fan-outs" aria-hidden="true">
+              <div class="pl-fan-out" style="--n: 0">Product.php <span>PHP class</span></div>
+              <div class="pl-fan-out" style="--n: 1">products.sql <span>SQL table</span></div>
+              <div class="pl-fan-out" style="--n: 2">product.ts <span>TypeScript</span></div>
+              <div class="pl-fan-out" style="--n: 3">product.md <span>documentation</span></div>
+              <div class="pl-fan-out" style="--n: 4">product-form.html <span>HTML form</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Explorer: the model, a target chosen with tabs, its template and its real result -->
+        <section class="pl-section" id="try" aria-labelledby="try-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Try it</p>
+            <h2 id="try-title">One model, many outputs</h2>
+            <p>
+              Choose an output. Each one is a small template over the same
+              model. The results are not mock-ups: Div {{version}} produced
+              every one of them.
+            </p>
+          </div>
+          <div class="pl-explorer" data-reveal>
+            <figure class="pl-code">
+              <figcaption>Model <span>product.json</span></figcaption>
+<pre>{{model}}</pre>
+            </figure>
+            <div>
+              <div class="pl-tablist" role="tablist" aria-label="Choose an output">
+                <button class="pl-tab" role="tab" type="button" id="t-php" aria-controls="p-php" aria-selected="true">PHP class</button>
+                <button class="pl-tab" role="tab" type="button" id="t-sql" aria-controls="p-sql" aria-selected="false">SQL table</button>
+                <button class="pl-tab" role="tab" type="button" id="t-ts" aria-controls="p-ts" aria-selected="false">TypeScript</button>
+                <button class="pl-tab" role="tab" type="button" id="t-md" aria-controls="p-md" aria-selected="false">Markdown</button>
+                <button class="pl-tab" role="tab" type="button" id="t-html" aria-controls="p-html" aria-selected="false">HTML form</button>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-php" aria-labelledby="t-php">
+                <p class="pl-panel-title">PHP class</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Template <span>php.tpl</span></figcaption><pre>{{tpl:php}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>Product.php</span></figcaption><pre>{{out:php}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-sql" aria-labelledby="t-sql">
+                <p class="pl-panel-title">SQL table</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Template <span>sql.tpl</span></figcaption><pre>{{tpl:sql}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>products.sql</span></figcaption><pre>{{out:sql}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-ts" aria-labelledby="t-ts">
+                <p class="pl-panel-title">TypeScript</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Template <span>ts.tpl</span></figcaption><pre>{{tpl:ts}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.ts</span></figcaption><pre>{{out:ts}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-md" aria-labelledby="t-md">
+                <p class="pl-panel-title">Markdown</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Template <span>md.tpl</span></figcaption><pre>{{tpl:md}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.md</span></figcaption><pre>{{out:md}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-html" aria-labelledby="t-html">
+                <p class="pl-panel-title">HTML form</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Template <span>html.tpl</span></figcaption><pre>{{tpl:html}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product-form.html</span></figcaption><pre>{{out:html}}</pre></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Until nothing changes: a stepper through the passes of a template that writes a loop -->
+        <section class="pl-section" aria-labelledby="passes-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">How Div works</p>
+              <h2 id="passes-title">It keeps going until nothing changes</h2>
+              <p>
+                Most template engines read a template once, from top to
+                bottom. Div makes pass after pass over the whole template, and
+                stops when a pass changes nothing.
+              </p>
+              <p>
+                So one pass can write template code that the next pass
+                resolves: templates that write templates. Here, the first pass
+                turns <span class="pl-kbd">{$list}</span> into the name of a
+                list, and the next pass loops over that list.
+              </p>
+            </div>
+            <div class="pl-stepper" data-stepper data-reveal>
+              <div class="pl-stepper-nav">
+                <button class="slide-button" type="button" data-step-prev>Previous</button>
+                <ol class="pl-tablist" role="tablist" aria-label="Passes">
+                  <li><button class="pl-tab" role="tab" type="button" id="t-s0" aria-controls="p-s0" aria-selected="true">Template</button></li>
+                  <li><button class="pl-tab" role="tab" type="button" id="t-s1" aria-controls="p-s1" aria-selected="false">After pass 1</button></li>
+                  <li><button class="pl-tab" role="tab" type="button" id="t-s2" aria-controls="p-s2" aria-selected="false">Result</button></li>
+                </ol>
+                <button class="slide-button" type="button" data-step-next>Next</button>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-s0" aria-labelledby="t-s0" data-step>
+                <p class="pl-panel-title">Template</p>
+                <figure class="pl-code"><figcaption>Template <span>list.tpl, with list = "fruits"</span></figcaption><pre>{{tpl:meta}}</pre></figure>
+                <p class="pl-stepper-note">The loop's name is itself a variable: <span class="pl-kbd">${$list}</span>.</p>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-s1" aria-labelledby="t-s1" data-step>
+                <p class="pl-panel-title">After pass 1</p>
+                <figure class="pl-code"><figcaption>After pass 1 <span>new template code</span></figcaption><pre>{{out:meta-pass1}}</pre></figure>
+                <p class="pl-stepper-note">The first pass wrote a loop over <span class="pl-kbd">$fruits</span>. It is ordinary Div again, so the next pass can resolve it.</p>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-s2" aria-labelledby="t-s2" data-step>
+                <p class="pl-panel-title">Result</p>
+                <figure class="pl-code pl-code--out"><figcaption>Result <span>with fruits = apple, pear, plum</span></figcaption><pre>{{out:meta}}</pre></figure>
+                <p class="pl-stepper-note">Another pass would change nothing, so Div stops. It also stops at a safety limit, so a template can never loop forever.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dialects: the same output from two syntaxes -->
+        <section class="pl-section" id="dialects" aria-labelledby="dialects-title">
+          <div class="pl-split pl-split--flip">
+            <div data-reveal>
+              <p class="eyebrow">Dialects</p>
+              <h2 id="dialects-title">Write templates in the syntax you prefer</h2>
+              <p>
+                A dialect is a small JSON file that renames Div's tags. A
+                template names its dialect with
+                <span class="pl-kbd">@_DIALECT</span>, so templates in
+                different dialects can work together in one project. Div
+                translates each dialect to its own syntax before it starts, so
+                the engine behaves the same whatever the syntax.
+              </p>
+              <ul class="pl-points">
+                <li>Make templates look like Twig, Smarty or your team's own convention.</li>
+                <li>Keep a template valid in the format it produces, such as XML.</li>
+                <li>Build a dialect step by step with <a href="https://dialector.divengine.org" target="_blank" rel="noopener">Dialector</a>, or in divide (Tools &gt; Dialector).</li>
+              </ul>
+            </div>
+            <div data-reveal>
+              <div class="pl-tablist" role="tablist" aria-label="Choose a syntax">
+                <button class="pl-tab" role="tab" type="button" id="t-canon" aria-controls="p-canon" aria-selected="true">Div's syntax</button>
+                <button class="pl-tab" role="tab" type="button" id="t-twig" aria-controls="p-twig" aria-selected="false">A Twig-like dialect</button>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-canon" aria-labelledby="t-canon">
+                <p class="pl-panel-title">Div's syntax</p>
+                <div class="pl-compare">
+                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre>{{tpl:canon}}</pre></figure>
+                  <div class="pl-flow-arrow" aria-hidden="true"></div>
+                  <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:canon}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-twig" aria-labelledby="t-twig">
+                <p class="pl-panel-title">A Twig-like dialect</p>
+                <div class="pl-compare">
+                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre>{{tpl:twig}}</pre></figure>
+                  <div class="pl-flow-arrow" aria-hidden="true"></div>
+                  <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:twig}}</pre></figure>
+                </div>
+                <figure class="pl-code" style="margin-top: 16px"><figcaption>Dialect <span>twig.dialect</span></figcaption><pre>{{file:templates/twig.dialect}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mechanisms -->
+        <section class="pl-section" aria-labelledby="mech-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">More than replacements</p>
+            <h2 id="mech-title">The tools a generator needs</h2>
+            <p>Each pair shows a template and what Div {{version}} made of it.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Conditions</h3>
+              <p>A real expression decides which part stays. Here with <span class="pl-kbd">stock = 3</span>, and with <span class="pl-kbd">stock = 0</span> the result is <span class="pl-kbd">{{out:cond0}}</span>.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:cond}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:cond}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Formulas and formats</h3>
+              <p>Arithmetic and number formats inside the template, with a safe list of PHP functions.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:formula}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:formula}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Includes</h3>
+              <p>Templates made of other templates, such as a shared header. Templates can also inherit from each other.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>Template <span>and parts/header.tpl</span></figcaption><pre>{{tpl:include}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:include}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Text Div must not touch</h3>
+              <p>An <span class="pl-kbd">{ignore}</span> block keeps code that looks like Div, such as PHP's own <span class="pl-kbd">{$name}</span>.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:ignore}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:ignore}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Three operations -->
+        <section class="pl-section" aria-labelledby="ops-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Three operations</p>
+            <h2 id="ops-title">Compile, transform, compose</h2>
+            <p>Everything Div does is one of three operations, and you can combine them freely.</p>
+          </div>
+          <div class="pl-ops">
+            <div class="pl-op" data-reveal>
+              <b>model + template &rarr; text</b>
+              <h3>Compile</h3>
+              <p>Merge a template with a model and produce the output: code, configuration, a page.</p>
+            </div>
+            <div class="pl-op" data-reveal>
+              <b>model + template &rarr; model</b>
+              <h3>Transform</h3>
+              <p>Produce a new model, by compiling to JSON, to feed the next step.</p>
+            </div>
+            <div class="pl-op" data-reveal>
+              <b>results &rarr; deliverable</b>
+              <h3>Compose</h3>
+              <p>Combine the results of several runs into one deliverable.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- The ecosystem: divide, Dialector, Runner -->
+        <section class="pl-section" aria-labelledby="eco-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">The ecosystem</p>
+              <h2 id="eco-title">Develop Div templates in divide</h2>
+              <p>
+                <a href="../divide/">divide</a> is the IDE built for Div. It
+                reads each template's dialect, checks templates as you type,
+                completes variables from your real data, renders with the real
+                engine, and replays the passes Div made with its render trace.
+              </p>
+              <ul class="pl-points">
+                <li><a href="https://dialector.divengine.org" target="_blank" rel="noopener">Dialector</a> builds your own dialect, section by section.</li>
+                <li><a href="https://github.com/divengine/runner" target="_blank" rel="noopener">Runner</a> runs the steps of a generator as a Flow.</li>
+                <li><a href="../turboframe/">TurboFrame</a> is the framework divide is built on.</li>
+              </ul>
+              <div class="hero-actions">
+                <a class="button button-primary" href="../divide/">Discover divide</a>
+              </div>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/divide/hero.png" alt="divide: a Div template in the editor and its rendered output side by side" width="1848" height="929" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Install -->
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Two steps to your first output</h2>
+            <p>PHP 8.0 or newer and Composer.</p>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Add Div</h3>
+              <p>In your project's folder.</p>
+              <pre>composer require divengine/div</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Render a template</h3>
+              <p>A template file and its data.</p>
+              <pre>&lt;?php
+require 'vendor/autoload.php';
+
+use divengine\div;
+
+echo new div('product.tpl', $model);</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>Or start in divide</h3>
+              <p>Its Tools &gt; Composer packages adds Div to a project, and its help includes Div's documentation.</p>
+              <pre>divide ~/my-generator</pre>
+            </div>
+          </div>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/div/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://github.com/divengine/help-div-es/wiki" target="_blank" rel="noopener" hreflang="es">Documentaci&oacute;n en espa&ntilde;ol</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/div" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/div/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/div" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Div is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../../#projects">All projects</a>
+          <a href="https://github.com/divengine/div" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

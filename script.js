@@ -282,3 +282,53 @@ if (motionToggle) {
     visual.classList.toggle("is-paused", paused);
   });
 }
+
+// Tabs (role=tablist): a click or the arrow keys choose a panel. Without JavaScript every panel is shown.
+document.querySelectorAll("[role='tablist']").forEach((list) => {
+  const tabs = Array.from(list.querySelectorAll("[role='tab']"));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const choose = (index, focus) => {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    if (focus) {
+      tabs[index].focus();
+    }
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => choose(i, false));
+    tab.addEventListener("keydown", (event) => {
+      const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (event.key in moves) {
+        event.preventDefault();
+        choose((i + moves[event.key] + tabs.length) % tabs.length, true);
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        choose(event.key === "Home" ? 0 : tabs.length - 1, true);
+      }
+    });
+  });
+  choose(Math.max(0, tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true")), false);
+});
+
+// Steppers: Previous and Next move through the states; the note under them says what changed.
+document.querySelectorAll("[data-stepper]").forEach((stepper) => {
+  const steps = Array.from(stepper.querySelectorAll("[data-step]"));
+  const tabs = Array.from(stepper.querySelectorAll("[role='tab']"));
+  const prev = stepper.querySelector("[data-step-prev]");
+  const next = stepper.querySelector("[data-step-next]");
+  const current = () => tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+  const move = (index) => tabs[Math.max(0, Math.min(steps.length - 1, index))].click();
+  prev?.addEventListener("click", () => move(current() - 1));
+  next?.addEventListener("click", () => move(current() + 1));
+  const update = () => {
+    const i = current();
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= steps.length - 1;
+  };
+  tabs.forEach((tab) => tab.addEventListener("click", () => setTimeout(update)));
+  update();
+});

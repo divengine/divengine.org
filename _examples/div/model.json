@@ -1,0 +1,21 @@
+{
+  "entity": "Product",
+  "table": "products",
+  "fields": [
+    {
+      "name": "id",
+      "type": "int",
+      "sql": "INTEGER PRIMARY KEY"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "sql": "VARCHAR(80) NOT NULL"
+    },
+    {
+      "name": "price",
+      "type": "float",
+      "sql": "DECIMAL(10,2) NOT NULL"
+    }
+  ]
+}

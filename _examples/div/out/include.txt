@@ -1,0 +1,3 @@
+<header>Shop</header>
+
+<p>Fresh today.</p>

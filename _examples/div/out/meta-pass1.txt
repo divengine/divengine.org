@@ -1,0 +1,2 @@
+[$fruits] item =>
+- {$item}[/$fruits]

@@ -1,0 +1,11 @@
+<form class="product">
+  <label>Id
+    <input name="id" type="number">
+  </label>
+  <label>Name
+    <input name="name" type="text">
+  </label>
+  <label>Price
+    <input name="price" type="number">
+  </label>
+</form>

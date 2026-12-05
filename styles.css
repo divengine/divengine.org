@@ -1379,3 +1379,9 @@ html:not(.js) .hv-pause {
 .is-paused * {
   animation-play-state: paused !important;
 }
+
+/* Without JavaScript there is no Pause button, so the floating screenshots stay still. */
+html:not(.js) .hv-frame,
+html:not(.js) .hv-card {
+  animation: none;
+}
