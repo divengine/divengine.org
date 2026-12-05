@@ -1,0 +1,10 @@
+Array
+(
+    [0] => D
+    [1] => i
+    [2] => v
+)
+conquer([1, 2, 3]): 123
+conquer(['a', 'b']): ab
+conquer of two objects: {"a":1,"b":2}
+[{"name":"Ada","age_in_2026":211,"kind":"person"},{"name":"Alan","age_in_2026":114,"kind":"person"}]

@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/functions/page.html: edit that file, not projects/functions/index.html.
+     Every example and every output below comes from _examples/functions/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Functions: the helpers PHP lacks | Divengine</title>
+    <meta
+      name="description"
+      content="Functions is an open-source collection of standalone PHP functions: conversions that always return the promised type, typed objects composed from JSON, values divided and conquered, and objects mapped to new shapes. No dependencies."
+    />
+    <meta property="og:title" content="Functions: the helpers PHP lacks" />
+    <meta property="og:description" content="Standalone PHP functions: safe conversions, typed objects from JSON, divide and conquer, map." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/functions/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Functions 1.0.1 &middot; Library for PHP</p>
+            <h1 id="title">The helpers PHP lacks, <span class="hero-mark">one function at a time</span></h1>
+            <p class="lead">
+              Functions is a collection of standalone functions in the
+              <span class="pl-kbd">divengine</span> namespace. Each one does a
+              single thing and works on its own: conversions that take any value
+              and return the type they promise, typed objects composed from
+              decoded JSON, values divided into pieces and joined again, and
+              objects mapped to new shapes.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-ghost" href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: json_decode gives a plain object; cop pours it into a Person; each address becomes an Address object with a Geo inside">
+            <li style="--n: 0"><small>json_decode()</small><b>a plain object</b></li>
+            <li style="--n: 1"><small>cop($person, ...)</small><b>pours it into typed classes</b></li>
+            <li style="--n: 2"><small>$person->addresses[1]</small><b>an Address, with its Geo</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Functions 1.0.1. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Typed objects from JSON</h3>
+              <p>cop() fills an object from decoded JSON, building nested objects from the property types and array items from their @var docblock.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/cop.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\cop</span><span class="tk-p">;</span>
+
+<span class="tk-c1">// cop() pours decoded JSON into typed objects: nested objects are built from</span>
+<span class="tk-c1">// the property types, and the items of an array from its @var docblock.</span>
+<span class="tk-k">class</span> <span class="tk-nc">Geo</span> <span class="tk-p">{</span> <span class="tk-k">public</span> <span class="tk-nx">float</span> <span class="tk-nv">$lat</span><span class="tk-p">;</span> <span class="tk-k">public</span> <span class="tk-nx">float</span> <span class="tk-nv">$lng</span><span class="tk-p">;</span> <span class="tk-p">}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Address</span> <span class="tk-p">{</span> <span class="tk-k">public</span> <span class="tk-nx">string</span> <span class="tk-nv">$city</span><span class="tk-p">;</span> <span class="tk-k">public</span> <span class="tk-nx">Geo</span> <span class="tk-nv">$geo</span><span class="tk-p">;</span> <span class="tk-p">}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Person</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">public</span> <span class="tk-nx">int</span> <span class="tk-nv">$id</span><span class="tk-p">;</span>
+    <span class="tk-k">public</span> <span class="tk-nx">string</span> <span class="tk-nv">$name</span><span class="tk-p">;</span>
+    <span class="tk-sd">/** @var array&lt;\Address&gt; */</span>
+    <span class="tk-k">public</span> <span class="tk-k">array</span> <span class="tk-nv">$addresses</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-nv">$json</span> <span class="tk-o">=</span> <span class="tk-s1">&#39;{&quot;id&quot;: 7, &quot;name&quot;: &quot;Ada&quot;, &quot;addresses&quot;: [</span>
+<span class="tk-s1">    {&quot;city&quot;: &quot;London&quot;, &quot;geo&quot;: {&quot;lat&quot;: 51.5, &quot;lng&quot;: -0.12}},</span>
+<span class="tk-s1">    {&quot;city&quot;: &quot;Paris&quot;, &quot;geo&quot;: {&quot;lat&quot;: 48.85, &quot;lng&quot;: 2.35}}]}&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$ada</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">Person</span><span class="tk-p">();</span>
+<span class="tk-nx">cop</span><span class="tk-p">(</span><span class="tk-nv">$ada</span><span class="tk-p">,</span> <span class="tk-nb">json_decode</span><span class="tk-p">(</span><span class="tk-nv">$json</span><span class="tk-p">));</span>
+
+<span class="tk-k">echo</span> <span class="tk-nb">get_class</span><span class="tk-p">(</span><span class="tk-nv">$ada</span><span class="tk-o">-&gt;</span><span class="tk-na">addresses</span><span class="tk-p">[</span><span class="tk-mi">1</span><span class="tk-p">]),</span> <span class="tk-s1">&#39; in &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$ada</span><span class="tk-o">-&gt;</span><span class="tk-na">addresses</span><span class="tk-p">[</span><span class="tk-mi">1</span><span class="tk-p">]</span><span class="tk-o">-&gt;</span><span class="tk-na">city</span><span class="tk-p">,</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-nb">get_class</span><span class="tk-p">(</span><span class="tk-nv">$ada</span><span class="tk-o">-&gt;</span><span class="tk-na">addresses</span><span class="tk-p">[</span><span class="tk-mi">1</span><span class="tk-p">]</span><span class="tk-o">-&gt;</span><span class="tk-na">geo</span><span class="tk-p">),</span> <span class="tk-s1">&#39; &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$ada</span><span class="tk-o">-&gt;</span><span class="tk-na">addresses</span><span class="tk-p">[</span><span class="tk-mi">1</span><span class="tk-p">]</span><span class="tk-o">-&gt;</span><span class="tk-na">geo</span><span class="tk-o">-&gt;</span><span class="tk-na">lat</span><span class="tk-p">,</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+
+<span class="tk-c1">// Composing again changes only what the complement brings</span>
+<span class="tk-nx">cop</span><span class="tk-p">(</span><span class="tk-nv">$ada</span><span class="tk-p">,</span> <span class="tk-p">[</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ada Lovelace&#39;</span><span class="tk-p">]);</span>
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;</span><span class="tk-si">$ada-&gt;name</span><span class="tk-s2">, #</span><span class="tk-si">$ada-&gt;id</span><span class="tk-s2">, &quot;</span><span class="tk-p">,</span> <span class="tk-nb">count</span><span class="tk-p">(</span><span class="tk-nv">$ada</span><span class="tk-o">-&gt;</span><span class="tk-na">addresses</span><span class="tk-p">),</span> <span class="tk-s2">&quot; addresses</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Address in Paris
+Geo 48.85
+Ada Lovelace, #7, 2 addresses</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Conversions that keep their promise</h3>
+              <p>Any value in, the promised type out: no warnings, no surprises with null.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/convert.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\</span><span class="tk-p">{</span><span class="tk-nx">string</span><span class="tk-p">,</span> <span class="tk-nx">boolean</span><span class="tk-p">,</span> <span class="tk-nx">len</span><span class="tk-p">,</span> <span class="tk-nx">teaser</span><span class="tk-p">,</span> <span class="tk-nx">int_or_default</span><span class="tk-p">,</span> <span class="tk-nx">first_not_empty</span><span class="tk-p">,</span> <span class="tk-nx">remove_accents</span><span class="tk-p">};</span>
+
+<span class="tk-c1">// Conversions that take any value and always return the type they promise</span>
+<span class="tk-k">foreach</span> <span class="tk-p">([</span><span class="tk-mi">42</span><span class="tk-p">,</span> <span class="tk-k">true</span><span class="tk-p">,</span> <span class="tk-p">[</span><span class="tk-s1">&#39;a&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">1</span><span class="tk-p">],</span> <span class="tk-k">null</span><span class="tk-p">]</span> <span class="tk-k">as</span> <span class="tk-nv">$value</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-nb">str_pad</span><span class="tk-p">(</span><span class="tk-nb">json_encode</span><span class="tk-p">(</span><span class="tk-nv">$value</span><span class="tk-p">),</span> <span class="tk-mi">10</span><span class="tk-p">),</span> <span class="tk-s1">&#39; string() =&gt; &quot;&#39;</span><span class="tk-p">,</span> <span class="tk-nx">string</span><span class="tk-p">(</span><span class="tk-nv">$value</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\&quot;\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;boolean(&#39;false&#39;): &quot;</span><span class="tk-p">,</span> <span class="tk-nb">var_export</span><span class="tk-p">(</span><span class="tk-nx">boolean</span><span class="tk-p">(</span><span class="tk-s1">&#39;false&#39;</span><span class="tk-p">),</span> <span class="tk-k">true</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;len(12345): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">len</span><span class="tk-p">(</span><span class="tk-mi">12345</span><span class="tk-p">),</span> <span class="tk-s2">&quot;, len(&#39;ñandú&#39;): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">len</span><span class="tk-p">(</span><span class="tk-s1">&#39;ñandú&#39;</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;int_or_default(&#39;&#39;, 5): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">int_or_default</span><span class="tk-p">(</span><span class="tk-s1">&#39;&#39;</span><span class="tk-p">,</span> <span class="tk-mi">5</span><span class="tk-p">),</span> <span class="tk-s2">&quot;, int_or_default(&#39;12&#39;, 5): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">int_or_default</span><span class="tk-p">(</span><span class="tk-s1">&#39;12&#39;</span><span class="tk-p">,</span> <span class="tk-mi">5</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;first_not_empty(null, &quot;&quot;, &quot;x&quot;): &#39;</span><span class="tk-p">,</span> <span class="tk-nx">first_not_empty</span><span class="tk-p">(</span><span class="tk-k">null</span><span class="tk-p">,</span> <span class="tk-s1">&#39;&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;x&#39;</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;remove_accents(&#39;Canción&#39;): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">remove_accents</span><span class="tk-p">(</span><span class="tk-s1">&#39;Canción&#39;</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;teaser(): &#39;</span><span class="tk-p">,</span> <span class="tk-nx">teaser</span><span class="tk-p">(</span><span class="tk-s1">&#39;Div separates the template from the code that fills it.&#39;</span><span class="tk-p">,</span> <span class="tk-mi">30</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>42         string() =&gt; "42"
+true       string() =&gt; "true"
+{"a":1}    string() =&gt; "{"a":1}"
+null       string() =&gt; ""
+boolean('false'): false
+len(12345): 5, len('ñandú'): 5
+int_or_default('', 5): 5, int_or_default('12', 5): 12
+first_not_empty(null, "", "x"): x
+remove_accents('Canción'): Cancion
+teaser(): Div separates the template...</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>Divide, conquer and map</h3>
+              <p>divide() splits a value into pieces and conquer() joins them; map() renames and computes fields.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/divide.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\</span><span class="tk-p">{</span><span class="tk-nx">divide</span><span class="tk-p">,</span> <span class="tk-nx">conquer</span><span class="tk-p">,</span> <span class="tk-nx">map</span><span class="tk-p">};</span>
+
+<span class="tk-c1">// divide() splits any value into pieces; conquer() joins pieces into one value</span>
+<span class="tk-nb">print_r</span><span class="tk-p">(</span><span class="tk-nx">divide</span><span class="tk-p">(</span><span class="tk-s1">&#39;Div&#39;</span><span class="tk-p">));</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;conquer([1, 2, 3]): &#39;</span><span class="tk-p">,</span> <span class="tk-nx">conquer</span><span class="tk-p">([</span><span class="tk-mi">1</span><span class="tk-p">,</span> <span class="tk-mi">2</span><span class="tk-p">,</span> <span class="tk-mi">3</span><span class="tk-p">]),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;conquer([&#39;a&#39;, &#39;b&#39;]): &quot;</span><span class="tk-p">,</span> <span class="tk-nx">conquer</span><span class="tk-p">([</span><span class="tk-s1">&#39;a&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;b&#39;</span><span class="tk-p">]),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;conquer of two objects: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">json_encode</span><span class="tk-p">(</span><span class="tk-nx">conquer</span><span class="tk-p">([(</span><span class="tk-nx">object</span><span class="tk-p">)</span> <span class="tk-p">[</span><span class="tk-s1">&#39;a&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">1</span><span class="tk-p">],</span> <span class="tk-p">(</span><span class="tk-nx">object</span><span class="tk-p">)</span> <span class="tk-p">[</span><span class="tk-s1">&#39;b&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">2</span><span class="tk-p">]])),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+
+<span class="tk-c1">// map() reshapes objects: rename, compute, or set fixed values</span>
+<span class="tk-nv">$people</span> <span class="tk-o">=</span> <span class="tk-p">[(</span><span class="tk-nx">object</span><span class="tk-p">)</span> <span class="tk-p">[</span><span class="tk-s1">&#39;first&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;born&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">1815</span><span class="tk-p">],</span> <span class="tk-p">(</span><span class="tk-nx">object</span><span class="tk-p">)</span> <span class="tk-p">[</span><span class="tk-s1">&#39;first&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Alan&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;born&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">1912</span><span class="tk-p">]];</span>
+<span class="tk-nv">$cards</span> <span class="tk-o">=</span> <span class="tk-nx">map</span><span class="tk-p">(</span><span class="tk-nv">$people</span><span class="tk-p">,</span> <span class="tk-p">[</span>
+    <span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;first&#39;</span><span class="tk-p">,</span>
+    <span class="tk-s1">&#39;age_in_2026&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-nx">fn</span> <span class="tk-p">(</span><span class="tk-nv">$p</span><span class="tk-p">)</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">2026</span> <span class="tk-o">-</span> <span class="tk-nv">$p</span><span class="tk-o">-&gt;</span><span class="tk-na">born</span><span class="tk-p">,</span>
+    <span class="tk-s1">&#39;kind&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-nx">fn</span> <span class="tk-p">()</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;person&#39;</span><span class="tk-p">,</span>
+<span class="tk-p">]);</span>
+<span class="tk-k">echo</span> <span class="tk-nb">json_encode</span><span class="tk-p">(</span><span class="tk-nv">$cards</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Array
+(
+    [0] =&gt; D
+    [1] =&gt; i
+    [2] =&gt; v
+)
+conquer([1, 2, 3]): 123
+conquer(['a', 'b']): ab
+conquer of two objects: {"a":1,"b":2}
+[{"name":"Ada","age_in_2026":211,"kind":"person"},{"name":"Alan","age_in_2026":114,"kind":"person"}]</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/functions:1.0.1</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php<span class="tk-w"> </span>examples/cop.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Functions 1.0.1 raises two deprecation notices on PHP 8.4 and
+            newer, which the examples hide on their first line. The examples,
+            with the commands to run them again with Functions 1.0.1, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/functions" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/functions" target="_blank" rel="noopener">Repository</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/functions" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/functions/releases" target="_blank" rel="noopener">Releases</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Functions is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

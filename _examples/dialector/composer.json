@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-dialector-examples",
+    "description": "The examples of divengine.org/projects/dialector/: dialects in the formats Dialector saves and generates, rendered with this exact version of Div.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "divengine/div": "6.1.4"
+    }
+}

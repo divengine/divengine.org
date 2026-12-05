@@ -1,0 +1,10 @@
+templates/order.erb, in the dialect of dialects/erb.dialect:
+Order for Ada:
+  - Apple x 3
+  - Pear x 2
+
+templates/order.tpl, in Div's own syntax:
+Order for Ada:
+  - Apple x 3
+  - Pear x 2
+

@@ -1,0 +1,10 @@
+42         string() => "42"
+true       string() => "true"
+{"a":1}    string() => "{"a":1}"
+null       string() => ""
+boolean('false'): false
+len(12345): 5, len('ñandú'): 5
+int_or_default('', 5): 5, int_or_default('12', 5): 12
+first_not_empty(null, "", "x"): x
+remove_accents('Canción'): Cancion
+teaser(): Div separates the template...

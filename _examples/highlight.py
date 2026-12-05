@@ -9,7 +9,7 @@ finished page; hand-written pages can be highlighted in place:
 
     python3 _examples/highlight.py projects/divide/index.html
 
-Languages: php, yaml, json, sql, ts, md, html, bash, and div (Div's tags in a template,
+Languages: php, py, yaml, json, sql, ts, md, html, bash, and div (Div's tags in a template,
 over any text). Needs Pygments (pip install pygments); written with Pygments 2.19.
 """
 import html
@@ -21,7 +21,7 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexer import RegexLexer
 from pygments.lexers import (BashLexer, HtmlLexer, JsonLexer, MarkdownLexer, PhpLexer,
-                             SqlLexer, TypeScriptLexer, YamlLexer)
+                             PythonLexer, SqlLexer, TypeScriptLexer, YamlLexer)
 from pygments.token import Keyword, Name, Text
 
 
@@ -50,6 +50,7 @@ class DivLexer(RegexLexer):
 
 LEXERS = {
     "php": lambda **o: PhpLexer(startinline=True, **o),
+    "py": PythonLexer,
     "yaml": YamlLexer,
     "json": JsonLexer,
     "sql": SqlLexer,

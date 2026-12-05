@@ -1,0 +1,45 @@
+==> vault/billing/invoice.md
+# Module `invoice.py`
+#module
+
+**Path**: `billing/invoice.py`
+
+## Functions:
+- [[billing/invoice/discount]]
+
+## Classes:
+- [[billing/invoice/Invoice]]
+- [[billing/invoice/CreditNote]]
+
+==> vault/billing/invoice/CreditNote.md
+# Class `CreditNote`
+#class
+
+**File**: `billing/invoice.py`
+
+## Docstring:
+
+An invoice that gives money back.
+
+## Inherits from:
+- [[billing/invoice/Invoice]]
+
+## Methods:
+- [[billing/invoice/CreditNote/total]]
+
+## Properties:
+- None
+
+==> vault/billing/invoice/discount.md
+# Function `discount`
+#method
+
+**File**: `billing/invoice.py`
+
+## Arguments:
+- `customer`
+
+## Docstring:
+
+10% off for VIP customers.
+

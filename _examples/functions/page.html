@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/functions/page.html: edit that file, not projects/functions/index.html.
+     Every example and every output below comes from _examples/functions/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Functions: the helpers PHP lacks | Divengine</title>
+    <meta
+      name="description"
+      content="Functions is an open-source collection of standalone PHP functions: conversions that always return the promised type, typed objects composed from JSON, values divided and conquered, and objects mapped to new shapes. No dependencies."
+    />
+    <meta property="og:title" content="Functions: the helpers PHP lacks" />
+    <meta property="og:description" content="Standalone PHP functions: safe conversions, typed objects from JSON, divide and conquer, map." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/functions/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Functions {{version}} &middot; Library for PHP</p>
+            <h1 id="title">The helpers PHP lacks, <span class="hero-mark">one function at a time</span></h1>
+            <p class="lead">
+              Functions is a collection of standalone functions in the
+              <span class="pl-kbd">divengine</span> namespace. Each one does a
+              single thing and works on its own: conversions that take any value
+              and return the type they promise, typed objects composed from
+              decoded JSON, values divided into pieces and joined again, and
+              objects mapped to new shapes.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-ghost" href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: json_decode gives a plain object; cop pours it into a Person; each address becomes an Address object with a Geo inside">
+            <li style="--n: 0"><small>json_decode()</small><b>a plain object</b></li>
+            <li style="--n: 1"><small>cop($person, ...)</small><b>pours it into typed classes</b></li>
+            <li style="--n: 2"><small>$person->addresses[1]</small><b>an Address, with its Geo</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Functions {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Typed objects from JSON</h3>
+              <p>cop() fills an object from decoded JSON, building nested objects from the property types and array items from their @var docblock.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/cop.php</figcaption><pre data-lang="php">{{file:examples/cop.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:cop}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Conversions that keep their promise</h3>
+              <p>Any value in, the promised type out: no warnings, no surprises with null.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/convert.php</figcaption><pre data-lang="php">{{file:examples/convert.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:convert}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>Divide, conquer and map</h3>
+              <p>divide() splits a value into pieces and conquer() joins them; map() renames and computes fields.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/divide.php</figcaption><pre data-lang="php">{{file:examples/divide.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:divide}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer require divengine/functions:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php examples/cop.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Functions 1.0.1 raises two deprecation notices on PHP 8.4 and
+            newer, which the examples hide on their first line. The examples,
+            with the commands to run them again with Functions {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/functions" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/functions" target="_blank" rel="noopener">Repository</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/functions" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/functions/releases" target="_blank" rel="noopener">Releases</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Functions is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/functions" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

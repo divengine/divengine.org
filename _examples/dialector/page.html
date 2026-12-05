@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/dialector/page.html: edit that file, not projects/dialector/index.html.
+     Every example and every output below comes from _examples/dialector/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dialector: create your own Div dialect | Divengine</title>
+    <meta
+      name="description"
+      content="Dialector is an open-source web app to create a dialect for the Div template engine: the tags a template is written with. Save the dialect as a file a template names, or as PHP code that changes every template of a program."
+    />
+    <meta property="og:title" content="Dialector: create your own Div dialect" />
+    <meta property="og:description" content="Create your own Div dialect in the browser: save it as a file or as PHP code." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/dialector/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/dialector" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Dialector &middot; Web app for Div</p>
+            <h1 id="title">Templates in the syntax <span class="hero-mark">you choose</span></h1>
+            <p class="lead">
+              A dialect is the set of tags a Div template is written with.
+              Dialector shows every tag of Div in a sample template, lets you
+              change each one, checks that no required tag is empty and that
+              no tag repeats another, and
+              gives the dialect in two forms: a file that a template names, or
+              PHP code that changes the syntax of a whole program. divide has
+              it built in (Tools &gt; Dialector).
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://dialector.divengine.org" target="_blank" rel="noopener">Open Dialector</a>
+              <a class="button button-ghost" href="https://github.com/divengine/dialector" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; runs in the browser &middot; no release yet</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: in Dialector you change the tags, for example the variable tag becomes an ERB-like tag; Validate checks that no required tag is empty and none repeats another; Save gives the dialect as a file or as PHP code">
+            <li style="--n: 0"><small>Change the tags</small><b>{$name} becomes &lt;%= name %&gt;</b></li>
+            <li style="--n: 1"><small>Validate</small><b>none empty, none repeated</b></li>
+            <li style="--n: 2"><small>Save</small><b>a file, or PHP code</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example ran with Div {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>A dialect file, named by a template</h3>
+              <p>Save gives the changed tags as a file. A template names it on its first line, so it can live next to templates in other dialects.</p>
+              <div class="pl-compare">
+                <div class="pl-stack">
+                  <figure class="pl-code"><figcaption>dialects/erb.dialect</figcaption><pre>{{file:dialects/erb.dialect}}</pre></figure>
+                  <figure class="pl-code"><figcaption>templates/order.erb</figcaption><pre>{{file:templates/order.erb}}</pre></figure>
+                  <figure class="pl-code"><figcaption>examples/saved.php</figcaption><pre data-lang="php">{{file:examples/saved.php}}</pre></figure>
+                </div>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:saved}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>PHP code, for a whole program</h3>
+              <p>Generate PHP Code gives define() lines. Loaded before Div, they set the syntax of every template.</p>
+              <div class="pl-compare">
+                <div class="pl-stack">
+                  <figure class="pl-code"><figcaption>dialects/blade.php</figcaption><pre data-lang="php">{{file:dialects/blade.php}}</pre></figure>
+                  <figure class="pl-code"><figcaption>templates/order.blade</figcaption><pre>{{file:templates/order.blade}}</pre></figure>
+                  <figure class="pl-code"><figcaption>examples/generated.php</figcaption><pre data-lang="php">{{file:examples/generated.php}}</pre></figure>
+                </div>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:generated}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Use it</p>
+            <h2 id="install-title">Make a dialect</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Build a dialect</h3>
+              <p>In the browser, at <a href="https://dialector.divengine.org" target="_blank" rel="noopener">dialector.divengine.org</a>, or in divide: Tools &gt; Dialector.</p>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Render with Div</h3>
+              <p>The dialects above were rendered with Div {{version}}.</p>
+              <pre data-lang="bash">composer require divengine/div:{{version}}</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Dialector has no release yet; the dialects here are in the formats
+            of its Save and Generate PHP Code buttons. The examples, with the
+            commands to run them again with Div {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/dialector" target="_blank" rel="noopener">the site's repository</a>.
+            More on dialects on <a href="../div/#dialects">Div's page</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://dialector.divengine.org" target="_blank" rel="noopener">Open Dialector</a>
+            <a class="button button-outline" href="../div/">Div</a>
+            <a class="button button-ghost" href="https://github.com/divengine/dialector" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Dialector is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/dialector" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

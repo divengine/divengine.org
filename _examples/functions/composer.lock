@@ -1,0 +1,79 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "e094d42517d13d0d6c557759faaf0b57",
+    "packages": [
+        {
+            "name": "divengine/functions",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/functions.git",
+                "reference": "494165fbac064eb958324519b8c82bc237818269"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/functions/zipball/494165fbac064eb958324519b8c82bc237818269",
+                "reference": "494165fbac064eb958324519b8c82bc237818269",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "phpunit/phpunit": "^11.2"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "divengine\\": "src/",
+                    "divengine\\tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@divengine.com",
+                    "homepage": "https://rafageist.com",
+                    "role": "Founder"
+                }
+            ],
+            "description": "Div PHP Functions",
+            "homepage": "https://divengine.org",
+            "keywords": [
+                "functions",
+                "helpers",
+                "php language",
+                "utilities"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/functions/issues",
+                "source": "https://github.com/divengine/functions/tree/v1.0.1"
+            },
+            "time": "2024-08-06T03:39:31+00:00",
+            "published-time": "2024-08-06T03:41:27+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.2"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}
