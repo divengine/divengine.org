@@ -1239,6 +1239,17 @@ button:focus-visible {
   margin: 0 0 56px;
 }
 
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.projects-more .button {
+  white-space: normal;
+  text-align: center;
+}
+
 .project-group-head {
   display: flex;
   align-items: baseline;

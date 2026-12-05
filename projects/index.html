@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Every project | Divengine</title>
+    <meta
+      name="description"
+      content="Every project of the Divengine open source ecosystem: applications, a platform, frameworks, libraries and developer tools, with the status and the latest release of each one."
+    />
+    <meta property="og:title" content="Every Divengine project" />
+    <meta
+      property="og:description"
+      content="Applications, a platform, frameworks, libraries and developer tools, with the status and the latest release of each one."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#applications">Applications</a>
+          <a href="#frameworks">Frameworks</a>
+          <a href="#libraries">Libraries</a>
+          <a href="#tools">Tools</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">The ecosystem</p>
+            <h1 id="title">Every Divengine <span class="hero-mark">project</span></h1>
+            <p class="lead">
+              Applications you install, a platform you host, frameworks to
+              build on, PHP libraries and developer tools. Each entry says how
+              far along the project is and what its latest release is, so you
+              know what you can use today.
+            </p>
+            <ul class="pl-legend" aria-label="What the labels mean">
+              <li><span class="pl-status pl-status--active">Active</span> new releases this year</li>
+              <li><span class="pl-status pl-status--released">Released</span> published versions you can install</li>
+              <li><span class="pl-status pl-status--preview">No release yet</span> usable from its repository</li>
+              <li><span class="pl-status pl-status--early">In development</span> or planned, not ready to use</li>
+            </ul>
+            <p class="pl-hero-note">Releases checked on 5 December 2026. All projects are free software.</p>
+          </div>
+        </section>
+
+        <section class="pl-section" id="applications" aria-labelledby="apps-title">
+          <h2 id="apps-title">Applications and platform</h2>
+          <p>Complete tools for people who build software.</p>
+          <div class="pl-cat">
+            <article class="pl-cat-item pl-cat-item--page" data-reveal>
+              <p class="pl-cat-kind">IDE for generators</p>
+              <h3><a href="divide/">divide</a></h3>
+              <p>Build, test and debug code generators made with Div templates and Runner flows, in a terminal or a browser.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> Python &middot; v0.12.0, 4 Dec 2026</p>
+              <p class="pl-cat-links"><a href="divide/">Discover divide</a><a href="https://github.com/divengine/divide" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">IDE for Odoo</p>
+              <h3><a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">turbodoo</a></h3>
+              <p>An IDE for Odoo addons in the terminal: models and fields at a glance, Python intelligence, debugging and git.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> Python &middot; v0.1.0, 30 Nov 2026</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/turbodoo/wiki" target="_blank" rel="noopener">Manual</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Engineering context platform</p>
+              <h3><a href="https://divengine.com" target="_blank" rel="noopener">Divengine Studio</a></h3>
+              <p>A self-hosted platform that keeps requirements, decisions, models, code, tests and evidence as connected, versioned records. Built on Drupal 11.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--early">In development</span> PHP &middot; no release yet</p>
+              <p class="pl-cat-links"><a href="https://divengine.com" target="_blank" rel="noopener">divengine.com</a><a href="https://github.com/divengine/studio" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Infrastructure workspace</p>
+              <h3><a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Turbops</a></h3>
+              <p>A planned terminal desktop for looking after your own servers: SSH sessions, machines, files, services and logs. Its study and architecture are public; it manages no server yet.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--early">Planning</span> Python &middot; no release yet</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="pl-section" id="frameworks" aria-labelledby="fw-title">
+          <h2 id="fw-title">Frameworks</h2>
+          <p>Foundations to build your own applications on.</p>
+          <div class="pl-cat">
+            <article class="pl-cat-item pl-cat-item--page" data-reveal>
+              <p class="pl-cat-kind">Terminal applications</p>
+              <h3><a href="turboframe/">TurboFrame</a></h3>
+              <p>A Python framework for desktop-style terminal applications: windows, menus, dialogs, themes and a web mode. divide and turbodoo are built on it.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> Python &middot; v0.3.0, 4 Dec 2026</p>
+              <p class="pl-cat-links"><a href="turboframe/">Discover TurboFrame</a><a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Routing and control flow</p>
+              <h3><a href="https://github.com/divengine/ways" target="_blank" rel="noopener">Ways</a></h3>
+              <p>Control points for PHP applications that run from HTTP, the command line or your own code, with hooks and rules. One class, one file.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> PHP &middot; v2.5.0, 1 May 2026</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/ways" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/ways/tree/master/docs" target="_blank" rel="noopener">Documentation</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="pl-section" id="libraries" aria-labelledby="lib-title">
+          <h2 id="lib-title">Libraries</h2>
+          <p>Focused building blocks for PHP projects, installed with Composer. Use one, or combine several.</p>
+          <div class="pl-cat">
+            <article class="pl-cat-item pl-cat-item--page" data-reveal>
+              <p class="pl-cat-kind">Template engine</p>
+              <h3><a href="div/">Div</a></h3>
+              <p>Turn models into any text: source code, configuration, documents. Templates are processed in passes until nothing is left to change.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> PHP &middot; v6.1.4, 17 Nov 2026</p>
+              <p class="pl-cat-links"><a href="div/">Discover Div</a><a href="https://github.com/divengine/div" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Spreadsheet-like logic</p>
+              <h3><a href="https://github.com/divengine/matrix" target="_blank" rel="noopener">Matrix</a></h3>
+              <p>Matrices whose cells can hold functions and recalculate, for backend logic shaped like a spreadsheet, exported as JSON or XML.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v1.3.0, 3 Feb 2024</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/matrix" target="_blank" rel="noopener">Repository</a><a href="https://packagist.org/packages/divengine/matrix" target="_blank" rel="noopener">Packagist</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Lazy values</p>
+              <h3><a href="https://github.com/divengine/laze" target="_blank" rel="noopener">Laze</a></h3>
+              <p>Values defined once and computed on first read, then immutable, with constraints that check them.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v1.1.1, 9 Sep 2024</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/laze" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/laze/tree/main/docs" target="_blank" rel="noopener">Documentation</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">File-based database</p>
+              <h3><a href="https://github.com/divengine/nodes" target="_blank" rel="noopener">Nodes</a></h3>
+              <p>Store relational and serialized data in schemas on disk, with indexes and search, and no database server.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v2.0.0, 4 Jul 2019</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/nodes" target="_blank" rel="noopener">Repository</a><a href="https://packagist.org/packages/divengine/nodes" target="_blank" rel="noopener">Packagist</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Object mapping</p>
+              <h3><a href="https://github.com/divengine/orm" target="_blank" rel="noopener">ORM</a></h3>
+              <p>A small ORM that maps rows to PHP objects through inheritance and explicit mappings, over PDO.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v1.0.0, 19 Sep 2019</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/orm" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/orm/tree/master/docs" target="_blank" rel="noopener">Documentation</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Class-based enums</p>
+              <h3><a href="https://github.com/divengine/enum" target="_blank" rel="noopener">Enum</a></h3>
+              <p>Enums as class hierarchies, checked by type hints, for taxonomies and for PHP versions without native enums.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v1.0.2, 14 Jan 2024</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/enum" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/enum/tree/master/docs" target="_blank" rel="noopener">Documentation</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">PHP from JavaScript</p>
+              <h3><a href="https://github.com/divengine/ajaxmap" target="_blank" rel="noopener">AjaxMap</a></h3>
+              <p>Call PHP functions and static methods from JavaScript, and read data the server registers, over AJAX.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP, JavaScript &middot; v1.3.0, 3 Sep 2024</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/ajaxmap" target="_blank" rel="noopener">Repository</a><a href="https://packagist.org/packages/divengine/ajaxmap" target="_blank" rel="noopener">Packagist</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Utility functions</p>
+              <h3><a href="https://github.com/divengine/functions" target="_blank" rel="noopener">Functions</a></h3>
+              <p>Standalone helper functions PHP lacks, each one usable on its own, without dependencies.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> PHP &middot; v1.0.1, 6 Aug 2024</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/functions" target="_blank" rel="noopener">Repository</a><a href="https://packagist.org/packages/divengine/functions" target="_blank" rel="noopener">Packagist</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Remote classes</p>
+              <h3><a href="https://github.com/divengine/mirror" target="_blank" rel="noopener">Mirror</a></h3>
+              <p>Expose PHP classes and functions on a server and generate client classes that call them as if they were local.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--preview">No release yet</span> PHP</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/mirror" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="pl-section" id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Engines and developer tools</h2>
+          <p>Engines, generators and helpers for the development workflow.</p>
+          <div class="pl-cat">
+            <article class="pl-cat-item pl-cat-item--page" data-reveal>
+              <p class="pl-cat-kind">Flow engine</p>
+              <h3><a href="runner/">Runner</a></h3>
+              <p>Run flows written in YAML: blocks of steps that share one context, with conditions, calls, jumps, pauses and resume.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--active">Active</span> PHP &middot; v0.3.0, 23 Nov 2026</p>
+              <p class="pl-cat-links"><a href="runner/">Discover Runner</a><a href="https://github.com/divengine/runner" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Dialect creator</p>
+              <h3><a href="https://dialector.divengine.org" target="_blank" rel="noopener">Dialector</a></h3>
+              <p>Create your own Div dialect, the set of tags a template uses, in the browser. divide has it built in.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--preview">No release yet</span> Web app</p>
+              <p class="pl-cat-links"><a href="https://dialector.divengine.org" target="_blank" rel="noopener">Open Dialector</a><a href="https://github.com/divengine/dialector" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Code knowledge graph</p>
+              <h3><a href="https://github.com/divengine/pyvault" target="_blank" rel="noopener">pyvault</a></h3>
+              <p>Turn a Python project into an Obsidian vault: modules, classes, functions and the calls between them, as linked notes.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--released">Released</span> Python &middot; v1.0.3, 26 Jun 2025</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/pyvault" target="_blank" rel="noopener">Repository</a><a href="https://pypi.org/project/divengine-pyvault/" target="_blank" rel="noopener">PyPI</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Code generator</p>
+              <h3><a href="https://github.com/divengine/csmapper" target="_blank" rel="noopener">C# Mapper</a></h3>
+              <p>Generate C# mapping classes between models and DTOs from a JSON file, in both directions, with deep copies.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--preview">No release yet</span> C#</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/csmapper" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+            <article class="pl-cat-item" data-reveal>
+              <p class="pl-cat-kind">Node-RED node</p>
+              <h3><a href="https://github.com/divengine/node-red-contrib-php-function" target="_blank" rel="noopener">PHP Function for Node-RED</a></h3>
+              <p>Write the logic of a Node-RED function node in PHP instead of JavaScript. Experimental, not for production.</p>
+              <p class="pl-cat-meta"><span class="pl-status pl-status--early">Experimental</span> JavaScript, PHP &middot; no release yet</p>
+              <p class="pl-cat-links"><a href="https://github.com/divengine/node-red-contrib-php-function" target="_blank" rel="noopener">Repository</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="pl-section" aria-labelledby="more-title">
+          <h2 id="more-title">How they fit together</h2>
+          <p>
+            Div and Runner are the engines; divide is the IDE for both, and
+            TurboFrame is the framework divide and turbodoo are built on. A page
+            on how the whole ecosystem connects is coming. Until then, every
+            project page links to the projects it works with.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="../#projects">Back to the home page</a>
+            <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">Divengine on GitHub</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Part of the <a href="../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
