@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TurboFrame: desktop applications for the terminal, the Turbo Vision way | Divengine</title>
+    <meta
+      name="description"
+      content="TurboFrame is an open-source Python framework for desktop-style terminal applications: windows, menus, dialogs, themes and ready-made components. The same application runs in a terminal and in a browser."
+    />
+    <meta property="og:title" content="TurboFrame: desktop applications for the terminal" />
+    <meta
+      property="og:description"
+      content="Windows, menus, dialogs and themes in the Turbo Vision tradition, in Python. The same application in a terminal and in a browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/turboframe/" />
+    <meta property="og:image" content="https://divengine.org/images/turboframe/desktop.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#components">Components</a>
+          <a href="#install">Install</a>
+          <a href="../../#projects">All projects</a>
+        </nav>
+        <a
+          class="button button-ghost"
+          href="https://github.com/divengine/turboframe"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+      </header>
+
+      <main id="main">
+        <!-- Hero: the promise for application developers, and a whole application made with it -->
+        <section class="pl-hero" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">TurboFrame 0.3.0 &middot; Framework for Python</p>
+            <h1 id="title">Desktop applications for the terminal, <span class="hero-mark">the Turbo Vision way</span></h1>
+            <p class="lead">
+              Build applications with overlapping windows, drop-down menus,
+              dialogs with shadows and a status line that always shows the
+              next key. TurboFrame gives you these parts ready to use, in
+              Python, and your application runs in a terminal or in a browser.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/divengine/turboframe/wiki/Your-First-Application" target="_blank" rel="noopener">Start the tutorial</a>
+              <a class="button button-outline" href="https://github.com/divengine/turboframe/wiki" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Python 3.11+ &middot; Supported on Linux and Windows &middot; Alpha: the API may change before 1.0</p>
+          </div>
+          <figure class="pl-frame pl-glow" data-reveal>
+            <video
+              data-autoplay
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="../../media/turboframe/workbench-poster.png"
+              width="800"
+              height="530"
+              aria-label="The workbench example, an application made only of TurboFrame parts: a project explorer, an editor, Go to file, Find in files and running a script"
+            >
+              <source src="../../media/turboframe/workbench.mp4" type="video/mp4" />
+              <source src="../../media/turboframe/workbench.webm" type="video/webm" />
+            </video>
+            <figcaption>The workbench example: a whole application made of TurboFrame parts. It is in the repository, with the other examples.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Concept: a few lines of code, the same screen in a terminal and in a browser -->
+        <section class="pl-section" id="how" aria-labelledby="how-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">One application, two screens</h2>
+            <p>
+              You write a Python class. TurboFrame draws its menus, windows and
+              status line. Add one call to <span class="pl-kbd">web.launch()</span>
+              and the same program also opens in a browser, with no second
+              interface to write.
+            </p>
+          </div>
+          <div class="pl-flow pl-flow--app" data-play data-reveal role="img" aria-label="A short Python program with a File menu and an Exit item, and the screen it draws: the same menu bar, desktop and status line in a terminal and in a browser">
+            <div class="pl-flow-box">
+              <h3>Your code <span>hello.py</span></h3>
+<pre><span class="t">from</span> turboframe <span class="t">import</span> web
+<span class="t">from</span> turboframe.ui.app <span class="t">import</span> DesktopApp
+
+<span class="t">class</span> <span class="v">Hello</span>(DesktopApp):
+    <span class="t">def</span> init_menu_bar(self):
+        ...  <span class="t"># File &gt; Exit</span>
+
+    <span class="t">def</span> init_status_line(self):
+        ...  <span class="t"># Alt+X Exit</span>
+
+<span class="t">if not</span> web.launch(title=<span class="v">"Hello"</span>):
+    Hello().run()</pre>
+            </div>
+            <div class="pl-flow-arrow a1" aria-hidden="true"><i></i></div>
+            <div class="pl-screens">
+              <div class="pl-screen">
+                <div class="pl-screen-top">$ python hello.py</div>
+                <div class="pl-tv">
+                  <div class="pl-tv-menu"><span class="pl-tv-file"><b>F</b>ile</span></div>
+                  <div class="pl-tv-desk"></div>
+                  <div class="pl-tv-drop"><span>E<b>x</b>it<i>Alt+X</i></span></div>
+                  <div class="pl-tv-status"><b>Alt+X</b> Exit</div>
+                </div>
+              </div>
+              <div class="pl-screen">
+                <div class="pl-screen-top">$ python hello.py --web <em>127.0.0.1:8000</em></div>
+                <div class="pl-tv">
+                  <div class="pl-tv-menu"><span class="pl-tv-file"><b>F</b>ile</span></div>
+                  <div class="pl-tv-desk"></div>
+                  <div class="pl-tv-drop"><span>E<b>x</b>it<i>Alt+X</i></span></div>
+                  <div class="pl-tv-status"><b>Alt+X</b> Exit</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pl-flow-legend pl-flow-legend--app" aria-hidden="true">
+            <p>The menu and the status line take a few lines each. The full example is in the README.</p>
+            <p>The same program, in a terminal or behind a browser tab.</p>
+          </div>
+        </section>
+
+        <!-- Turbo Vision philosophy: text left, the desktop right -->
+        <section class="pl-section" aria-labelledby="tv-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">The Turbo Vision tradition</p>
+              <h2 id="tv-title">Keyboard first, and always clear what comes next</h2>
+              <p>
+                Turbo Vision was the interface of Borland's Turbo Pascal and
+                Turbo C: a whole desktop in text mode. TurboFrame brings that
+                way of working to modern Python applications, on
+                <a href="https://github.com/Textualize/textual" target="_blank" rel="noopener">Textual</a>
+                and
+                <a href="https://github.com/karellen/textual-vision" target="_blank" rel="noopener">textual-vision</a>.
+              </p>
+              <ul class="pl-points">
+                <li>Numbered windows: <span class="pl-kbd">Alt+1</span> to <span class="pl-kbd">Alt+9</span> bring one to the front, <span class="pl-kbd">F6</span> goes to the next.</li>
+                <li>Menus with a highlighted letter: the letter runs the item.</li>
+                <li>A status line that always shows the keys you can press.</li>
+                <li>Dialogs with shadows, and a mouse that works too.</li>
+              </ul>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/turboframe/desktop.png" alt="A TurboFrame desktop: a menu bar, four numbered windows (the colour roles, a code editor, a note and a filtered list of files) and the status line" width="1238" height="782" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Windows: a wide stage -->
+        <section class="pl-section" aria-labelledby="win-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Windows</p>
+            <h2 id="win-title">Overlapping windows that behave</h2>
+            <p>
+              Framed windows with Turbo Vision's scroll bars, which you open,
+              zoom and bring to the front. Lists and trees filter as you type.
+            </p>
+          </div>
+          <figure class="pl-frame pl-glow" data-reveal>
+            <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/turboframe/windows-poster.png" width="800" height="550"
+              aria-label="Windows in TurboFrame: notes opened and brought to the front with Alt and a number, and a list of files filtered by typing">
+              <source src="../../media/turboframe/windows.webm" type="video/webm" />
+              <source src="../../media/turboframe/windows.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </section>
+
+        <!-- Menus and dialogs: a large screencast with a smaller one over its corner -->
+        <section class="pl-section" aria-labelledby="dlg-title">
+          <div class="pl-split pl-split--flip">
+            <div data-reveal>
+              <p class="eyebrow">Menus and dialogs</p>
+              <h2 id="dlg-title">The dialogs every application needs, already made</h2>
+              <p>
+                Menus come from a short description in your code. The common
+                dialogs are ready to use, and their input lines remember what
+                the user typed before.
+              </p>
+              <ul class="pl-points">
+                <li>Message boxes, and File Open with folders and wildcards.</li>
+                <li>Find and Replace, and Go to line.</li>
+                <li>Input lines with a history of earlier answers.</li>
+                <li>Options &gt; Colors, to choose a theme and the colour depth.</li>
+              </ul>
+            </div>
+            <div class="pl-overlap" data-reveal>
+              <figure class="pl-frame">
+                <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/turboframe/dialogs-poster.png" width="800" height="550"
+                  aria-label="Dialogs in TurboFrame: renaming a window, and File Open with its list of files and folders">
+                  <source src="../../media/turboframe/dialogs.webm" type="video/webm" />
+                  <source src="../../media/turboframe/dialogs.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure class="pl-frame pl-overlap-small">
+                <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/turboframe/menus-poster.png" width="800" height="550"
+                  aria-label="Menus in TurboFrame: opening them with the keyboard and running an item by its letter">
+                  <source src="../../media/turboframe/menus.webm" type="video/webm" />
+                  <source src="../../media/turboframe/menus.mp4" type="video/mp4" />
+                </video>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Themes: screencast left, text right -->
+        <section class="pl-section" aria-labelledby="themes-title">
+          <div class="pl-split pl-split--flip">
+            <figure class="pl-frame" data-reveal>
+              <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/turboframe/themes-poster.png" width="800" height="550"
+                aria-label="Options, Colors: each theme previewed as the user moves through the list">
+                <source src="../../media/turboframe/themes.webm" type="video/webm" />
+                <source src="../../media/turboframe/themes.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <div data-reveal>
+              <p class="eyebrow">Themes</p>
+              <h2 id="themes-title">From Turbo Pascal blue to green phosphor</h2>
+              <p>
+                Nine palettes, each previewed as you reach it: Turbo Pascal,
+                Turbo C, Free Pascal, Modern dark, and the white, green and
+                amber phosphor screens. Your CSS and your Python code use the
+                same colour roles.
+              </p>
+              <ul class="pl-points">
+                <li>Colour depth from 16 colours to true colour, detected or chosen.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Components: a gallery -->
+        <section class="pl-section" id="components" aria-labelledby="comp-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Reusable components</p>
+            <h2 id="comp-title">Bigger parts, ready to use</h2>
+            <p>
+              Beyond windows and dialogs, TurboFrame has the parts a serious
+              tool needs. They come from real applications and each has a
+              guide in the wiki.
+            </p>
+          </div>
+          <div class="pl-gallery">
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/completion.png" alt="The code editor showing a completion list and the definition of a function, from a language server" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Code editor</strong>Completion, signatures and diagnostics from a language server.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/workbench.png" alt="A project explorer, two editors and the Find in files window with its matches" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Explorer and Find in files</strong>A project tree that follows changes on disk, and search across files.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/git-changes.png" alt="The Git changes window: changed and untracked files, and the diff of the selected file" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Git windows</strong>Changes, history, branches and blame, with a git service behind them.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/diff-side-by-side.png" alt="A diff viewer showing a file's changes side by side" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Diff viewer</strong>Unified or side by side.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/palette-commands.png" alt="The command palette, listing the commands that match what was typed" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Command palette</strong>Every menu command, found by typing a few letters.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/progress.png" alt="A progress box for a long job, with its percentage and Press Esc to stop" width="1238" height="782" loading="lazy" />
+              <figcaption><strong>Progress and processes</strong>A progress box with Esc to stop, and child processes that never outlive the app.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Terminal and browser: two frames side by side -->
+        <section class="pl-section" aria-labelledby="web-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Terminal or browser</p>
+            <h2 id="web-title">Run it wherever your users are</h2>
+            <p>
+              A TurboFrame application runs locally, over SSH and inside tmux.
+              With the web mode, the same program opens in a browser on the
+              same computer: the page is a terminal, and each tab runs its own
+              copy of your application.
+            </p>
+          </div>
+          <div class="pl-pair">
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/turboframe/workbench.png" alt="The workbench example in a terminal" width="1238" height="782" loading="lazy" />
+              <figcaption><span class="pl-kbd">python workbench.py</span> in a terminal</figcaption>
+            </figure>
+            <figure class="pl-frame pl-frame--browser" data-reveal>
+              <div class="hv-bar" aria-hidden="true"><span></span><span></span><span></span><em>127.0.0.1:9090</em></div>
+              <img src="../../images/turboframe/web-fixed.png" alt="A TurboFrame application in a web browser: the same explorer, editor, menus and status line" width="1280" height="800" loading="lazy" />
+              <figcaption><span class="pl-kbd">python workbench.py --web 127.0.0.1:9090</span> in a browser</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Facts -->
+        <section class="pl-section" aria-labelledby="facts-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Under the hood</p>
+            <h2 id="facts-title">Made from real applications</h2>
+          </div>
+          <div class="pl-facts">
+            <div class="pl-fact" data-reveal>
+              <h3>Taken from tools in daily use</h3>
+              <p>
+                Its components were extracted from
+                <a href="../divide/">divide</a> and
+                <a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">turbodoo</a>,
+                two IDEs that are built on it today.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Tested, and testable</h3>
+              <p>
+                Every example and every tutorial step is tested. Your
+                application gets Pilot helpers and a pytest plugin that drives
+                it in a real terminal.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Linux and Windows</h3>
+              <p>
+                The supported platforms, tested on every change, real terminal
+                included. macOS is not tested for now, so it is not supported.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Free software, still alpha</h3>
+              <p>
+                GPL, version 3 or later. Before 1.0 a minor release may change
+                the API, and its release notes say how to update.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Install -->
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Start in a few minutes</h2>
+            <p>TurboFrame is installed from GitHub (it is not on PyPI). Python 3.11 or newer.</p>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>The framework</h3>
+              <p>Windows, menus, dialogs, themes and tasks.</p>
+              <pre>pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.3.0"</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>With extras</h3>
+              <p>Folder watching, language servers and the web mode.</p>
+              <pre>pip install "turboframe[watch,lsp,web] @ git+https://github.com/divengine/turboframe@v0.3.0"</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>The examples</h3>
+              <p>The workbench, the tutorial and more, from a checkout, with TurboFrame installed.</p>
+              <pre>git clone https://github.com/divengine/turboframe
+python turboframe/examples/desktop.py</pre>
+            </div>
+          </div>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/turboframe/wiki/Your-First-Application" target="_blank" rel="noopener">Your first application</a>
+            <a class="button button-outline" href="https://github.com/divengine/turboframe/wiki" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://github.com/divengine/turboframe/tree/main/examples" target="_blank" rel="noopener">Examples</a>
+            <a class="button button-outline" href="https://github.com/divengine/turboframe/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>TurboFrame is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../../#projects">All projects</a>
+          <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

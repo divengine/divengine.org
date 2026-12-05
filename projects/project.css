@@ -63,7 +63,7 @@
   font-size: clamp(2.4rem, 5.4vw, 4.2rem);
   line-height: 1.05;
   margin: 8px auto 20px;
-  max-width: 15ch;
+  max-width: 19ch;
 }
 
 .pl-hero .lead {
@@ -599,4 +599,202 @@
 .pl-flow-wrap .motion-toggle {
   right: 0;
   top: -44px;
+}
+
+/* ---- a gallery of screenshots, each with a title and a line of text */
+.pl-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pl-gallery-item {
+  margin: 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: rgba(10, 18, 35, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pl-gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(169, 183, 208, 0.3);
+}
+
+.pl-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.pl-gallery-item figcaption {
+  padding: 14px 16px 16px;
+  color: var(--gray-200);
+  font-size: 0.92rem;
+}
+
+.pl-gallery-item figcaption strong {
+  display: block;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+/* ---- a small Turbo Vision screen drawn in HTML: menu bar, desktop, a menu that opens, status line.
+   It shows what a few lines of code make, the same in a terminal and in a browser. */
+.pl-flow--app {
+  grid-template-columns: minmax(0, 1.1fr) 56px minmax(0, 1fr);
+}
+
+.pl-screens {
+  display: grid;
+  gap: 18px;
+}
+
+.pl-screen {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-card);
+  background: #11131c;
+}
+
+.pl-screen-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #1b2440;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--gray-300);
+}
+
+.pl-screen-top em {
+  font-style: normal;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pl-tv {
+  position: relative;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #000;
+}
+
+.pl-tv-menu,
+.pl-tv-status {
+  background: #aaaaaa;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pl-tv-menu b,
+.pl-tv-status b {
+  color: #aa0000;
+  font-weight: 400;
+}
+
+.pl-tv-desk {
+  height: 96px;
+  background-color: #8a8ab8;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 80, 0.18) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 4px);
+}
+
+.pl-tv-drop {
+  position: absolute;
+  left: 4px;
+  top: 1.5em;
+  padding: 3px 0;
+  background: #aaaaaa;
+  border: 1px solid #fff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transform-origin: top left;
+  transform: scaleY(0.6);
+}
+
+.pl-tv-drop span {
+  display: block;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.pl-tv-drop i {
+  font-style: normal;
+  margin-left: 24px;
+}
+
+.pl-tv-file {
+  padding: 0 4px;
+}
+
+.pl-flow--app.is-playing .pl-tv-drop {
+  animation: pl-tv-drop 6s ease infinite;
+}
+
+.pl-flow--app.is-playing .pl-tv-file {
+  animation: pl-tv-file 6s ease infinite;
+}
+
+.pl-flow--app.is-playing .pl-tv-drop span {
+  animation: pl-tv-item 6s ease infinite;
+}
+
+.pl-flow--app.is-playing .pl-flow-arrow.a1 i {
+  animation: pl-pulse-a 6s ease-in-out infinite;
+}
+
+@keyframes pl-tv-drop {
+  0%, 30% { opacity: 0; transform: scaleY(0.6); }
+  36%, 78% { opacity: 1; transform: scaleY(1); }
+  84%, 100% { opacity: 0; transform: scaleY(0.6); }
+}
+
+@keyframes pl-tv-file {
+  0%, 28%, 82%, 100% { background: transparent; color: inherit; }
+  32%, 78% { background: #00aa00; color: #000; }
+}
+
+@keyframes pl-tv-item {
+  0%, 48%, 100% { background: transparent; }
+  52%, 78% { background: #00aa00; }
+}
+
+@media (max-width: 980px) {
+  .pl-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .pl-flow--app {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1180px) {
+  .pl-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-tv-drop {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pl-flow-legend--app {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0 56px;
 }
