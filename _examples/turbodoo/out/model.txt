@@ -1,0 +1,17 @@
+library.book [model, library]  Book
+defined in library at library/models/book.py:4
+extended by (1):
+  library_loans            library_loans/models/loan.py:13
+fields (7):
+  author_id  Many2one → res.partner  [library] library/models/book.py:10
+  is_long    Boolean computed by _compute_is_long  [library] library/models/book.py:12
+  isbn       Char  [library] library/models/book.py:9
+  loan_ids   One2many → library.loan (book_id)  [library_loans] library_loans/models/loan.py:16
+  name       Char  [library] library/models/book.py:8
+  on_loan    Boolean  [library_loans] library_loans/models/loan.py:17
+  pages      Integer  [library] library/models/book.py:11
+relations:
+  library.book [model, library]  Book
+  ├─ author_id → res.partner  [many2one] (not defined here)
+  ├─ loan_ids → library.loan  [one2many]
+  └─ ← library.loan.book_id  [many2one]

@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/turbodoo/page.html: edit that file, not projects/turbodoo/index.html.
+     Every example and every output below comes from _examples/turbodoo/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>turbodoo: an IDE for Odoo, in the terminal | Divengine</title>
+    <meta
+      name="description"
+      content="turbodoo is a free IDE for Odoo addons that runs in the terminal: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, module generation with a preview, and git."
+    />
+    <meta property="og:title" content="turbodoo: an IDE for Odoo, in the terminal" />
+    <meta property="og:description" content="Addons, models, Python intelligence, debugging and git for Odoo, in the terminal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/turbodoo/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#tour">Tour</a>
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">turbodoo {{version}} &middot; IDE for Odoo</p>
+            <h1 id="title">An IDE for Odoo, <span class="hero-mark">in your terminal</span></h1>
+            <p class="lead">
+              turbodoo is a keyboard-first workbench for Odoo addons, in the
+              spirit of the Borland IDEs: an Explorer that unfolds addons into
+              models, fields and methods; Python intelligence that knows Odoo; a
+              debugger for scripts and a local Odoo server; new modules and
+              fields generated after a preview; and git. It also reads a code
+              base from the command line, without running it.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/divengine/turbodoo/releases/tag/v{{version}}" target="_blank" rel="noopener">Download {{version}}</a>
+              <a class="button button-outline" href="https://github.com/divengine/turbodoo/wiki" target="_blank" rel="noopener">Manual</a>
+              <a class="button button-ghost" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux, macOS and Windows &middot; Odoo 19 and 20 &middot; built on Textual</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: turbodoo addons reads every manifest without running anything; turbodoo models shows fields, extensions and relations; turbodoo alone opens the IDE in the terminal">
+            <li style="--n: 0"><small>turbodoo addons</small><b>every manifest, nothing run</b></li>
+            <li style="--n: 1"><small>turbodoo models</small><b>fields, extensions, relations</b></li>
+            <li style="--n: 2"><small>turbodoo</small><b>the IDE, in the terminal</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="tour" aria-labelledby="tour-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Tour</p>
+            <h2 id="tour-title">What {{version}} brings</h2>
+            <p>Screenshots from turbodoo's own documentation for this release.</p>
+          </div>
+          <div class="pl-gallery">
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/desktop.png" alt="turbodoo: a folder of Odoo addons, a Python model in the editor, its outline, and the results of Find in files" width="1600" height="856" loading="lazy" />
+              <figcaption><strong>A desktop for addons</strong>The Explorer, editors, the Outline of a model and Find in files, in overlapping windows.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/lsp-completion.png" alt="Completion of Odoo field types in a model, with the documentation of the selected one" width="1600" height="900" loading="lazy" />
+              <figcaption><strong>Python that knows Odoo</strong>Completion, signatures, F12 into Odoo's source, references and diagnostics, through basedpyright.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/debug-odoo.png" alt="The debugger stopped at a breakpoint in an Odoo controller, with the call stack, the variables and the server log" width="1600" height="900" loading="lazy" />
+              <figcaption><strong>A debugger</strong>Breakpoints, steps, the call stack and variables, for a script or a local Odoo server.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/new-module-preview.png" alt="The New Odoo module dialog previewing the six files it will write, with the views file open" width="1600" height="900" loading="lazy" />
+              <figcaption><strong>New modules, previewed</strong>Every file is shown before it is written; changes to a module come as a diff first.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/git-changes.png" alt="The Git changes window: staged, changed and untracked files, and a side by side diff" width="1600" height="880" loading="lazy" />
+              <figcaption><strong>Git</strong>Changes, diffs, commits and history.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">Read a code base, run nothing</h2>
+            <p>Two small addons, read by turbodoo {{version}} from the command line. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Addons, from their manifests</h3>
+              <p>Version, dependencies and files of each addon. Manifests are read, never run, and a dependency outside the folder is named.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/addons.sh</figcaption><pre data-lang="bash">{{file:examples/addons.sh}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:addons}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Models, by module</h3>
+              <p>Each module's models, and which ones it only extends.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/models.sh</figcaption><pre data-lang="bash">{{file:examples/models.sh}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:models}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>One model across addons</h3>
+              <p>Fields from every module that adds them, with file and line, and relations both ways.</p>
+              <div class="pl-compare">
+                <div class="pl-stack">
+                  <figure class="pl-code"><figcaption>addons/library/models/book.py</figcaption><pre data-lang="py">{{file:addons/library/models/book.py}}</pre></figure>
+                  <figure class="pl-code"><figcaption>addons/library_loans/models/loan.py</figcaption><pre data-lang="py">{{file:addons/library_loans/models/loan.py}}</pre></figure>
+                  <figure class="pl-code"><figcaption>examples/model.sh</figcaption><pre data-lang="bash">{{file:examples/model.sh}}</pre></figure>
+                </div>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:model}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Ready to run</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>Packages and binaries</h3>
+              <p>Linux (.deb, .rpm, .apk, Arch, AppImage), macOS (Apple silicon or Intel) and Windows (.msi or .zip), with the debugger inside, on the <a href="https://github.com/divengine/turbodoo/releases/tag/v{{version}}" target="_blank" rel="noopener">release page</a>. They are not signed yet.</p>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>As a Python tool</h3>
+              <p>Python 3.11 or newer; the <span class="pl-kbd">python</span> extra brings basedpyright and debugpy.</p>
+              <pre data-lang="bash">uv tool install 'turbodoo[python] @ git+https://github.com/divengine/turbodoo@v{{version}}'</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>Start</h3>
+              <p>In a folder of addons:</p>
+              <pre data-lang="bash">turbodoo</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Python completion and navigation need basedpyright where turbodoo
+            finds it. The sample addons and the commands to run the examples again
+            with turbodoo {{version}} are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/turbodoo" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/turbodoo/wiki" target="_blank" rel="noopener">Manual</a>
+            <a class="button button-outline" href="https://github.com/divengine/turbodoo/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>turbodoo is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

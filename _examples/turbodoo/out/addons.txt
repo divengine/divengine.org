@@ -1,0 +1,8 @@
+library        19.0.1.0.0  Library
+               depends: base
+               files: 4 python, 1 xml, 1 security
+library_loans  19.0.1.0.0  Library loans
+               depends: library
+               files: 4 python
+info: 'base' is not in this folder (needed by library)
+2 addons in addons

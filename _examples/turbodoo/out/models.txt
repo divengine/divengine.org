@@ -1,0 +1,7 @@
+library:
+  library.book                             model     Book
+library_loans:
+  library.loan                             model     Loan
+  library.book                             extends
+2 models defined, 0 only extended, in 2 modules
+unresolved: 2 undefined_comodel

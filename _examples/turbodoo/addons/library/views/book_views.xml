@@ -1,0 +1,12 @@
+<odoo>
+    <record id="library_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="author_id"/>
+            </list>
+        </field>
+    </record>
+</odoo>
