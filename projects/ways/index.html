@@ -110,13 +110,13 @@
           <div class="pl-explorer" data-reveal>
             <figure class="pl-code">
               <figcaption>Control point <span>points/hello.php</span></figcaption>
-<pre>&lt;?php
+<pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-ways::listen('/hello/{name}', function ($data, $args) {
-    echo "Hello {$args['name']}\n";
-}, 'hello');</pre>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/hello/{name}&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Hello </span><span class="tk-si">{</span><span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;name&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;hello&#39;</span><span class="tk-p">);</span></pre>
             </figure>
             <div>
               <div class="pl-tablist" role="tablist" aria-label="Choose an entry">
@@ -127,12 +127,12 @@ ways::listen('/hello/{name}', function ($data, $args) {
               <div class="pl-panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli">
                 <p class="pl-panel-title">Command line</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Entry <span>cli.php</span></figcaption><pre>&lt;?php
-// php cli.php hello Ada  -&gt;  the way /hello/Ada
-require __DIR__ . '/ways.php';
+                  <figure class="pl-code"><figcaption>Entry <span>cli.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// php cli.php hello Ada  -&gt;  the way /hello/Ada</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/ways.php&#39;</span><span class="tk-p">;</span>
 
-divengine\ways::bootstrap();
-echo '[control points run: ' . divengine\ways::getTotalExecutions() . "]\n";</pre></figure>
+<span class="tk-nx">divengine\ways</span><span class="tk-o">::</span><span class="tk-na">bootstrap</span><span class="tk-p">();</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;[control points run: &#39;</span> <span class="tk-o">.</span> <span class="tk-nx">divengine\ways</span><span class="tk-o">::</span><span class="tk-na">getTotalExecutions</span><span class="tk-p">()</span> <span class="tk-o">.</span> <span class="tk-s2">&quot;]</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php hello Ada
 Hello Ada
 [control points run: 1]</pre></figure>
@@ -141,11 +141,11 @@ Hello Ada
               <div class="pl-panel" role="tabpanel" id="p-http" aria-labelledby="t-http">
                 <p class="pl-panel-title">HTTP</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Entry <span>index.php</span></figcaption><pre>&lt;?php
-// Web entry. With the PHP server: php -S localhost:8000 index.php
-require __DIR__ . '/ways.php';
+                  <figure class="pl-code"><figcaption>Entry <span>index.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Web entry. With the PHP server: php -S localhost:8000 index.php</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/ways.php&#39;</span><span class="tk-p">;</span>
 
-divengine\ways::bootstrap();</pre></figure>
+<span class="tk-nx">divengine\ways</span><span class="tk-o">::</span><span class="tk-na">bootstrap</span><span class="tk-p">();</span></pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Response <span>PHP's built-in server</span></figcaption><pre>GET /hello/Ada  -&gt;  200
 Hello Ada</pre></figure>
                 </div>
@@ -153,22 +153,22 @@ Hello Ada</pre></figure>
               <div class="pl-panel" role="tabpanel" id="p-php" aria-labelledby="t-php">
                 <p class="pl-panel-title">PHP code</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Caller <span>direct.php</span></figcaption><pre>&lt;?php
-// Call a control point from PHP code, with data, and read what it returns.
-require __DIR__ . '/ways.php';
+                  <figure class="pl-code"><figcaption>Caller <span>direct.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Call a control point from PHP code, with data, and read what it returns.</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/ways.php&#39;</span><span class="tk-p">;</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// The same control point the command line and the web reach
-ways::invoke('/hello/Ada');
+<span class="tk-c1">// The same control point the command line and the web reach</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">invoke</span><span class="tk-p">(</span><span class="tk-s1">&#39;/hello/Ada&#39;</span><span class="tk-p">);</span>
 
-// Pass data in, get data back
-ways::listen('/price/{amount|is_int}', function ($data, $args) {
-    return ['net' =&gt; (int) $args['amount'], 'gross' =&gt; (int) $args['amount'] * (1 + $data['vat'])];
-}, 'price');
+<span class="tk-c1">// Pass data in, get data back</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/price/{amount|is_int}&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-p">[</span><span class="tk-s1">&#39;net&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-p">(</span><span class="tk-nx">int</span><span class="tk-p">)</span> <span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;amount&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;gross&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-p">(</span><span class="tk-nx">int</span><span class="tk-p">)</span> <span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;amount&#39;</span><span class="tk-p">]</span> <span class="tk-o">*</span> <span class="tk-p">(</span><span class="tk-mi">1</span> <span class="tk-o">+</span> <span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;vat&#39;</span><span class="tk-p">])];</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;price&#39;</span><span class="tk-p">);</span>
 
-$result = ways::invoke('/price/100', ['vat' =&gt; 0.21]);
-echo json_encode($result), "\n";</pre></figure>
+<span class="tk-nv">$result</span> <span class="tk-o">=</span> <span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">invoke</span><span class="tk-p">(</span><span class="tk-s1">&#39;/price/100&#39;</span><span class="tk-p">,</span> <span class="tk-p">[</span><span class="tk-s1">&#39;vat&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mf">0.21</span><span class="tk-p">]);</span>
+<span class="tk-k">echo</span> <span class="tk-nb">json_encode</span><span class="tk-p">(</span><span class="tk-nv">$result</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Output <span>php direct.php</span></figcaption><pre>Hello Ada
 {"vat":0.21,"net":100,"gross":121}</pre></figure>
                 </div>
@@ -194,14 +194,14 @@ echo json_encode($result), "\n";</pre></figure>
               <h3>An argument checker</h3>
               <p><span class="pl-kbd">is_int</span> lets <span class="pl-kbd">42</span> through and stops <span class="pl-kbd">abc</span>.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/orders.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>points/orders.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// {id|is_int} matches only when is_int() accepts the value
-ways::listen('/orders/{id|is_int}', function ($data, $args) {
-    echo "Order #{$args['id']}\n";
-}, 'order');</pre></figure>
+<span class="tk-c1">// {id|is_int} matches only when is_int() accepts the value</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/orders/{id|is_int}&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Order #</span><span class="tk-si">{</span><span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;id&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;order&#39;</span><span class="tk-p">);</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php orders 42
 Order #42
@@ -215,14 +215,14 @@ $ php cli.php orders abc
               <h3>A request method</h3>
               <p>The same path, asked with GET and with POST.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/contact.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>points/contact.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// Only an HTTP POST reaches this way
-ways::listen('post://contact', function () {
-    echo "Message received\n";
-}, 'contact');</pre></figure>
+<span class="tk-c1">// Only an HTTP POST reaches this way</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;post://contact&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">()</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Message received</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;contact&#39;</span><span class="tk-p">);</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Responses</figcaption><pre>GET /contact  -&gt;  200
 (empty body: no control point matched)
@@ -252,18 +252,18 @@ Message received</pre></figure>
               <h3>Shared data</h3>
               <p>Two control points on <span class="pl-kbd">/report</span>: one loads, the other shows.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/report.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>points/report.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// Two control points on one way: what the first returns, the second receives
-ways::listen('/report', function () {
-    return ['orders' =&gt; 3, 'total' =&gt; 120];
-}, 'load-report');
+<span class="tk-c1">// Two control points on one way: what the first returns, the second receives</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/report&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">()</span> <span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-p">[</span><span class="tk-s1">&#39;orders&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">3</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">120</span><span class="tk-p">];</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;load-report&#39;</span><span class="tk-p">);</span>
 
-ways::listen('/report', function ($data) {
-    echo "{$data['orders']} orders, {$data['total']} EUR\n";
-}, 'show-report');</pre></figure>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/report&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;</span><span class="tk-si">{</span><span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;orders&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2"> orders, </span><span class="tk-si">{</span><span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;total&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2"> EUR</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;show-report&#39;</span><span class="tk-p">);</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php report
 3 orders, 120 EUR
@@ -274,21 +274,21 @@ ways::listen('/report', function ($data) {
               <h3>Requirements</h3>
               <p>A control point can require another one, which runs first even though its own way was not asked for.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/invoice.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>points/invoice.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// "require" runs load-customer before invoice, whatever way was asked
-ways::listen('/invoice', function ($data) {
-    echo "Invoice for {$data['customer']}\n";
-}, [
-    ways::PROPERTY_ID =&gt; 'invoice',
-    'require' =&gt; 'load-customer',
-]);
+<span class="tk-c1">// &quot;require&quot; runs load-customer before invoice, whatever way was asked</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/invoice&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Invoice for </span><span class="tk-si">{</span><span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;customer&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-p">[</span>
+    <span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">PROPERTY_ID</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;invoice&#39;</span><span class="tk-p">,</span>
+    <span class="tk-s1">&#39;require&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;load-customer&#39;</span><span class="tk-p">,</span>
+<span class="tk-p">]);</span>
 
-ways::listen('/customers/current', function () {
-    return ['customer' =&gt; 'Ada Lovelace'];
-}, 'load-customer');</pre></figure>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/customers/current&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">()</span> <span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-p">[</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ada Lovelace&#39;</span><span class="tk-p">];</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;load-customer&#39;</span><span class="tk-p">);</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php invoice
 Invoice for Ada Lovelace
@@ -299,21 +299,21 @@ Invoice for Ada Lovelace
               <h3>Rules</h3>
               <p>A rule receives the data and the arguments and returns true or false. Rules are named, so many control points can share one.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/login.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>points/login.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// The control point runs only when every rule returns true
-ways::rule('is-admin-section', function ($data, $args) {
-    return $args['section'] === 'admin';
-});
+<span class="tk-c1">// The control point runs only when every rule returns true</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">rule</span><span class="tk-p">(</span><span class="tk-s1">&#39;is-admin-section&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;section&#39;</span><span class="tk-p">]</span> <span class="tk-o">===</span> <span class="tk-s1">&#39;admin&#39;</span><span class="tk-p">;</span>
+<span class="tk-p">});</span>
 
-ways::listen('/{section}/login', function ($data, $args) {
-    echo "Login form of the {$args['section']} section\n";
-}, [
-    ways::PROPERTY_ID =&gt; 'login',
-    ways::PROPERTY_RULES =&gt; ['is-admin-section'],
-]);</pre></figure>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/{section}/login&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Login form of the </span><span class="tk-si">{</span><span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;section&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2"> section</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-p">[</span>
+    <span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">PROPERTY_ID</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;login&#39;</span><span class="tk-p">,</span>
+    <span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">PROPERTY_RULES</span> <span class="tk-o">=&gt;</span> <span class="tk-p">[</span><span class="tk-s1">&#39;is-admin-section&#39;</span><span class="tk-p">],</span>
+<span class="tk-p">]);</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php admin login
 Login form of the admin section
@@ -327,24 +327,24 @@ $ php cli.php shop login
               <h3>Hooks</h3>
               <p>A plugin hooks into a control point that does not know about it. Hooks can run before a control point's file is included or before it runs.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>welcome.php and plugin.php</figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>welcome.php and plugin.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// The control point does not know that a plugin exists
-ways::listen('/welcome', function ($data) {
-    echo "Welcome, {$data['user']}\n";
-}, 'welcome');
+<span class="tk-c1">// The control point does not know that a plugin exists</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/welcome&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Welcome, </span><span class="tk-si">{</span><span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;user&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">},</span> <span class="tk-s1">&#39;welcome&#39;</span><span class="tk-p">);</span>
 
-&lt;?php
+<span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-// Runs before "welcome" and changes the data it receives
-ways::hook(ways::BEFORE_RUN, 'welcome', function ($data) {
-    $data['user'] = 'Grace (set by the plugin)';
-    return $data;
-});</pre></figure>
+<span class="tk-c1">// Runs before &quot;welcome&quot; and changes the data it receives</span>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">hook</span><span class="tk-p">(</span><span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">BEFORE_RUN</span><span class="tk-p">,</span> <span class="tk-s1">&#39;welcome&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-nv">$data</span><span class="tk-p">[</span><span class="tk-s1">&#39;user&#39;</span><span class="tk-p">]</span> <span class="tk-o">=</span> <span class="tk-s1">&#39;Grace (set by the plugin)&#39;</span><span class="tk-p">;</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$data</span><span class="tk-p">;</span>
+<span class="tk-p">});</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php welcome
 Welcome, Grace (set by the plugin)
@@ -371,28 +371,28 @@ Welcome, Grace (set by the plugin)
           <div class="pl-explorer pl-explorer--even" data-reveal>
             <figure class="pl-code">
               <figcaption>Controller <span>Greeter.php</span></figcaption>
-<pre>&lt;?php
+<pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-#id = greeter
-#listen = /greeter
+<span class="tk-c1">#id = greeter</span>
+<span class="tk-c1">#listen = /greeter</span>
 
-class Greeter
-{
-    // The way in #listen runs Run()
-    public static function Run()
-    {
-        echo "Greeter::Run()\n";
-    }
+<span class="tk-k">class</span> <span class="tk-nc">Greeter</span>
+<span class="tk-p">{</span>
+    <span class="tk-c1">// The way in #listen runs Run()</span>
+    <span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">function</span> <span class="tk-nf">Run</span><span class="tk-p">()</span>
+    <span class="tk-p">{</span>
+        <span class="tk-k">echo</span> <span class="tk-s2">&quot;Greeter::Run()</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+    <span class="tk-p">}</span>
 
-    #listen@Bye = /greeter/bye
-    public static function Bye()
-    {
-        echo "Greeter::Bye()\n";
-    }
-}</pre>
+    <span class="tk-c1">#listen@Bye = /greeter/bye</span>
+    <span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">function</span> <span class="tk-nf">Bye</span><span class="tk-p">()</span>
+    <span class="tk-p">{</span>
+        <span class="tk-k">echo</span> <span class="tk-s2">&quot;Greeter::Bye()</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+    <span class="tk-p">}</span>
+<span class="tk-p">}</span></pre>
             </figure>
             <div class="pl-stack">
-              <figure class="pl-code"><figcaption>Registration <span>in ways.php</span></figcaption><pre>divengine\ways::register(__DIR__ . '/Greeter.php');</pre></figure>
+              <figure class="pl-code"><figcaption>Registration <span>in ways.php</span></figcaption><pre data-lang="php"><span class="tk-nx">divengine\ways</span><span class="tk-o">::</span><span class="tk-na">register</span><span class="tk-p">(</span><span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/Greeter.php&#39;</span><span class="tk-p">);</span></pre></figure>
               <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>$ php cli.php greeter
 Greeter::Run()
 [control points run: 1]
@@ -438,29 +438,29 @@ Greeter::Bye()
             <div class="pl-install-card" data-reveal>
               <h3>1. Add Ways to a project</h3>
               <p>With Composer, in an empty folder.</p>
-              <pre>composer require divengine/ways:2.5.0</pre>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/ways:2.5.0</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Write a control point</h3>
               <p>index.php:</p>
-              <pre class="pl-pre-exact">&lt;?php
-require __DIR__ . '/vendor/autoload.php';
+              <pre class="pl-pre-exact" data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/vendor/autoload.php&#39;</span><span class="tk-p">;</span>
 
-use divengine\ways;
+<span class="tk-k">use</span> <span class="tk-nx">divengine\ways</span><span class="tk-p">;</span>
 
-ways::listen('/hello/{name}', function ($data, $args) {
-    echo "Hello {$args['name']}\n";
-});
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">listen</span><span class="tk-p">(</span><span class="tk-s1">&#39;/hello/{name}&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$data</span><span class="tk-p">,</span> <span class="tk-nv">$args</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Hello </span><span class="tk-si">{</span><span class="tk-nv">$args</span><span class="tk-p">[</span><span class="tk-s1">&#39;name&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">});</span>
 
-ways::bootstrap();</pre>
+<span class="tk-nx">ways</span><span class="tk-o">::</span><span class="tk-na">bootstrap</span><span class="tk-p">();</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>3. Run it</h3>
               <p>From the terminal:</p>
-              <pre>php index.php hello Ada</pre>
+              <pre data-lang="bash">php<span class="tk-w"> </span>index.php<span class="tk-w"> </span>hello<span class="tk-w"> </span>Ada</pre>
               <pre class="pl-pre-exact pl-pre-out">Hello Ada</pre>
               <p>Or on the web, with PHP's server, and open <span class="pl-kbd">http://localhost:8000/hello/Ada</span>:</p>
-              <pre>php -S localhost:8000 index.php</pre>
+              <pre data-lang="bash">php<span class="tk-w"> </span>-S<span class="tk-w"> </span>localhost:8000<span class="tk-w"> </span>index.php</pre>
               <p>Keep the name <span class="pl-kbd">index.php</span>: under PHP's server, Ways reads the way from the URL relative to the script, and a request to a file that does not exist is given to index.php.</p>
             </div>
           </div>

@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-matrix-examples",
+    "description": "The examples of divengine.org/projects/matrix/, run with this exact version.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "divengine/matrix": "1.3.0"
+    }
+}

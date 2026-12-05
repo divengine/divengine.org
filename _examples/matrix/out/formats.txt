@@ -1,0 +1,18 @@
+| Name | Role | Since |
+| --- | --- | --- | 
+| Ada | Engineer | 2019 |
+| Grace | Architect | 2016 |
+
+[{"name":"Ada","role":"Engineer","since":2019},{"name":"Grace","role":"Architect","since":2016}]
+
+fields:
+  - name
+  - role
+  - since
+data:
+  - name: Ada
+    role: Engineer
+    since: 2019
+  - name: Grace
+    role: Architect
+    since: 2016

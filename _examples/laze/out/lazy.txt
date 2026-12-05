@@ -1,0 +1,4 @@
+Defined. Evaluated yet? no
+(reading the configuration)
+pgsql:host=db;dbname=shop
+pgsql:host=db;dbname=shop

@@ -1,0 +1,2 @@
+Constraint 'APP_PORT must be an integer' failed for lazy immutable value: APP_PORT
+8080

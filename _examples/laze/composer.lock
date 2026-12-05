@@ -1,0 +1,80 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "a0535cdeea8a5817322a15f0de0157ed",
+    "packages": [
+        {
+            "name": "divengine/laze",
+            "version": "1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/laze.git",
+                "reference": "672efceb713f18825d02b6541c3306b0ec60d77f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/laze/zipball/672efceb713f18825d02b6541c3306b0ec60d77f",
+                "reference": "672efceb713f18825d02b6541c3306b0ec60d77f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^10.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@divengine.com",
+                    "homepage": "https://rafageist.com",
+                    "role": "Author"
+                }
+            ],
+            "description": "Div PHP Laze",
+            "homepage": "https://divengine.org",
+            "keywords": [
+                "closures",
+                "constants",
+                "constraints",
+                "dependency injection",
+                "immutable values",
+                "lazy evaluation",
+                "lazy initialization",
+                "lazy loading",
+                "object-oriented"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/laze/issues",
+                "source": "https://github.com/divengine/laze/tree/v1.1.1"
+            },
+            "time": "2024-09-09T10:08:21+00:00",
+            "published-time": "2024-09-09T10:14:08+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

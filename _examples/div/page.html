@@ -82,7 +82,7 @@
           <div class="pl-fan" data-play data-reveal role="img" aria-label="One model, product.json, becomes a PHP class, an SQL table, a TypeScript interface, a Markdown page and an HTML form">
             <figure class="pl-code">
               <figcaption>Model <span>product.json</span></figcaption>
-<pre>{{model}}</pre>
+<pre data-lang="json">{{model}}</pre>
             </figure>
             <div class="pl-flow-arrow a1" aria-hidden="true"><i></i></div>
             <div class="pl-fan-outs" aria-hidden="true">
@@ -109,7 +109,7 @@
           <div class="pl-explorer" data-reveal>
             <figure class="pl-code">
               <figcaption>Model <span>product.json</span></figcaption>
-<pre>{{model}}</pre>
+<pre data-lang="json">{{model}}</pre>
             </figure>
             <div>
               <div class="pl-tablist" role="tablist" aria-label="Choose an output">
@@ -122,36 +122,36 @@
               <div class="pl-panel" role="tabpanel" id="p-php" aria-labelledby="t-php">
                 <p class="pl-panel-title">PHP class</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Template <span>php.tpl</span></figcaption><pre>{{tpl:php}}</pre></figure>
-                  <figure class="pl-code pl-code--out"><figcaption>Result <span>Product.php</span></figcaption><pre>{{out:php}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>php.tpl</span></figcaption><pre data-lang="div">{{tpl:php}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>Product.php</span></figcaption><pre data-lang="php">{{out:php}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-sql" aria-labelledby="t-sql">
                 <p class="pl-panel-title">SQL table</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Template <span>sql.tpl</span></figcaption><pre>{{tpl:sql}}</pre></figure>
-                  <figure class="pl-code pl-code--out"><figcaption>Result <span>products.sql</span></figcaption><pre>{{out:sql}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>sql.tpl</span></figcaption><pre data-lang="div">{{tpl:sql}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>products.sql</span></figcaption><pre data-lang="sql">{{out:sql}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-ts" aria-labelledby="t-ts">
                 <p class="pl-panel-title">TypeScript</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Template <span>ts.tpl</span></figcaption><pre>{{tpl:ts}}</pre></figure>
-                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.ts</span></figcaption><pre>{{out:ts}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>ts.tpl</span></figcaption><pre data-lang="div">{{tpl:ts}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.ts</span></figcaption><pre data-lang="ts">{{out:ts}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-md" aria-labelledby="t-md">
                 <p class="pl-panel-title">Markdown</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Template <span>md.tpl</span></figcaption><pre>{{tpl:md}}</pre></figure>
-                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.md</span></figcaption><pre>{{out:md}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>md.tpl</span></figcaption><pre data-lang="div">{{tpl:md}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product.md</span></figcaption><pre data-lang="md">{{out:md}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-html" aria-labelledby="t-html">
                 <p class="pl-panel-title">HTML form</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Template <span>html.tpl</span></figcaption><pre>{{tpl:html}}</pre></figure>
-                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product-form.html</span></figcaption><pre>{{out:html}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>html.tpl</span></figcaption><pre data-lang="div">{{tpl:html}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Result <span>product-form.html</span></figcaption><pre data-lang="html">{{out:html}}</pre></figure>
                 </div>
               </div>
             </div>
@@ -192,17 +192,17 @@
               </div>
               <div class="pl-panel" role="tabpanel" id="p-s0" aria-labelledby="t-s0" data-step>
                 <p class="pl-panel-title">Template</p>
-                <figure class="pl-code"><figcaption>Template <span>list.tpl, with list = "fruits"</span></figcaption><pre>{{trace:0}}</pre></figure>
+                <figure class="pl-code"><figcaption>Template <span>list.tpl, with list = "fruits"</span></figcaption><pre data-lang="div">{{trace:0}}</pre></figure>
                 <p class="pl-stepper-note">The loop's name is itself a variable: <span class="pl-kbd">${$list}</span>.</p>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-s1" aria-labelledby="t-s1" data-step>
                 <p class="pl-panel-title">In between</p>
-                <figure class="pl-code"><figcaption>In between <span>new template code</span></figcaption><pre>{{trace:1}}</pre></figure>
+                <figure class="pl-code"><figcaption>In between <span>new template code</span></figcaption><pre data-lang="div">{{trace:1}}</pre></figure>
                 <p class="pl-stepper-note">Div wrote a loop over <span class="pl-kbd">$fruits</span>. It is ordinary Div again, so the next pass resolves it. (Left out: a step where Div only sets the loop's body aside.)</p>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-s2" aria-labelledby="t-s2" data-step>
                 <p class="pl-panel-title">Result</p>
-                <figure class="pl-code pl-code--out"><figcaption>Result <span>with fruits = apple, pear, plum</span></figcaption><pre>{{trace:2}}</pre></figure>
+                <figure class="pl-code pl-code--out"><figcaption>Result <span>with fruits = apple, pear, plum</span></figcaption><pre data-lang="div">{{trace:2}}</pre></figure>
                 <p class="pl-stepper-note">Another pass changes nothing, so Div stops. Div also counts its passes: after 100 (the default), it stops with an error that warns of a possible endless cycle.</p>
               </div>
             </div>
@@ -237,7 +237,7 @@
               <div class="pl-panel" role="tabpanel" id="p-canon" aria-labelledby="t-canon">
                 <p class="pl-panel-title">Div's syntax</p>
                 <div class="pl-compare">
-                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre>{{tpl:canon}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre data-lang="div">{{tpl:canon}}</pre></figure>
                   <div class="pl-flow-arrow" aria-hidden="true"></div>
                   <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:canon}}</pre></figure>
                 </div>
@@ -245,11 +245,11 @@
               <div class="pl-panel" role="tabpanel" id="p-twig" aria-labelledby="t-twig">
                 <p class="pl-panel-title">A Twig-like dialect</p>
                 <div class="pl-compare">
-                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre>{{tpl:twig}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Template <span>hello.tpl</span></figcaption><pre data-lang="div">{{tpl:twig}}</pre></figure>
                   <div class="pl-flow-arrow" aria-hidden="true"></div>
                   <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:twig}}</pre></figure>
                 </div>
-                <figure class="pl-code" style="margin-top: 16px"><figcaption>Dialect <span>twig.dialect</span></figcaption><pre>{{file:templates/twig.dialect}}</pre></figure>
+                <figure class="pl-code" style="margin-top: 16px"><figcaption>Dialect <span>twig.dialect</span></figcaption><pre data-lang="json">{{file:templates/twig.dialect}}</pre></figure>
               </div>
             </div>
           </div>
@@ -267,7 +267,7 @@
               <h3>Conditions</h3>
               <p>A real expression decides which part stays. Here with <span class="pl-kbd">stock = 3</span>, and with <span class="pl-kbd">stock = 0</span> the result is <span class="pl-kbd">{{out:cond0}}</span>.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:cond}}</pre></figure>
+                <figure class="pl-code"><figcaption>Template</figcaption><pre data-lang="div">{{tpl:cond}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:cond}}</pre></figure>
               </div>
@@ -276,7 +276,7 @@
               <h3>Formulas and formats</h3>
               <p>Arithmetic and number formats inside the template, using only the PHP functions Div allows.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:formula}}</pre></figure>
+                <figure class="pl-code"><figcaption>Template</figcaption><pre data-lang="div">{{tpl:formula}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:formula}}</pre></figure>
               </div>
@@ -285,7 +285,7 @@
               <h3>Includes</h3>
               <p>Templates made of other templates, such as a shared header. Templates can also inherit from each other.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>Template <span>and parts/header.tpl</span></figcaption><pre>{{tpl:include}}</pre></figure>
+                <figure class="pl-code"><figcaption>Template <span>and parts/header.tpl</span></figcaption><pre data-lang="div">{{tpl:include}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:include}}</pre></figure>
               </div>
@@ -294,9 +294,9 @@
               <h3>Text Div must not touch</h3>
               <p>An <span class="pl-kbd">{ignore}</span> block keeps code that looks like Div, such as PHP's own <span class="pl-kbd">{$name}</span>.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>Template</figcaption><pre>{{tpl:ignore}}</pre></figure>
+                <figure class="pl-code"><figcaption>Template</figcaption><pre data-lang="div">{{tpl:ignore}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
-                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre>{{out:ignore}}</pre></figure>
+                <figure class="pl-code pl-code--out"><figcaption>Result</figcaption><pre data-lang="php">{{out:ignore}}</pre></figure>
               </div>
             </div>
           </div>
@@ -366,21 +366,21 @@
             <div class="pl-install-card" data-reveal>
               <h3>1. Create a project with Div</h3>
               <p>In an empty folder.</p>
-              <pre>mkdir hello-div
+              <pre data-lang="bash">mkdir hello-div
 cd hello-div
 composer require divengine/div:{{version}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Add two files</h3>
               <p>hello.tpl, the template:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/hello.tpl}}</pre>
+              <pre class="pl-pre-exact" data-lang="div">{{file:quickstart/hello.tpl}}</pre>
               <p>render.php, the data and the call:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/render.php}}</pre>
+              <pre class="pl-pre-exact" data-lang="php">{{file:quickstart/render.php}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>3. Run it</h3>
               <p>The command:</p>
-              <pre>php render.php</pre>
+              <pre data-lang="bash">php render.php</pre>
               <p>What Div {{version}} prints:</p>
               <pre class="pl-pre-exact">{{out:quickstart}}</pre>
             </div>

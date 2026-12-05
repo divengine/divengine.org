@@ -1,0 +1,8 @@
+Item	Qty	Cost
+Hour	6	300
+Visit	2	160
+
+The hour now costs 60:
+Item	Qty	Cost
+Hour	6	360
+Visit	2	160

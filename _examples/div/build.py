@@ -10,9 +10,12 @@ version than composer.json pins stops the build.
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+import highlight  # noqa: E402  (_examples/highlight.py)
 site = here.parent.parent
 
 
@@ -49,6 +52,7 @@ def marker(m: re.Match) -> str:
 
 
 page = re.sub(r"\{\{([a-z]+(?::[\w./-]+)?)\}\}", marker, (here / "page.html").read_text(encoding="utf-8"))
+page = highlight.apply(page)
 out = site / "projects" / "div" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(page, encoding="utf-8")

@@ -120,57 +120,57 @@
               </div>
               <div class="pl-panel" role="tabpanel" id="p-yml" aria-labelledby="t-yml">
                 <p class="pl-panel-title">flows/order.yml</p>
-                <figure class="pl-code"><figcaption>Flow <span>flows/order.yml</span></figcaption><pre>id: order
-description: Compute an order total, pause once for review, then print a receipt
-blocks:
-  main:
-    steps:
-      total:
-        activity: compute_total
-      review:
-        call: review.check
-      receipt:
-        activity: format_receipt
-  review:
-    steps:
-      check:
-        condition: needs_review
-        context:
-          reviewed: true
-        pause: true</pre></figure>
+                <figure class="pl-code"><figcaption>Flow <span>flows/order.yml</span></figcaption><pre data-lang="yaml"><span class="tk-nt">id</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">order</span>
+<span class="tk-nt">description</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">Compute an order total, pause once for review, then print a receipt</span>
+<span class="tk-nt">blocks</span><span class="tk-p">:</span>
+<span class="tk-w">  </span><span class="tk-nt">main</span><span class="tk-p">:</span>
+<span class="tk-w">    </span><span class="tk-nt">steps</span><span class="tk-p">:</span>
+<span class="tk-w">      </span><span class="tk-nt">total</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">activity</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">compute_total</span>
+<span class="tk-w">      </span><span class="tk-nt">review</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">call</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">review.check</span>
+<span class="tk-w">      </span><span class="tk-nt">receipt</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">activity</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">format_receipt</span>
+<span class="tk-w">  </span><span class="tk-nt">review</span><span class="tk-p">:</span>
+<span class="tk-w">    </span><span class="tk-nt">steps</span><span class="tk-p">:</span>
+<span class="tk-w">      </span><span class="tk-nt">check</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">condition</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">needs_review</span>
+<span class="tk-w">        </span><span class="tk-nt">context</span><span class="tk-p">:</span>
+<span class="tk-w">          </span><span class="tk-nt">reviewed</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">true</span>
+<span class="tk-w">        </span><span class="tk-nt">pause</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">true</span></pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-total" aria-labelledby="t-total">
                 <p class="pl-panel-title">functions/compute_total.php</p>
-                <figure class="pl-code"><figcaption>Activity <span>functions/compute_total.php</span></figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>Activity <span>functions/compute_total.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-declare(strict_types=1);
+<span class="tk-k">declare</span><span class="tk-p">(</span><span class="tk-nx">strict_types</span><span class="tk-o">=</span><span class="tk-mi">1</span><span class="tk-p">);</span>
 
-// The returned value is stored in $context[&quot;total&quot;] (the step id).
-return function (array &amp;$context): float {
-    $total = 0.0;
-    foreach ($context[&quot;items&quot;] as $item) {
-        $total += $item[&quot;price&quot;] * $item[&quot;qty&quot;];
-    }
+<span class="tk-c1">// The returned value is stored in $context[&quot;total&quot;] (the step id).</span>
+<span class="tk-k">return</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-k">array</span> <span class="tk-o">&amp;</span><span class="tk-nv">$context</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">float</span> <span class="tk-p">{</span>
+    <span class="tk-nv">$total</span> <span class="tk-o">=</span> <span class="tk-mf">0.0</span><span class="tk-p">;</span>
+    <span class="tk-k">foreach</span> <span class="tk-p">(</span><span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;items&quot;</span><span class="tk-p">]</span> <span class="tk-k">as</span> <span class="tk-nv">$item</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+        <span class="tk-nv">$total</span> <span class="tk-o">+=</span> <span class="tk-nv">$item</span><span class="tk-p">[</span><span class="tk-s2">&quot;price&quot;</span><span class="tk-p">]</span> <span class="tk-o">*</span> <span class="tk-nv">$item</span><span class="tk-p">[</span><span class="tk-s2">&quot;qty&quot;</span><span class="tk-p">];</span>
+    <span class="tk-p">}</span>
 
-    return $total;
-};</pre></figure>
+    <span class="tk-k">return</span> <span class="tk-nv">$total</span><span class="tk-p">;</span>
+<span class="tk-p">};</span></pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-review" aria-labelledby="t-review">
                 <p class="pl-panel-title">functions/needs_review.php</p>
-                <figure class="pl-code"><figcaption>Condition <span>functions/needs_review.php</span></figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>Condition <span>functions/needs_review.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-declare(strict_types=1);
+<span class="tk-k">declare</span><span class="tk-p">(</span><span class="tk-nx">strict_types</span><span class="tk-o">=</span><span class="tk-mi">1</span><span class="tk-p">);</span>
 
-return fn (array &amp;$context): bool =&gt; $context[&quot;total&quot;] &gt;= 20 &amp;&amp; empty($context[&quot;reviewed&quot;]);</pre></figure>
+<span class="tk-k">return</span> <span class="tk-nx">fn</span> <span class="tk-p">(</span><span class="tk-k">array</span> <span class="tk-o">&amp;</span><span class="tk-nv">$context</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">bool</span> <span class="tk-o">=&gt;</span> <span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;total&quot;</span><span class="tk-p">]</span> <span class="tk-o">&gt;=</span> <span class="tk-mi">20</span> <span class="tk-o">&amp;&amp;</span> <span class="tk-k">empty</span><span class="tk-p">(</span><span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;reviewed&quot;</span><span class="tk-p">]);</span></pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-receipt" aria-labelledby="t-receipt">
                 <p class="pl-panel-title">functions/format_receipt.php</p>
-                <figure class="pl-code"><figcaption>Activity <span>functions/format_receipt.php</span></figcaption><pre>&lt;?php
+                <figure class="pl-code"><figcaption>Activity <span>functions/format_receipt.php</span></figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 
-declare(strict_types=1);
+<span class="tk-k">declare</span><span class="tk-p">(</span><span class="tk-nx">strict_types</span><span class="tk-o">=</span><span class="tk-mi">1</span><span class="tk-p">);</span>
 
-return fn (array &amp;$context): string =&gt;
-    sprintf(&quot;Total: %.2f%s&quot;, $context[&quot;total&quot;], empty($context[&quot;reviewed&quot;]) ? &quot;&quot; : &quot; (reviewed)&quot;);</pre></figure>
+<span class="tk-k">return</span> <span class="tk-nx">fn</span> <span class="tk-p">(</span><span class="tk-k">array</span> <span class="tk-o">&amp;</span><span class="tk-nv">$context</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span> <span class="tk-o">=&gt;</span>
+    <span class="tk-nb">sprintf</span><span class="tk-p">(</span><span class="tk-s2">&quot;Total: %.2f%s&quot;</span><span class="tk-p">,</span> <span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;total&quot;</span><span class="tk-p">],</span> <span class="tk-k">empty</span><span class="tk-p">(</span><span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;reviewed&quot;</span><span class="tk-p">])</span> <span class="tk-o">?</span> <span class="tk-s2">&quot;&quot;</span> <span class="tk-o">:</span> <span class="tk-s2">&quot; (reviewed)&quot;</span><span class="tk-p">);</span></pre></figure>
               </div>
             </div>
           </div>
@@ -303,21 +303,21 @@ return fn (array &amp;$context): string =&gt;
                 <li>Values with names like password or token are hidden in the trace.</li>
               </ul>
             </div>
-            <figure class="pl-code" data-reveal><figcaption>Test doubles <span>doubles.json</span></figcaption><pre>{
-    &quot;description&quot;: &quot;Large order: pauses for approval, the first charge is declined, the retry is captured&quot;,
-    &quot;doubles&quot;: {
-        &quot;orders:validate_order&quot;: {&quot;returns&quot;: true},
-        &quot;billing:compute_total&quot;: {&quot;returns&quot;: 1250.0},
-        &quot;needs_approval&quot;: {&quot;returns&quot;: true},
-        &quot;billing:charge_card&quot;: {&quot;sequence&quot;: [
-            {&quot;returns&quot;: {&quot;status&quot;: &quot;declined&quot;}, &quot;context&quot;: {&quot;last_charge&quot;: &quot;declined&quot;}},
-            {&quot;returns&quot;: {&quot;status&quot;: &quot;captured&quot;}, &quot;context&quot;: {&quot;last_charge&quot;: &quot;captured&quot;}}
-        ]},
-        &quot;payment_declined&quot;: {&quot;sequence&quot;: [{&quot;returns&quot;: true}, {&quot;returns&quot;: false}]},
-        &quot;send_receipt&quot;: {&quot;returns&quot;: &quot;receipt sent&quot;}
-    },
-    &quot;budget&quot;: {&quot;steps&quot;: 200, &quot;transfers&quot;: 50, &quot;seconds&quot;: 5}
-}</pre></figure>
+            <figure class="pl-code" data-reveal><figcaption>Test doubles <span>doubles.json</span></figcaption><pre data-lang="json"><span class="tk-p">{</span>
+<span class="tk-w">    </span><span class="tk-nt">&quot;description&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;Large order: pauses for approval, the first charge is declined, the retry is captured&quot;</span><span class="tk-p">,</span>
+<span class="tk-w">    </span><span class="tk-nt">&quot;doubles&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;orders:validate_order&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-kc">true</span><span class="tk-p">},</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;billing:compute_total&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-mf">1250.0</span><span class="tk-p">},</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;needs_approval&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-kc">true</span><span class="tk-p">},</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;billing:charge_card&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;sequence&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">[</span>
+<span class="tk-w">            </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;status&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;declined&quot;</span><span class="tk-p">},</span><span class="tk-w"> </span><span class="tk-nt">&quot;context&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;last_charge&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;declined&quot;</span><span class="tk-p">}},</span>
+<span class="tk-w">            </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;status&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;captured&quot;</span><span class="tk-p">},</span><span class="tk-w"> </span><span class="tk-nt">&quot;context&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;last_charge&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;captured&quot;</span><span class="tk-p">}}</span>
+<span class="tk-w">        </span><span class="tk-p">]},</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;payment_declined&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;sequence&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">[{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-kc">true</span><span class="tk-p">},</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-kc">false</span><span class="tk-p">}]},</span>
+<span class="tk-w">        </span><span class="tk-nt">&quot;send_receipt&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;returns&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;receipt sent&quot;</span><span class="tk-p">}</span>
+<span class="tk-w">    </span><span class="tk-p">},</span>
+<span class="tk-w">    </span><span class="tk-nt">&quot;budget&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-p">{</span><span class="tk-nt">&quot;steps&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-mi">200</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-nt">&quot;transfers&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-mi">50</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-nt">&quot;seconds&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-mi">5</span><span class="tk-p">}</span>
+<span class="tk-p">}</span></pre></figure>
           </div>
           <div class="pl-player-gap" data-reveal><div class="pl-player" data-player><div class="pl-lanes" aria-hidden="true"><div class="pl-lane" data-block="main"><p>main <span class="pl-lane-entry">entry</span></p><ol><li data-node="main.validated"><b>validated</b><small>activity validate_order</small></li><li data-node="main.total"><b>total</b><small>activity compute_total</small></li><li data-node="main.approval"><b>approval</b><small>call approval.check</small></li><li data-node="main.payment"><b>payment</b><small>call payment.charge</small></li><li data-node="main.receipt"><b>receipt</b><small>activity send_receipt</small></li></ol></div><div class="pl-lane" data-block="approval"><p>approval</p><ol><li data-node="approval.check"><b>check</b><small>condition needs_approval, context, pause</small></li></ol></div><div class="pl-lane" data-block="payment"><p>payment</p><ol><li data-node="payment.charge"><b>charge</b><small>activity charge_card</small></li><li data-node="payment.retry"><b>retry</b><small>condition payment_declined, jump payment.charge</small></li></ol></div></div><div class="pl-player-side"><div class="pl-player-nav"><button class="slide-button" type="button" data-player-prev>Previous</button><p aria-live="polite" data-player-count></p><button class="slide-button" type="button" data-player-next>Next</button></div><ol class="pl-events"><li data-kind="run" data-type="run.start" data-node="" data-context="{
   &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]}
@@ -638,44 +638,44 @@ return fn (array &amp;$context): string =&gt;
             <div class="pl-install-card" data-reveal>
               <h3>1. Create a project with Runner</h3>
               <p>In an empty folder.</p>
-              <pre>mkdir hello-runner
-cd hello-runner
-composer require divengine/runner:0.3.0</pre>
+              <pre data-lang="bash">mkdir<span class="tk-w"> </span>hello-runner
+<span class="tk-nb">cd</span><span class="tk-w"> </span>hello-runner
+composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/runner:0.3.0</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Add four files</h3>
               <p>flows/hello.yml:</p>
-              <pre class="pl-pre-exact">id: hello
-blocks:
-  main:
-    steps:
-      greeting:
-        activity: greet
-      wait:
-        pause: true
-      shout:
-        activity: shout</pre>
+              <pre class="pl-pre-exact" data-lang="yaml"><span class="tk-nt">id</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">hello</span>
+<span class="tk-nt">blocks</span><span class="tk-p">:</span>
+<span class="tk-w">  </span><span class="tk-nt">main</span><span class="tk-p">:</span>
+<span class="tk-w">    </span><span class="tk-nt">steps</span><span class="tk-p">:</span>
+<span class="tk-w">      </span><span class="tk-nt">greeting</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">activity</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">greet</span>
+<span class="tk-w">      </span><span class="tk-nt">wait</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">pause</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">true</span>
+<span class="tk-w">      </span><span class="tk-nt">shout</span><span class="tk-p">:</span>
+<span class="tk-w">        </span><span class="tk-nt">activity</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-l tk-l-Scalar tk-l-Scalar-Plain">shout</span></pre>
               <p>functions/greet.php:</p>
-              <pre class="pl-pre-exact">&lt;?php
-return fn (array &amp;$context): string =&gt;
-    &quot;Hello &quot; . $context[&quot;name&quot;];</pre>
+              <pre class="pl-pre-exact" data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-k">return</span> <span class="tk-nx">fn</span> <span class="tk-p">(</span><span class="tk-k">array</span> <span class="tk-o">&amp;</span><span class="tk-nv">$context</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span> <span class="tk-o">=&gt;</span>
+    <span class="tk-s2">&quot;Hello &quot;</span> <span class="tk-o">.</span> <span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;name&quot;</span><span class="tk-p">];</span></pre>
               <p>functions/shout.php:</p>
-              <pre class="pl-pre-exact">&lt;?php
-return fn (array &amp;$context): string =&gt;
-    strtoupper($context[&quot;greeting&quot;]) . &quot;!&quot;;</pre>
+              <pre class="pl-pre-exact" data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-k">return</span> <span class="tk-nx">fn</span> <span class="tk-p">(</span><span class="tk-k">array</span> <span class="tk-o">&amp;</span><span class="tk-nv">$context</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span> <span class="tk-o">=&gt;</span>
+    <span class="tk-nb">strtoupper</span><span class="tk-p">(</span><span class="tk-nv">$context</span><span class="tk-p">[</span><span class="tk-s2">&quot;greeting&quot;</span><span class="tk-p">])</span> <span class="tk-o">.</span> <span class="tk-s2">&quot;!&quot;</span><span class="tk-p">;</span></pre>
               <p>input.json:</p>
-              <pre class="pl-pre-exact">{&quot;name&quot;: &quot;Ada&quot;}</pre>
+              <pre class="pl-pre-exact" data-lang="json"><span class="tk-p">{</span><span class="tk-nt">&quot;name&quot;</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-s2">&quot;Ada&quot;</span><span class="tk-p">}</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>3. Run, then resume</h3>
               <p>The first run stops at <span class="pl-kbd">wait</span> and saves the context:</p>
-              <pre>php vendor/divengine/runner/bin/run.php flows/hello.yml --context input.json --root functions --save-context state.json</pre>
+              <pre data-lang="bash">php<span class="tk-w"> </span>vendor/divengine/runner/bin/run.php<span class="tk-w"> </span>flows/hello.yml<span class="tk-w"> </span>--context<span class="tk-w"> </span>input.json<span class="tk-w"> </span>--root<span class="tk-w"> </span>functions<span class="tk-w"> </span>--save-context<span class="tk-w"> </span>state.json</pre>
               <pre class="pl-pre-exact pl-pre-out">paused</pre>
               <p>The second run continues after it:</p>
-              <pre>php vendor/divengine/runner/bin/run.php flows/hello.yml --context state.json --save-context state.json</pre>
+              <pre data-lang="bash">php<span class="tk-w"> </span>vendor/divengine/runner/bin/run.php<span class="tk-w"> </span>flows/hello.yml<span class="tk-w"> </span>--context<span class="tk-w"> </span>state.json<span class="tk-w"> </span>--save-context<span class="tk-w"> </span>state.json</pre>
               <pre class="pl-pre-exact pl-pre-out">done</pre>
               <p>What the last step left in the context:</p>
-              <pre>php -r &#x27;echo json_decode(file_get_contents(&quot;state.json&quot;), true)[&quot;shout&quot;], PHP_EOL;&#x27;</pre>
+              <pre data-lang="bash">php<span class="tk-w"> </span>-r<span class="tk-w"> </span><span class="tk-s1">&#39;echo json_decode(file_get_contents(&quot;state.json&quot;), true)[&quot;shout&quot;], PHP_EOL;&#39;</span></pre>
               <pre class="pl-pre-exact pl-pre-out">HELLO ADA!</pre>
             </div>
           </div>

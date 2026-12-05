@@ -1816,3 +1816,92 @@ html:not(.js) .pl-events {
     animation: none !important;
   }
 }
+
+/* ---- syntax highlighting (_examples/highlight.py adds the spans when a page is built)
+   Pygments' short token names, with the prefix tk-. Light colours on the dark code panels. */
+.tk-k, .tk-kc, .tk-kd, .tk-kn, .tk-kp, .tk-kr, .tk-kt { color: #c7a8ff; }   /* keywords; Div's conditions and formulas */
+.tk-s, .tk-s1, .tk-s2, .tk-sb, .tk-sc, .tk-sd, .tk-sh, .tk-sx { color: #a9e5bb; }  /* strings */
+.tk-se, .tk-si { color: #d6f5a8; }                                   /* escapes, interpolation */
+.tk-m, .tk-mi, .tk-mf, .tk-mh, .tk-mo { color: #f6c98f; }            /* numbers */
+.tk-c, .tk-c1, .tk-cm, .tk-cs, .tk-ch { color: #8592ad; font-style: italic; }  /* comments */
+.tk-cp { color: #8592ad; }                                           /* <?php */
+.tk-nv, .tk-vc, .tk-vg, .tk-vi { color: #8fd0ff; }                   /* variables; Div's {$...} */
+.tk-nt { color: #9fb8ff; }                                           /* tags, keys; Div's loops and includes */
+.tk-na { color: #f6c98f; }                                           /* attributes */
+.tk-nf, .tk-fm, .tk-nb, .tk-bp { color: #7fdbca; }                   /* functions, built-ins */
+.tk-nc, .tk-no, .tk-nn { color: #f2b8d8; }                           /* classes, constants */
+.tk-o, .tk-ow { color: #c8d0db; }                                    /* operators */
+.tk-gh, .tk-gu { color: #9fb8ff; font-weight: 600; }                 /* Markdown headings */
+.tk-err { color: inherit; background: none; }
+
+/* ---- compact pages (_examples/compact.py)
+   .pl-seq          the hero illustration: steps that light up in turn
+                    (style="--steps: N" on the list, "--n: i" on each step)
+   .pl-mech--wide   an example card across the whole grid */
+.pl-seq {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr));
+  gap: 14px;
+  max-width: 900px;
+  margin: 36px auto 0;
+  padding: 0;
+  text-align: left;
+  counter-reset: seq;
+}
+
+.pl-flow-wrap:has(> .pl-seq) {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pl-seq li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 25, 48, 0.9);
+  counter-increment: seq;
+}
+
+.pl-seq small {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.pl-seq small::before {
+  content: counter(seq) ". ";
+}
+
+.pl-seq b {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--gray-100);
+}
+
+.pl-seq.is-playing li {
+  animation: pl-ways-entry calc(var(--steps, 3) * 2s) ease-in-out infinite;
+  animation-delay: calc(var(--n) * 2s);
+}
+
+.pl-mech--wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 980px) {
+  .pl-seq {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-seq li {
+    animation: none !important;
+  }
+}

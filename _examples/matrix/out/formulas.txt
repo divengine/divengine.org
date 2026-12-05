@@ -1,0 +1,12 @@
+Product	Price	Qty	Amount
+Apple	10	2	20
+Banana	35	3	105
+Orange	6	10	60
+Total			185
+
+Apple now costs 20:
+Product	Price	Qty	Amount
+Apple	20	2	40
+Banana	35	3	105
+Orange	6	10	60
+Total			205

@@ -13,11 +13,14 @@ Runner version than composer.json pins stops the build.
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+import highlight  # noqa: E402  (_examples/highlight.py)
 site = here.parent.parent
 esc = lambda s: html.escape(s, quote=True)
 
@@ -160,6 +163,7 @@ def marker(m: re.Match) -> str:
 
 
 page = re.sub(r"\{\{([a-z]+(?::[\w./:-]+)?)\}\}", marker, (here / "page.html").read_text(encoding="utf-8"))
+page = highlight.apply(page)
 target = site / "projects" / "runner" / "index.html"
 target.parent.mkdir(exist_ok=True)
 target.write_text(page, encoding="utf-8")

@@ -120,19 +120,19 @@
               </div>
               <div class="pl-panel" role="tabpanel" id="p-yml" aria-labelledby="t-yml">
                 <p class="pl-panel-title">flows/order.yml</p>
-                <figure class="pl-code"><figcaption>Flow <span>flows/order.yml</span></figcaption><pre>{{file:order/flows/order.yml}}</pre></figure>
+                <figure class="pl-code"><figcaption>Flow <span>flows/order.yml</span></figcaption><pre data-lang="yaml">{{file:order/flows/order.yml}}</pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-total" aria-labelledby="t-total">
                 <p class="pl-panel-title">functions/compute_total.php</p>
-                <figure class="pl-code"><figcaption>Activity <span>functions/compute_total.php</span></figcaption><pre>{{file:order/functions/compute_total.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>Activity <span>functions/compute_total.php</span></figcaption><pre data-lang="php">{{file:order/functions/compute_total.php}}</pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-review" aria-labelledby="t-review">
                 <p class="pl-panel-title">functions/needs_review.php</p>
-                <figure class="pl-code"><figcaption>Condition <span>functions/needs_review.php</span></figcaption><pre>{{file:order/functions/needs_review.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>Condition <span>functions/needs_review.php</span></figcaption><pre data-lang="php">{{file:order/functions/needs_review.php}}</pre></figure>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-receipt" aria-labelledby="t-receipt">
                 <p class="pl-panel-title">functions/format_receipt.php</p>
-                <figure class="pl-code"><figcaption>Activity <span>functions/format_receipt.php</span></figcaption><pre>{{file:order/functions/format_receipt.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>Activity <span>functions/format_receipt.php</span></figcaption><pre data-lang="php">{{file:order/functions/format_receipt.php}}</pre></figure>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@
                 <li>Values with names like password or token are hidden in the trace.</li>
               </ul>
             </div>
-            <figure class="pl-code" data-reveal><figcaption>Test doubles <span>doubles.json</span></figcaption><pre>{{file:simulation/doubles.json}}</pre></figure>
+            <figure class="pl-code" data-reveal><figcaption>Test doubles <span>doubles.json</span></figcaption><pre data-lang="json">{{file:simulation/doubles.json}}</pre></figure>
           </div>
           <div class="pl-player-gap" data-reveal>{{player:simulation}}</div>
         </section>
@@ -304,31 +304,31 @@
             <div class="pl-install-card" data-reveal>
               <h3>1. Create a project with Runner</h3>
               <p>In an empty folder.</p>
-              <pre>mkdir hello-runner
+              <pre data-lang="bash">mkdir hello-runner
 cd hello-runner
 composer require divengine/runner:{{version}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Add four files</h3>
               <p>flows/hello.yml:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/flows/hello.yml}}</pre>
+              <pre class="pl-pre-exact" data-lang="yaml">{{file:quickstart/flows/hello.yml}}</pre>
               <p>functions/greet.php:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/functions/greet.php}}</pre>
+              <pre class="pl-pre-exact" data-lang="php">{{file:quickstart/functions/greet.php}}</pre>
               <p>functions/shout.php:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/functions/shout.php}}</pre>
+              <pre class="pl-pre-exact" data-lang="php">{{file:quickstart/functions/shout.php}}</pre>
               <p>input.json:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/input.json}}</pre>
+              <pre class="pl-pre-exact" data-lang="json">{{file:quickstart/input.json}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>3. Run, then resume</h3>
               <p>The first run stops at <span class="pl-kbd">wait</span> and saves the context:</p>
-              <pre>{{cmd:quickstart:0}}</pre>
+              <pre data-lang="bash">{{cmd:quickstart:0}}</pre>
               <pre class="pl-pre-exact pl-pre-out">{{stdout:quickstart:0}}</pre>
               <p>The second run continues after it:</p>
-              <pre>{{cmd:quickstart:1}}</pre>
+              <pre data-lang="bash">{{cmd:quickstart:1}}</pre>
               <pre class="pl-pre-exact pl-pre-out">{{stdout:quickstart:1}}</pre>
               <p>What the last step left in the context:</p>
-              <pre>{{cmd:quickstart:2}}</pre>
+              <pre data-lang="bash">{{cmd:quickstart:2}}</pre>
               <pre class="pl-pre-exact pl-pre-out">{{stdout:quickstart:2}}</pre>
             </div>
           </div>

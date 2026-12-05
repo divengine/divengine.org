@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/matrix/page.html: edit that file, not projects/matrix/index.html.
+     Every example and every output below comes from _examples/matrix/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matrix: spreadsheet logic in PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Matrix is an open-source PHP library for tables whose cells can hold functions. Change a value and the cells that depend on it are calculated again, even in other matrices. Export as Markdown, JSON, YAML, CSV, XML or HTML."
+    />
+    <meta property="og:title" content="Matrix: spreadsheet logic in PHP" />
+    <meta property="og:description" content="Tables whose cells can hold functions, recalculated when a value changes, even across matrices." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/matrix/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/matrix" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Matrix {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Spreadsheet logic, <span class="hero-mark">in PHP</span></h1>
+            <p class="lead">
+              Matrix keeps data in rows and columns, and a cell can hold a
+              function instead of a value. Change a value and the cells that
+              depend on it are calculated again, even in other matrices. Then
+              export the table as Markdown, JSON, YAML, CSV, XML or HTML.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-ghost" href="https://github.com/divengine/matrix" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: you change the price of apples from 10 to 20; their amount goes from 20 to 40 and the total from 185 to 205">
+            <li style="--n: 0"><small>You change</small><b>Apple price: 10 &rarr; 20</b></li>
+            <li style="--n: 1"><small>Recalculated</small><b>Apple amount: 20 &rarr; 40</b></li>
+            <li style="--n: 2"><small>Recalculated</small><b>Total: 185 &rarr; 205</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Matrix {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Cells that calculate</h3>
+              <p>A cell holds a function of its row, its column and the matrix. Change a price, and the amount and the total follow.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/formulas.php</figcaption><pre data-lang="php">{{file:examples/formulas.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:formulas}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Matrices that depend on each other</h3>
+              <p>A quote reads its prices from another matrix. Setting a price there calculates the quote again.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/linked.php</figcaption><pre data-lang="php">{{file:examples/linked.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:linked}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>One table, many formats</h3>
+              <p>With the first row as column names, the same matrix as Markdown, JSON objects and YAML. Text, CSV, XML and HTML work the same way.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/formats.php</figcaption><pre data-lang="php">{{file:examples/formats.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:formats}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer require divengine/matrix:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php examples/formulas.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The examples, with the commands to run them again with Matrix
+            {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/matrix" target="_blank" rel="noopener">the site's repository</a>.
+            The library has more in its own
+            <a href="https://github.com/divengine/matrix/tree/main/examples" target="_blank" rel="noopener">examples folder</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/matrix" target="_blank" rel="noopener">Repository</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/matrix" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/matrix/releases" target="_blank" rel="noopener">Releases</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Matrix is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/matrix" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

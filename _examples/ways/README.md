@@ -17,7 +17,7 @@ outputs into the page.
 
 ## Make the examples again
 
-Needs PHP 8.0 or newer, Composer and Python 3.
+Needs PHP 8.0 or newer, Composer and Python 3 with Pygments (for the highlighting of the code).
 
 ```bash
 cd _examples/ways

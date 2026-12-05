@@ -110,7 +110,7 @@
           <div class="pl-explorer" data-reveal>
             <figure class="pl-code">
               <figcaption>Control point <span>points/hello.php</span></figcaption>
-<pre>{{file:app/points/hello.php}}</pre>
+<pre data-lang="php">{{file:app/points/hello.php}}</pre>
             </figure>
             <div>
               <div class="pl-tablist" role="tablist" aria-label="Choose an entry">
@@ -121,21 +121,21 @@
               <div class="pl-panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli">
                 <p class="pl-panel-title">Command line</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Entry <span>cli.php</span></figcaption><pre>{{file:app/cli.php}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Entry <span>cli.php</span></figcaption><pre data-lang="php">{{file:app/cli.php}}</pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:0}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-http" aria-labelledby="t-http">
                 <p class="pl-panel-title">HTTP</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Entry <span>index.php</span></figcaption><pre>{{file:app/index.php}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Entry <span>index.php</span></figcaption><pre data-lang="php">{{file:app/index.php}}</pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Response <span>PHP's built-in server</span></figcaption><pre>{{http:0}}</pre></figure>
                 </div>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-php" aria-labelledby="t-php">
                 <p class="pl-panel-title">PHP code</p>
                 <div class="pl-explorer-out">
-                  <figure class="pl-code"><figcaption>Caller <span>direct.php</span></figcaption><pre>{{file:app/direct.php}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Caller <span>direct.php</span></figcaption><pre data-lang="php">{{file:app/direct.php}}</pre></figure>
                   <figure class="pl-code pl-code--out"><figcaption>Output <span>php direct.php</span></figcaption><pre>{{direct}}</pre></figure>
                 </div>
               </div>
@@ -160,7 +160,7 @@
               <h3>An argument checker</h3>
               <p><span class="pl-kbd">is_int</span> lets <span class="pl-kbd">42</span> through and stops <span class="pl-kbd">abc</span>.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/orders.php</figcaption><pre>{{file:app/points/orders.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>points/orders.php</figcaption><pre data-lang="php">{{file:app/points/orders.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:1}}
 
@@ -171,7 +171,7 @@
               <h3>A request method</h3>
               <p>The same path, asked with GET and with POST.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/contact.php</figcaption><pre>{{file:app/points/contact.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>points/contact.php</figcaption><pre data-lang="php">{{file:app/points/contact.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Responses</figcaption><pre>{{http:2}}
 
@@ -199,7 +199,7 @@
               <h3>Shared data</h3>
               <p>Two control points on <span class="pl-kbd">/report</span>: one loads, the other shows.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/report.php</figcaption><pre>{{file:app/points/report.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>points/report.php</figcaption><pre data-lang="php">{{file:app/points/report.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:3}}</pre></figure>
               </div>
@@ -208,7 +208,7 @@
               <h3>Requirements</h3>
               <p>A control point can require another one, which runs first even though its own way was not asked for.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/invoice.php</figcaption><pre>{{file:app/points/invoice.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>points/invoice.php</figcaption><pre data-lang="php">{{file:app/points/invoice.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:6}}</pre></figure>
               </div>
@@ -217,7 +217,7 @@
               <h3>Rules</h3>
               <p>A rule receives the data and the arguments and returns true or false. Rules are named, so many control points can share one.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>points/login.php</figcaption><pre>{{file:app/points/login.php}}</pre></figure>
+                <figure class="pl-code"><figcaption>points/login.php</figcaption><pre data-lang="php">{{file:app/points/login.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:4}}
 
@@ -228,7 +228,7 @@
               <h3>Hooks</h3>
               <p>A plugin hooks into a control point that does not know about it. Hooks can run before a control point's file is included or before it runs.</p>
               <div class="pl-compare">
-                <figure class="pl-code"><figcaption>welcome.php and plugin.php</figcaption><pre>{{file:app/welcome.php}}
+                <figure class="pl-code"><figcaption>welcome.php and plugin.php</figcaption><pre data-lang="php">{{file:app/welcome.php}}
 
 {{file:app/plugin.php}}</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
@@ -255,10 +255,10 @@
           <div class="pl-explorer pl-explorer--even" data-reveal>
             <figure class="pl-code">
               <figcaption>Controller <span>Greeter.php</span></figcaption>
-<pre>{{file:app/Greeter.php}}</pre>
+<pre data-lang="php">{{file:app/Greeter.php}}</pre>
             </figure>
             <div class="pl-stack">
-              <figure class="pl-code"><figcaption>Registration <span>in ways.php</span></figcaption><pre>divengine\ways::register(__DIR__ . '/Greeter.php');</pre></figure>
+              <figure class="pl-code"><figcaption>Registration <span>in ways.php</span></figcaption><pre data-lang="php">divengine\ways::register(__DIR__ . '/Greeter.php');</pre></figure>
               <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:7}}
 
 {{cli:8}}</pre></figure>
@@ -300,20 +300,20 @@
             <div class="pl-install-card" data-reveal>
               <h3>1. Add Ways to a project</h3>
               <p>With Composer, in an empty folder.</p>
-              <pre>composer require divengine/ways:{{version}}</pre>
+              <pre data-lang="bash">composer require divengine/ways:{{version}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Write a control point</h3>
               <p>index.php:</p>
-              <pre class="pl-pre-exact">{{file:quickstart/index.php}}</pre>
+              <pre class="pl-pre-exact" data-lang="php">{{file:quickstart/index.php}}</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>3. Run it</h3>
               <p>From the terminal:</p>
-              <pre>{{qcmd:0}}</pre>
+              <pre data-lang="bash">{{qcmd:0}}</pre>
               <pre class="pl-pre-exact pl-pre-out">{{qout:0}}</pre>
               <p>Or on the web, with PHP's server, and open <span class="pl-kbd">http://localhost:8000/hello/Ada</span>:</p>
-              <pre>php -S localhost:8000 index.php</pre>
+              <pre data-lang="bash">php -S localhost:8000 index.php</pre>
               <p>Keep the name <span class="pl-kbd">index.php</span>: under PHP's server, Ways reads the way from the URL relative to the script, and a request to a file that does not exist is given to index.php.</p>
             </div>
           </div>

@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/laze/page.html: edit that file, not projects/laze/index.html.
+     Every example and every output below comes from _examples/laze/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laze: lazy, immutable values for PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Laze is an open-source PHP library for named values defined as closures: computed on first read, then fixed. Replace them before that, for tests, and check them with constraints."
+    />
+    <meta property="og:title" content="Laze: lazy, immutable values for PHP" />
+    <meta property="og:description" content="Named values computed on first read, then fixed, with constraints." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/laze/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/laze" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Laze {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Values computed once, <span class="hero-mark">when first needed</span></h1>
+            <p class="lead">
+              Laze stores named values as closures. Nothing runs until a value
+              is read for the first time; then the result is kept and cannot
+              change. Until that first read a value can still be replaced, so a
+              test can swap it for a mock, and constraints check every value as
+              it is computed.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/laze/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/laze" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 4" aria-label="An illustration of a value's life: defining it runs nothing; the first read runs the closure; later reads return the stored value; defining it again is ignored">
+            <li style="--n: 0"><small>define()</small><b>nothing runs yet</b></li>
+            <li style="--n: 1"><small>First read()</small><b>the closure runs</b></li>
+            <li style="--n: 2"><small>Next read()</small><b>the stored value</b></li>
+            <li style="--n: 3"><small>define() again</small><b>ignored: it is fixed</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Laze {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Lazy</h3>
+              <p>Defining a value costs nothing. The first read runs its closure; the second reuses the result.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/lazy.php</figcaption><pre data-lang="php">{{file:examples/lazy.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:lazy}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Immutable, after the first read</h3>
+              <p>Before it, a definition can be replaced, which is how a test swaps in a mock. After it, the value stays.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/immutable.php</figcaption><pre data-lang="php">{{file:examples/immutable.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:immutable}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Constraints</h3>
+              <p>A failed constraint throws and stores nothing, so the value can be defined again.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/constraints.php</figcaption><pre data-lang="php">{{file:examples/constraints.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:constraints}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Values made of values</h3>
+              <p>A value can read others, defined before or after it, and a value can itself be a function.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/compose.php</figcaption><pre data-lang="php">{{file:examples/compose.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:compose}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer require divengine/laze:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php examples/lazy.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Values live for one PHP process. In tests, run each test in its own
+            process (<span class="pl-kbd">phpunit --process-isolation</span>) so
+            values do not leak between them. The examples, with the commands to
+            run them again with Laze {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/laze" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/laze/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/laze" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/laze/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/laze" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Laze is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/laze" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

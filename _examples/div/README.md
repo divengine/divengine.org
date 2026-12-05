@@ -21,7 +21,7 @@ folder is in the repository but not on the website.
 
 ## Make the examples again
 
-You need PHP 8.0 or newer, Composer and Python 3. On Linux or macOS (render.php
+You need PHP 8.0 or newer, Composer and Python 3 with Pygments (for the highlighting of the code). On Linux or macOS (render.php
 links `quickstart/vendor` to this folder's `vendor`, with a symbolic link):
 
 ```sh

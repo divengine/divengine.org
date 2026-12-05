@@ -29,7 +29,7 @@ folder is in the repository but not on the website.
 
 ## Run the examples again
 
-You need PHP 8.1 or newer, Composer, and Python 3 with PyYAML. On Linux or macOS
+You need PHP 8.1 or newer, Composer, and Python 3 with PyYAML and Pygments (for the highlighting of the code). On Linux or macOS
 (run.py links each copy's `vendor` to this folder's, with a symbolic link):
 
 ```sh
