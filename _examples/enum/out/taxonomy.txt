@@ -1,0 +1,6 @@
+Fire  Extreme  Call the fire department
+Ice   Extreme  Warm up
+Hot   Normal   Enjoy the day
+Cool  Normal   Enjoy the day
+Cold  Normal   Wear a coat
+alarm(Cool) refused: Cool is Normal, not Extreme

@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/nodes/page.html: edit that file, not projects/nodes/index.html.
+     Every example and every output below comes from _examples/nodes/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nodes: a database of files for PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Nodes is an open-source PHP library that stores any PHP value as a file in a folder. Query by fields, tie folders with references that delete in cascade, run triggers on every change, and update values one process at a time. No database server."
+    />
+    <meta property="og:title" content="Nodes: a database of files for PHP" />
+    <meta property="og:description" content="Any PHP value stored as a file, with queries, references, triggers and safe updates. No database server." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/nodes/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Nodes 2.0.0 &middot; Library for PHP</p>
+            <h1 id="title">A database in folders, <span class="hero-mark">without a server</span></h1>
+            <p class="lead">
+              Nodes stores any PHP value, such as an array or an object, as a
+              file in a folder: its schema. Query the values by their fields,
+              tie schemas with references that delete in cascade, run triggers
+              before and after every change, and change a value through a queue
+              that keeps processes from overwriting each other.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/nodes/wiki" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 5.4 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: addNode writes the file contacts/ada; setNode adds keys and keeps the others; getNodes with the condition age greater than 30 finds ada and grace">
+            <li style="--n: 0"><small>addNode()</small><b>a file: contacts/ada</b></li>
+            <li style="--n: 1"><small>setNode()</small><b>new keys added, the rest kept</b></li>
+            <li style="--n: 2"><small>getNodes()</small><b>{age} &gt; 30: ada, grace</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Nodes 2.0.0. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Values are files</h3>
+              <p>A schema is a folder and each value one file in it. setNode adds keys and keeps the others; getNodes filters and sorts by the fields.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/nodes.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Nodes keeps each value in a file of a folder (a schema), with no database server.</span>
+<span class="tk-nb">define</span><span class="tk-p">(</span><span class="tk-s1">&#39;DIV_NODES_ROOT&#39;</span><span class="tk-p">,</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../data/&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\nodes</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$db</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">nodes</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/contacts&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/contacts&#39;</span><span class="tk-p">);</span>   <span class="tk-c1">// start empty</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/contacts&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;age&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">36</span><span class="tk-p">],</span> <span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Linus&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;age&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">29</span><span class="tk-p">],</span> <span class="tk-s1">&#39;linus&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Grace&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;age&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">45</span><span class="tk-p">],</span> <span class="tk-s1">&#39;grace&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-c1">// setNode completes the node: new keys are added, the others kept</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">setNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-p">[</span><span class="tk-s1">&#39;email&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;ada@example.com&#39;</span><span class="tk-p">]);</span>
+<span class="tk-nb">print_r</span><span class="tk-p">(</span><span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">));</span>
+
+<span class="tk-c1">// a condition over the fields, sorted by one of them, at most 10</span>
+<span class="tk-nv">$older</span> <span class="tk-o">=</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodes</span><span class="tk-p">([</span><span class="tk-s1">&#39;where&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;{age} &gt; 30&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;order&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;age&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;limit&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">10</span><span class="tk-p">]);</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Older than 30: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nb">array_keys</span><span class="tk-p">(</span><span class="tk-nv">$older</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Count: &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getCount</span><span class="tk-p">(),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+
+<span class="tk-k">echo</span> <span class="tk-s2">&quot;Files in data/shop/contacts:</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">foreach</span> <span class="tk-p">(</span><span class="tk-nb">scandir</span><span class="tk-p">(</span><span class="tk-nx">DIV_NODES_ROOT</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;shop/contacts&#39;</span><span class="tk-p">)</span> <span class="tk-k">as</span> <span class="tk-nv">$file</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">if</span> <span class="tk-p">(</span><span class="tk-nv">$file</span><span class="tk-p">[</span><span class="tk-mi">0</span><span class="tk-p">]</span> <span class="tk-o">!==</span> <span class="tk-s1">&#39;.&#39;</span><span class="tk-p">)</span> <span class="tk-k">echo</span> <span class="tk-s2">&quot;  </span><span class="tk-si">$file</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Array
+(
+    [name] =&gt; Ada
+    [age] =&gt; 36
+    [email] =&gt; ada@example.com
+)
+Older than 30: ada, grace
+Count: 3
+Files in data/shop/contacts:
+  ada
+  grace
+  linus</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>References that cascade</h3>
+              <p>A property of one schema holds ids of another. Deleting a customer deletes the orders that point to it.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/references.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// A reference ties a property of one schema to the ids of another.</span>
+<span class="tk-c1">// Deleting a customer deletes the orders that point to it.</span>
+<span class="tk-nb">define</span><span class="tk-p">(</span><span class="tk-s1">&#39;DIV_NODES_ROOT&#39;</span><span class="tk-p">,</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../data/&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\nodes</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$db</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">nodes</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop&#39;</span><span class="tk-p">);</span>   <span class="tk-c1">// start empty</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addReference</span><span class="tk-p">([</span>
+    <span class="tk-s1">&#39;schema&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">,</span>            <span class="tk-c1">// orders.customer ...</span>
+    <span class="tk-s1">&#39;property&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;customer&#39;</span><span class="tk-p">,</span>
+    <span class="tk-s1">&#39;foreign_schema&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">,</span> <span class="tk-c1">// ... holds a customer id</span>
+    <span class="tk-s1">&#39;delete_cascade&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-k">true</span><span class="tk-p">,</span>
+<span class="tk-p">]);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ada&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Linus&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;linus&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">120</span><span class="tk-p">],</span> <span class="tk-s1">&#39;order-1&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;linus&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">80</span><span class="tk-p">],</span> <span class="tk-s1">&#39;order-2&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">45</span><span class="tk-p">],</span> <span class="tk-s1">&#39;order-3&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Orders: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;After deleting ada: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Orders: order-1, order-2, order-3
+After deleting ada: order-2</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Triggers</h3>
+              <p>A function runs before or after a value is added, changed or deleted. It can change the value, or refuse it.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/triggers.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Triggers run before and after a node is added, changed or deleted.</span>
+<span class="tk-c1">// One can change the node, or refuse it.</span>
+<span class="tk-nb">define</span><span class="tk-p">(</span><span class="tk-s1">&#39;DIV_NODES_ROOT&#39;</span><span class="tk-p">,</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../data/&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\nodes</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$db</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">nodes</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/products&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/products&#39;</span><span class="tk-p">);</span>   <span class="tk-c1">// start empty</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/products&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addTrigger</span><span class="tk-p">(</span><span class="tk-nx">DIV_NODES_TRIGGER_BEFORE_ADD</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$node</span><span class="tk-p">,</span> <span class="tk-nv">$id</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">if</span> <span class="tk-p">(</span><span class="tk-nv">$node</span><span class="tk-p">[</span><span class="tk-s1">&#39;price&#39;</span><span class="tk-p">]</span> <span class="tk-o">&lt;=</span> <span class="tk-mi">0</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+        <span class="tk-k">echo</span> <span class="tk-s2">&quot;refused </span><span class="tk-si">$id</span><span class="tk-s2">: the price must be positive</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+        <span class="tk-k">return</span> <span class="tk-nx">DIV_NODES_ROLLBACK_TRANSACTION</span><span class="tk-p">;</span>
+    <span class="tk-p">}</span>
+    <span class="tk-nv">$node</span><span class="tk-p">[</span><span class="tk-s1">&#39;code&#39;</span><span class="tk-p">]</span> <span class="tk-o">=</span> <span class="tk-nb">strtoupper</span><span class="tk-p">(</span><span class="tk-nv">$id</span><span class="tk-p">);</span>   <span class="tk-c1">// what the trigger returns is saved</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$node</span><span class="tk-p">;</span>
+<span class="tk-p">});</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Apple&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;price&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">10</span><span class="tk-p">],</span> <span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ghost&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;price&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">0</span><span class="tk-p">],</span> <span class="tk-s1">&#39;ghost&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Saved: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-nb">print_r</span><span class="tk-p">(</span><span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">));</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>refused ghost: the price must be positive
+Saved: apple
+Array
+(
+    [name] =&gt; Apple
+    [price] =&gt; 10
+    [code] =&gt; APPLE
+)</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Changes in turn</h3>
+              <p>setNode can take a function that gets the value as stored and returns the change, while other processes wait their turn.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/update.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// setNode() can take a function: it receives the node as stored and returns</span>
+<span class="tk-c1">// the change. Nodes waits for its turn in a queue on disk, so two processes</span>
+<span class="tk-c1">// changing the same node do not overwrite each other.</span>
+<span class="tk-nb">define</span><span class="tk-p">(</span><span class="tk-s1">&#39;DIV_NODES_ROOT&#39;</span><span class="tk-p">,</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../data/&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\nodes</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$db</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">nodes</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/stock&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/stock&#39;</span><span class="tk-p">);</span>   <span class="tk-c1">// start empty</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/stock&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;product&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;units&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">10</span><span class="tk-p">],</span> <span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-k">foreach</span> <span class="tk-p">([</span><span class="tk-mi">3</span><span class="tk-p">,</span> <span class="tk-mi">4</span><span class="tk-p">,</span> <span class="tk-mi">5</span><span class="tk-p">]</span> <span class="tk-k">as</span> <span class="tk-nv">$sold</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">setNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$node</span><span class="tk-p">)</span> <span class="tk-k">use</span> <span class="tk-p">(</span><span class="tk-nv">$sold</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+        <span class="tk-k">if</span> <span class="tk-p">(</span><span class="tk-nv">$node</span><span class="tk-p">[</span><span class="tk-s1">&#39;units&#39;</span><span class="tk-p">]</span> <span class="tk-o">&lt;</span> <span class="tk-nv">$sold</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+            <span class="tk-k">echo</span> <span class="tk-s2">&quot;cannot sell </span><span class="tk-si">$sold</span><span class="tk-s2">, only </span><span class="tk-si">{</span><span class="tk-nv">$node</span><span class="tk-p">[</span><span class="tk-s1">&#39;units&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2"> left</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+            <span class="tk-k">return</span> <span class="tk-p">[];</span>                        <span class="tk-c1">// no change</span>
+        <span class="tk-p">}</span>
+        <span class="tk-k">echo</span> <span class="tk-s2">&quot;sold </span><span class="tk-si">$sold</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+        <span class="tk-k">return</span> <span class="tk-p">[</span><span class="tk-s1">&#39;units&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-nv">$node</span><span class="tk-p">[</span><span class="tk-s1">&#39;units&#39;</span><span class="tk-p">]</span> <span class="tk-o">-</span> <span class="tk-nv">$sold</span><span class="tk-p">];</span>
+    <span class="tk-p">});</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Units left: &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">)[</span><span class="tk-s1">&#39;units&#39;</span><span class="tk-p">],</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>sold 3
+sold 4
+cannot sell 5, only 3 left
+Units left: 3</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/nodes:2.0.0</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php<span class="tk-w"> </span>examples/nodes.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The examples write to a <span class="pl-kbd">data</span> folder
+            next to them, set with the <span class="pl-kbd">DIV_NODES_ROOT</span>
+            constant. The examples, with the commands to run them again with
+            Nodes 2.0.0, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/nodes" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/nodes/wiki" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/nodes" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/nodes/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Nodes is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

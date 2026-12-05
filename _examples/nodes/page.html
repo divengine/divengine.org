@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/nodes/page.html: edit that file, not projects/nodes/index.html.
+     Every example and every output below comes from _examples/nodes/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nodes: a database of files for PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Nodes is an open-source PHP library that stores any PHP value as a file in a folder. Query by fields, tie folders with references that delete in cascade, run triggers on every change, and update values one process at a time. No database server."
+    />
+    <meta property="og:title" content="Nodes: a database of files for PHP" />
+    <meta property="og:description" content="Any PHP value stored as a file, with queries, references, triggers and safe updates. No database server." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/nodes/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Nodes {{version}} &middot; Library for PHP</p>
+            <h1 id="title">A database in folders, <span class="hero-mark">without a server</span></h1>
+            <p class="lead">
+              Nodes stores any PHP value, such as an array or an object, as a
+              file in a folder: its schema. Query the values by their fields,
+              tie schemas with references that delete in cascade, run triggers
+              before and after every change, and change a value through a queue
+              that keeps processes from overwriting each other.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/nodes/wiki" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 5.4 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: addNode writes the file contacts/ada; setNode adds keys and keeps the others; getNodes with the condition age greater than 30 finds ada and grace">
+            <li style="--n: 0"><small>addNode()</small><b>a file: contacts/ada</b></li>
+            <li style="--n: 1"><small>setNode()</small><b>new keys added, the rest kept</b></li>
+            <li style="--n: 2"><small>getNodes()</small><b>{age} &gt; 30: ada, grace</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Nodes {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Values are files</h3>
+              <p>A schema is a folder and each value one file in it. setNode adds keys and keeps the others; getNodes filters and sorts by the fields.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/nodes.php</figcaption><pre data-lang="php">{{file:examples/nodes.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:nodes}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>References that cascade</h3>
+              <p>A property of one schema holds ids of another. Deleting a customer deletes the orders that point to it.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/references.php</figcaption><pre data-lang="php">{{file:examples/references.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:references}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Triggers</h3>
+              <p>A function runs before or after a value is added, changed or deleted. It can change the value, or refuse it.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/triggers.php</figcaption><pre data-lang="php">{{file:examples/triggers.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:triggers}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Changes in turn</h3>
+              <p>setNode can take a function that gets the value as stored and returns the change, while other processes wait their turn.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/update.php</figcaption><pre data-lang="php">{{file:examples/update.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:update}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer require divengine/nodes:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php examples/nodes.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The examples write to a <span class="pl-kbd">data</span> folder
+            next to them, set with the <span class="pl-kbd">DIV_NODES_ROOT</span>
+            constant. The examples, with the commands to run them again with
+            Nodes {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/nodes" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/nodes/wiki" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/nodes" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/nodes/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Nodes is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

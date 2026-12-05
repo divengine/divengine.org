@@ -1837,7 +1837,8 @@ html:not(.js) .pl-events {
 /* ---- compact pages (_examples/compact.py)
    .pl-seq          the hero illustration: steps that light up in turn
                     (style="--steps: N" on the list, "--n: i" on each step)
-   .pl-mech--wide   an example card across the whole grid */
+   .pl-mech--wide   an example card across the whole grid
+   .pl-install-card--wide   an install card two columns wide, for a file */
 .pl-seq {
   list-style: none;
   display: grid;
@@ -1893,7 +1894,21 @@ html:not(.js) .pl-events {
   grid-column: 1 / -1;
 }
 
+.pl-install-card--wide {
+  grid-column: span 2;
+}
+
+.pl-install-card--wide pre {
+  white-space: pre;
+  word-break: normal;
+  overflow-x: auto;
+}
+
 @media (max-width: 980px) {
+  .pl-install-card--wide {
+    grid-column: auto;
+  }
+
   .pl-seq {
     grid-template-columns: minmax(0, 1fr);
     max-width: 420px;

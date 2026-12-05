@@ -1,0 +1,4 @@
+sold 3
+sold 4
+cannot sell 5, only 3 left
+Units left: 3

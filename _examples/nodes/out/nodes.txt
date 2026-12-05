@@ -1,0 +1,12 @@
+Array
+(
+    [name] => Ada
+    [age] => 36
+    [email] => ada@example.com
+)
+Older than 30: ada, grace
+Count: 3
+Files in data/shop/contacts:
+  ada
+  grace
+  linus

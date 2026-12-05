@@ -1,0 +1,4 @@
+draft      can edit: yes
+in review  can edit: no
+published  can edit: no
+published  can edit: no

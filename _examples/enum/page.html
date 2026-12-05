@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/enum/page.html: edit that file, not projects/enum/index.html.
+     Every example and every output below comes from _examples/enum/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enum: enums as classes for PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Enum is an open-source PHP library for enums made of classes. Type hints accept only the values of an enum, enums inherit from each other to form taxonomies, and values carry their own methods. Works from PHP 5 on."
+    />
+    <meta property="og:title" content="Enum: enums as classes for PHP" />
+    <meta property="og:description" content="Enums made of classes: checked by type hints, arranged in taxonomies, with their own methods." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/enum/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Enum {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Enums as classes, <span class="hero-mark">checked by type hints</span></h1>
+            <p class="lead">
+              Each value of an enum is a class that extends
+              <span class="pl-kbd">divengine\enum</span>. A type hint then
+              accepts the values of its enum and refuses the rest, enums can
+              inherit from each other to form a taxonomy, and a value can carry
+              its own methods. It works on PHP versions without native enums,
+              and next to the native enums of PHP 8.1.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/enum/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 5 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: Cold is a class that extends Temperature; a function that asks for a Temperature accepts Cold and refuses Ice, which is a Weapon">
+            <li style="--n: 0"><small>class Cold extends Temperature</small><b>a value is a class</b></li>
+            <li style="--n: 1"><small>dress(new Cold())</small><b>accepted: a Temperature</b></li>
+            <li style="--n: 2"><small>dress(new Ice())</small><b>refused: Ice is a Weapon</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Enum {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Checked by type hints</h3>
+              <p>Two enums never mix, even where two constants would have shared a number.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/types.php</figcaption><pre data-lang="php">{{file:examples/types.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:types}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Taxonomies</h3>
+              <p>Enums inherit from each other. A function can ask for one branch, or for the whole tree.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/taxonomy.php</figcaption><pre data-lang="php">{{file:examples/taxonomy.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:taxonomy}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>Values with behavior</h3>
+              <p>A value can have methods and a value of its own, so no switch has to list every case.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/behavior.php</figcaption><pre data-lang="php">{{file:examples/behavior.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:behavior}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer require divengine/enum:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php examples/types.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The examples use PHP 7 syntax (return types). The examples, with
+            the commands to run them again with Enum {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/enum" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/enum/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/enum" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/enum/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Enum is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

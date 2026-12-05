@@ -1,0 +1,66 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "96b752c914bcefb95ea90afd4b804191",
+    "packages": [
+        {
+            "name": "divengine/orm",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/orm.git",
+                "reference": "8ddd960a0e8a7737ce08127508fb97079f011e00"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/orm/zipball/8ddd960a0e8a7737ce08127508fb97079f011e00",
+                "reference": "8ddd960a0e8a7737ce08127508fb97079f011e00",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-pdo": "*",
+                "php": ">=7.1.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Div PHP Object Relational Mapping",
+            "homepage": "https://divengine.com/orm",
+            "keywords": [
+                "Active Record",
+                "ado",
+                "dal",
+                "dao",
+                "orm"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/orm/issues",
+                "source": "https://github.com/divengine/orm/tree/master"
+            },
+            "time": "2019-09-19T04:04:54+00:00",
+            "published-time": "2019-09-19T04:06:04+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

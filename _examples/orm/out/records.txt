@@ -1,0 +1,6 @@
+Inserted: #1 Ada, created 2026-01-01
+Loaded 3 people:
+  #1 Ada    ada@example.com
+  #2 Linus  (no email)
+  #3 Grace  grace@example.com
+First with a grace@ email: Person #3 Grace

@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-nodes-examples",
+    "description": "The examples of divengine.org/projects/nodes/, run with this exact version.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "divengine/nodes": "2.0.0"
+    }
+}

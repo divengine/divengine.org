@@ -1,0 +1,8 @@
+refused ghost: the price must be positive
+Saved: apple
+Array
+(
+    [name] => Apple
+    [price] => 10
+    [code] => APPLE
+)

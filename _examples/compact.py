@@ -5,6 +5,7 @@ A compact page (projects/<name>/) shows a few real examples of one library. Its 
 _examples/<name>/ holds:
   composer.json   requires divengine/<name> at one exact version
   examples/*.php  one script per example, each loading vendor/autoload.php
+                  (a file they share, such as orm/connect.php, sits next to examples/)
   page.html       the page, with the markers below
 
     python3 _examples/compact.py run <name>     runs every example, saves out/<example>.txt

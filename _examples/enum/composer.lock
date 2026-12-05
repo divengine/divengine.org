@@ -1,0 +1,69 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "bb5ad33647c54a2d2b50a1b65f28a18d",
+    "packages": [
+        {
+            "name": "divengine/enum",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/enum.git",
+                "reference": "4b7e68ebb420ce0f6f5fe9cf03d2bfe8058e2491"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/enum/zipball/4b7e68ebb420ce0f6f5fe9cf03d2bfe8058e2491",
+                "reference": "4b7e68ebb420ce0f6f5fe9cf03d2bfe8058e2491",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.0.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@hotmail.com",
+                    "homepage": "https://rafageist.github.io",
+                    "role": "Founder"
+                }
+            ],
+            "description": "Div PHP Enum Solution",
+            "homepage": "https://divengine.com",
+            "keywords": [
+                "enums",
+                "php language"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/enum/issues",
+                "source": "https://github.com/divengine/enum/tree/v1.0.2"
+            },
+            "time": "2024-01-13T02:43:44+00:00",
+            "published-time": "2019-09-22T19:09:19+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

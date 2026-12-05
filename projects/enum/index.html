@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/enum/page.html: edit that file, not projects/enum/index.html.
+     Every example and every output below comes from _examples/enum/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enum: enums as classes for PHP | Divengine</title>
+    <meta
+      name="description"
+      content="Enum is an open-source PHP library for enums made of classes. Type hints accept only the values of an enum, enums inherit from each other to form taxonomies, and values carry their own methods. Works from PHP 5 on."
+    />
+    <meta property="og:title" content="Enum: enums as classes for PHP" />
+    <meta property="og:description" content="Enums made of classes: checked by type hints, arranged in taxonomies, with their own methods." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/enum/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Enum 1.0.2 &middot; Library for PHP</p>
+            <h1 id="title">Enums as classes, <span class="hero-mark">checked by type hints</span></h1>
+            <p class="lead">
+              Each value of an enum is a class that extends
+              <span class="pl-kbd">divengine\enum</span>. A type hint then
+              accepts the values of its enum and refuses the rest, enums can
+              inherit from each other to form a taxonomy, and a value can carry
+              its own methods. It works on PHP versions without native enums,
+              and next to the native enums of PHP 8.1.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/enum/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 5 or newer &middot; one class, no dependencies</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: Cold is a class that extends Temperature; a function that asks for a Temperature accepts Cold and refuses Ice, which is a Weapon">
+            <li style="--n: 0"><small>class Cold extends Temperature</small><b>a value is a class</b></li>
+            <li style="--n: 1"><small>dress(new Cold())</small><b>accepted: a Temperature</b></li>
+            <li style="--n: 2"><small>dress(new Ice())</small><b>refused: Ice is a Weapon</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with Enum 1.0.2. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Checked by type hints</h3>
+              <p>Two enums never mix, even where two constants would have shared a number.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/types.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Each value is a class. A type hint accepts the values of its enum and</span>
+<span class="tk-c1">// refuses the rest, even when two constants would have had the same number.</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\enum</span><span class="tk-p">;</span>
+
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Temperature</span> <span class="tk-k">extends</span> <span class="tk-nx">enum</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Hot</span> <span class="tk-k">extends</span> <span class="tk-nx">Temperature</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Cold</span> <span class="tk-k">extends</span> <span class="tk-nx">Temperature</span> <span class="tk-p">{}</span>
+
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Weapon</span> <span class="tk-k">extends</span> <span class="tk-nx">enum</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Fire</span> <span class="tk-k">extends</span> <span class="tk-nx">Weapon</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Ice</span> <span class="tk-k">extends</span> <span class="tk-nx">Weapon</span> <span class="tk-p">{}</span>
+
+<span class="tk-k">function</span> <span class="tk-nf">dress</span><span class="tk-p">(</span><span class="tk-nx">Temperature</span> <span class="tk-nv">$t</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$t</span> <span class="tk-nx">instanceof</span> <span class="tk-nx">Cold</span> <span class="tk-o">?</span> <span class="tk-s1">&#39;Wear a coat&#39;</span> <span class="tk-o">:</span> <span class="tk-s1">&#39;Wear a T-shirt&#39;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">echo</span> <span class="tk-nx">dress</span><span class="tk-p">(</span><span class="tk-k">new</span> <span class="tk-nx">Cold</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-nx">dress</span><span class="tk-p">(</span><span class="tk-k">new</span> <span class="tk-nx">Hot</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+
+<span class="tk-k">try</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-nx">dress</span><span class="tk-p">(</span><span class="tk-k">new</span> <span class="tk-nx">Ice</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span> <span class="tk-k">catch</span> <span class="tk-p">(</span><span class="tk-nx">TypeError</span> <span class="tk-nv">$e</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;Refused: Ice is a Weapon, not a Temperature</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-c1">// The value is the class name, unless the class gives one</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Value of Cold: &#39;</span><span class="tk-p">,</span> <span class="tk-k">new</span> <span class="tk-nx">Cold</span><span class="tk-p">(),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Wear a coat
+Wear a T-shirt
+Refused: Ice is a Weapon, not a Temperature
+Value of Cold: Cold</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Taxonomies</h3>
+              <p>Enums inherit from each other. A function can ask for one branch, or for the whole tree.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/taxonomy.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// Enums can inherit from each other: a taxonomy. A function can ask for</span>
+<span class="tk-c1">// a whole branch, and instanceof tells the branch of a value.</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\enum</span><span class="tk-p">;</span>
+
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Temperature</span> <span class="tk-k">extends</span> <span class="tk-nx">enum</span> <span class="tk-p">{}</span>
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Extreme</span> <span class="tk-k">extends</span> <span class="tk-nx">Temperature</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Fire</span> <span class="tk-k">extends</span> <span class="tk-nx">Extreme</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Ice</span> <span class="tk-k">extends</span> <span class="tk-nx">Extreme</span> <span class="tk-p">{}</span>
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Normal</span> <span class="tk-k">extends</span> <span class="tk-nx">Temperature</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Hot</span> <span class="tk-k">extends</span> <span class="tk-nx">Normal</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Cool</span> <span class="tk-k">extends</span> <span class="tk-nx">Normal</span> <span class="tk-p">{}</span>
+<span class="tk-k">class</span> <span class="tk-nc">Cold</span> <span class="tk-k">extends</span> <span class="tk-nx">Normal</span> <span class="tk-p">{}</span>
+
+<span class="tk-k">function</span> <span class="tk-nf">alarm</span><span class="tk-p">(</span><span class="tk-nx">Extreme</span> <span class="tk-nv">$t</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span>      <span class="tk-c1">// only the extreme ones</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$t</span> <span class="tk-nx">instanceof</span> <span class="tk-nx">Fire</span> <span class="tk-o">?</span> <span class="tk-s1">&#39;Call the fire department&#39;</span> <span class="tk-o">:</span> <span class="tk-s1">&#39;Warm up&#39;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">function</span> <span class="tk-nf">advice</span><span class="tk-p">(</span><span class="tk-nx">Temperature</span> <span class="tk-nv">$t</span><span class="tk-p">)</span><span class="tk-o">:</span> <span class="tk-nx">string</span> <span class="tk-c1">// any of them</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">if</span> <span class="tk-p">(</span><span class="tk-nv">$t</span> <span class="tk-nx">instanceof</span> <span class="tk-nx">Extreme</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+        <span class="tk-k">return</span> <span class="tk-nx">alarm</span><span class="tk-p">(</span><span class="tk-nv">$t</span><span class="tk-p">);</span>
+    <span class="tk-p">}</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$t</span> <span class="tk-nx">instanceof</span> <span class="tk-nx">Cold</span> <span class="tk-o">?</span> <span class="tk-s1">&#39;Wear a coat&#39;</span> <span class="tk-o">:</span> <span class="tk-s1">&#39;Enjoy the day&#39;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">foreach</span> <span class="tk-p">([</span><span class="tk-k">new</span> <span class="tk-nx">Fire</span><span class="tk-p">(),</span> <span class="tk-k">new</span> <span class="tk-nx">Ice</span><span class="tk-p">(),</span> <span class="tk-k">new</span> <span class="tk-nx">Hot</span><span class="tk-p">(),</span> <span class="tk-k">new</span> <span class="tk-nx">Cool</span><span class="tk-p">(),</span> <span class="tk-k">new</span> <span class="tk-nx">Cold</span><span class="tk-p">()]</span> <span class="tk-k">as</span> <span class="tk-nv">$t</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-nb">printf</span><span class="tk-p">(</span><span class="tk-s2">&quot;%-5s %-8s %s</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">,</span> <span class="tk-nb">get_class</span><span class="tk-p">(</span><span class="tk-nv">$t</span><span class="tk-p">),</span> <span class="tk-nb">get_parent_class</span><span class="tk-p">(</span><span class="tk-nv">$t</span><span class="tk-p">),</span> <span class="tk-nx">advice</span><span class="tk-p">(</span><span class="tk-nv">$t</span><span class="tk-p">));</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">try</span> <span class="tk-p">{</span>
+    <span class="tk-nx">alarm</span><span class="tk-p">(</span><span class="tk-k">new</span> <span class="tk-nx">Cool</span><span class="tk-p">());</span>
+<span class="tk-p">}</span> <span class="tk-k">catch</span> <span class="tk-p">(</span><span class="tk-nx">TypeError</span> <span class="tk-nv">$e</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;alarm(Cool) refused: Cool is Normal, not Extreme</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-p">}</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Fire  Extreme  Call the fire department
+Ice   Extreme  Warm up
+Hot   Normal   Enjoy the day
+Cool  Normal   Enjoy the day
+Cold  Normal   Wear a coat
+alarm(Cool) refused: Cool is Normal, not Extreme</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech pl-mech--wide" data-reveal>
+              <h3>Values with behavior</h3>
+              <p>A value can have methods and a value of its own, so no switch has to list every case.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/behavior.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// A value can carry its own behavior and data: methods and a value of its</span>
+<span class="tk-c1">// own replace a switch over every case.</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\enum</span><span class="tk-p">;</span>
+
+<span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-nc">Status</span> <span class="tk-k">extends</span> <span class="tk-nx">enum</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">abstract</span> <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">next</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">Status</span><span class="tk-p">;</span>
+    <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">canEdit</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">bool</span> <span class="tk-p">{</span> <span class="tk-k">return</span> <span class="tk-k">false</span><span class="tk-p">;</span> <span class="tk-p">}</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">class</span> <span class="tk-nc">Draft</span> <span class="tk-k">extends</span> <span class="tk-nx">Status</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">public</span> <span class="tk-nv">$value</span> <span class="tk-o">=</span> <span class="tk-s1">&#39;draft&#39;</span><span class="tk-p">;</span>
+    <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">next</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">Status</span> <span class="tk-p">{</span> <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-nx">Review</span><span class="tk-p">();</span> <span class="tk-p">}</span>
+    <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">canEdit</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">bool</span> <span class="tk-p">{</span> <span class="tk-k">return</span> <span class="tk-k">true</span><span class="tk-p">;</span> <span class="tk-p">}</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">class</span> <span class="tk-nc">Review</span> <span class="tk-k">extends</span> <span class="tk-nx">Status</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">public</span> <span class="tk-nv">$value</span> <span class="tk-o">=</span> <span class="tk-s1">&#39;in review&#39;</span><span class="tk-p">;</span>
+    <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">next</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">Status</span> <span class="tk-p">{</span> <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-nx">Published</span><span class="tk-p">();</span> <span class="tk-p">}</span>
+<span class="tk-p">}</span>
+
+<span class="tk-k">class</span> <span class="tk-nc">Published</span> <span class="tk-k">extends</span> <span class="tk-nx">Status</span>
+<span class="tk-p">{</span>
+    <span class="tk-k">public</span> <span class="tk-nv">$value</span> <span class="tk-o">=</span> <span class="tk-s1">&#39;published&#39;</span><span class="tk-p">;</span>
+    <span class="tk-k">public</span> <span class="tk-k">function</span> <span class="tk-nf">next</span><span class="tk-p">()</span><span class="tk-o">:</span> <span class="tk-nx">Status</span> <span class="tk-p">{</span> <span class="tk-k">return</span> <span class="tk-nv">$this</span><span class="tk-p">;</span> <span class="tk-p">}</span>
+<span class="tk-p">}</span>
+
+<span class="tk-nv">$status</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">Draft</span><span class="tk-p">();</span>
+<span class="tk-k">for</span> <span class="tk-p">(</span><span class="tk-nv">$i</span> <span class="tk-o">=</span> <span class="tk-mi">0</span><span class="tk-p">;</span> <span class="tk-nv">$i</span> <span class="tk-o">&lt;</span> <span class="tk-mi">4</span><span class="tk-p">;</span> <span class="tk-nv">$i</span><span class="tk-o">++</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-nb">printf</span><span class="tk-p">(</span><span class="tk-s2">&quot;%-10s can edit: %s</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">,</span> <span class="tk-nv">$status</span><span class="tk-p">,</span> <span class="tk-nv">$status</span><span class="tk-o">-&gt;</span><span class="tk-na">canEdit</span><span class="tk-p">()</span> <span class="tk-o">?</span> <span class="tk-s1">&#39;yes&#39;</span> <span class="tk-o">:</span> <span class="tk-s1">&#39;no&#39;</span><span class="tk-p">);</span>
+    <span class="tk-nv">$status</span> <span class="tk-o">=</span> <span class="tk-nv">$status</span><span class="tk-o">-&gt;</span><span class="tk-na">next</span><span class="tk-p">();</span>
+<span class="tk-p">}</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>draft      can edit: yes
+in review  can edit: no
+published  can edit: no
+published  can edit: no</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer.</p>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/enum:1.0.2</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Run an example</h3>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder of the project, then:</p>
+              <pre data-lang="bash">php<span class="tk-w"> </span>examples/types.php</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The examples use PHP 7 syntax (return types). The examples, with
+            the commands to run them again with Enum 1.0.2, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/enum" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/enum/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/enum" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/enum/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/enum" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Enum is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/enum" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

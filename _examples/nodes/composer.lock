@@ -1,0 +1,63 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "d0384977bf7c4578c999af7ef9f7eb66",
+    "packages": [
+        {
+            "name": "divengine/nodes",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/nodes.git",
+                "reference": "66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/nodes/zipball/66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4",
+                "reference": "66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Div PHP Nodes is a No-SQL Database System for PHP written in PHP",
+            "homepage": "https://divengine.com/nodes",
+            "keywords": [
+                "database",
+                "no-sql",
+                "serialization",
+                "storage"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/nodes/issues",
+                "source": "https://github.com/divengine/nodes/tree/v2.0.0"
+            },
+            "time": "2019-07-04T05:51:15+00:00",
+            "published-time": "2019-07-04T04:52:49+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

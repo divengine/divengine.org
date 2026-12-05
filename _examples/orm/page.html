@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/orm/page.html: edit that file, not projects/orm/index.html.
+     Every example and every output below comes from _examples/orm/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORM: database rows as PHP objects | Divengine</title>
+    <meta
+      name="description"
+      content="ORM is an open-source PHP library that maps database rows to PHP objects through class inheritance, over PDO: insert an object and read back what the database filled in, load tables as lists of objects, save and delete rows by their identity."
+    />
+    <meta property="og:title" content="ORM: database rows as PHP objects" />
+    <meta property="og:description" content="Database rows as PHP objects, mapped through class inheritance, over PDO." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/orm/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/orm" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">ORM {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Rows as PHP objects, <span class="hero-mark">mapped by classes</span></h1>
+            <p class="lead">
+              ORM maps a database to PHP classes through inheritance: one class
+              names the schema, a subclass the table, and another receives the
+              rows. Insert an object and read back what the database filled in,
+              load a table as a list of objects, and save or delete a row by
+              its identity. Column names in snake_case become properties in
+              camelCase.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#examples">See the examples</a>
+              <a class="button button-outline" href="https://github.com/divengine/orm/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/orm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 7.1 or newer &middot; PDO with PostgreSQL &middot; one class</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: a new Person object has no id; insert sends an INSERT that returns the row; the object gets the id and the date the database filled in">
+            <li style="--n: 0"><small>new Person([...])</small><b>an object, no id yet</b></li>
+            <li style="--n: 1"><small>insert()</small><b>INSERT ... RETURNING *</b></li>
+            <li style="--n: 2"><small>The object</small><b>#1 Ada, created 2026-01-01</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">What sets it apart</h2>
+            <p>Each example is a complete script, run with ORM {{version}}. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Classes map the tables</h3>
+              <p>Person receives rows of shop.person. Fields marked AUTOMATIC are left to the database and come back after the insert.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/records.php</figcaption><pre data-lang="php">{{file:examples/records.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:records}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Save and delete by identity</h3>
+              <p>The identity, id = :id, finds the row again to update or delete it.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/changes.php</figcaption><pre data-lang="php">{{file:examples/changes.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:changes}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Add it to a project</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Require it</h3>
+              <p>With Composer, then create the database the examples use.</p>
+              <pre data-lang="bash">composer require divengine/orm:{{version}}
+createdb divengine_orm_examples</pre>
+              <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder, next to <span class="pl-kbd">connect.php</span>, and run it:</p>
+              <pre data-lang="bash">php examples/records.php</pre>
+            </div>
+            <div class="pl-install-card pl-install-card--wide" data-reveal>
+              <h3>2. Connect</h3>
+              <p>Every example loads this file first. It connects to PostgreSQL and makes the table again, so each run starts empty.</p>
+              <figure class="pl-code"><figcaption>connect.php</figcaption><pre data-lang="php">{{file:connect.php}}</pre></figure>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            ORM 1.0.0 needs PostgreSQL. The examples, with the commands to
+            run them again with ORM {{version}}, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/orm" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/orm/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/orm" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/orm/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/orm" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>ORM is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/orm" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>
