@@ -36,6 +36,7 @@
     ></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page">
       <header class="site-header">
         <div class="brand">
@@ -52,7 +53,7 @@
           </div>
         </div>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#ecosystem">Ecosystem</a>
+          <a href="#featured">Featured</a>
           <a href="#projects">Projects</a>
           <a href="#studio">Studio</a>
           <a href="#mentor">Mentor</a>
@@ -67,266 +68,153 @@
         </a>
       </header>
 
-      <main>
+      <main id="main">
         <section class="hero" id="top">
           <div class="hero-content" data-reveal>
-            <p class="eyebrow">Divengine Software Solutions</p>
+            <p class="eyebrow">Divengine Open Source</p>
             <h1>
-              A focused ecosystem of open-source tools built for clarity, speed,
-              and shared development.
+              Tools that turn <span class="hero-mark">models into code</span>.
             </h1>
             <p class="lead">
-              From templates and routing to data engines and knowledge maps, each
-              project is designed to stay small, composable, and easy to extend.
-              Together they form a toolkit for shipping pragmatic software
-              across languages and runtimes. Contributions are welcome in every
-              repository.
+              Divengine builds open-source tools for model-driven development:
+              the Div template engine, divide, the IDE for building code
+              generators, and the frameworks and libraries around them. Small,
+              readable, and free to use, change and share.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#projects">
-                Explore Projects
-              </a>
-              <a
-                class="button button-outline"
-                href="https://github.com/divengine"
-                target="_blank"
-                rel="noopener"
-              >
-                Contribute on GitHub
-              </a>
+              <a class="button button-primary" href="https://github.com/divengine/divide" target="_blank" rel="noopener">Meet divide</a>
+              <a class="button button-outline" href="#projects">Explore projects</a>
+              <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <div class="hero-grid">
-              <div class="hero-card" data-reveal style="--delay: 0.1s">
-                <p class="hero-card-title">Open-source first</p>
-                <p class="hero-card-body">
-                  Built in public, improved by contributors, and shared openly.
-                </p>
-              </div>
-              <div class="hero-card" data-reveal style="--delay: 0.2s">
-                <p class="hero-card-title">Composable building blocks</p>
-                <p class="hero-card-body">
-                  Small libraries that do one job well and integrate cleanly.
-                </p>
-              </div>
-              <div class="hero-card" data-reveal style="--delay: 0.3s">
-                <p class="hero-card-title">Ecosystem mindset</p>
-                <p class="hero-card-body">
-                  Shared patterns across projects keep your stack coherent.
-                </p>
-              </div>
+            <ul class="hero-facts" aria-label="At a glance">
+              <li>Free software</li>
+              <li>PHP and Python</li>
+              <li>Linux and Windows</li>
+              <li>Terminal and browser</li>
+            </ul>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hv-frame hv-back">
+              <img src="images/turbodoo/desktop.png" alt="" width="1600" height="856" />
+            </div>
+            <div class="hv-frame hv-browser">
+              <div class="hv-bar"><span></span><span></span><span></span><em>127.0.0.1:8000</em></div>
+              <img src="images/divide/web-fixed.png" alt="" width="1280" height="800" />
+            </div>
+            <div class="hv-card">
+<pre><span class="k">[$products]</span> product =&gt;
+  {$product.name}
+<span class="k">[/$products]</span></pre>
+              <p>Div template</p>
             </div>
           </div>
-          <div
-            class="hero-slideshow"
-            data-reveal
-            style="--delay: 0.2s"
-            aria-roledescription="carousel"
-          >
+        </section>
+
+        <section class="pillars" aria-label="What we value">
+          <div class="hero-card" data-reveal>
+            <p class="hero-card-title">Open-source first</p>
+            <p class="hero-card-body">Built in public, improved by contributors, and shared openly.</p>
+          </div>
+          <div class="hero-card" data-reveal>
+            <p class="hero-card-title">Small building blocks</p>
+            <p class="hero-card-body">Each project does one job well and fits cleanly with the others.</p>
+          </div>
+          <div class="hero-card" data-reveal>
+            <p class="hero-card-title">Generators, not boilerplate</p>
+            <p class="hero-card-body">Write the rules once and let a checked generator write the repetitive code.</p>
+          </div>
+        </section>
+
+        <section class="showcase" id="featured" aria-labelledby="featured-title">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Featured</p>
+            <h2 id="featured-title">What we are building now</h2>
+          </div>
+          <div class="hero-slideshow showcase-slideshow" data-reveal aria-roledescription="carousel" aria-label="Featured projects">
             <div class="slideshow-top">
-              <p class="eyebrow">Project Overview</p>
+              <p class="eyebrow">Featured projects</p>
               <div class="slideshow-controls">
-                <button
-                  class="slide-button"
-                  type="button"
-                  data-slide="prev"
-                  aria-label="Previous project"
-                >
-                  Prev
-                </button>
-                <button
-                  class="slide-button"
-                  type="button"
-                  data-slide="next"
-                  aria-label="Next project"
-                >
-                  Next
-                </button>
+                <button class="slide-button" type="button" data-slide="pause" aria-pressed="false">Pause</button>
+                <button class="slide-button" type="button" data-slide="prev" aria-label="Previous project">Prev</button>
+                <button class="slide-button" type="button" data-slide="next" aria-label="Next project">Next</button>
               </div>
             </div>
-
-            <div class="slides" aria-live="polite">
-              <article class="slide is-active" aria-hidden="false">
-                <span class="slide-tag">Template Engine</span>
-                <h3>div</h3>
-                <p>
-                  Template engine and code generator with recursive compilation
-                  and custom dialects.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/div"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/div
-                  </a>
+            <div class="slides" aria-live="off">
+              <article class="slide slide--shot is-active" aria-hidden="false" aria-roledescription="slide" aria-label="divide">
+                <a class="slide-media" href="https://github.com/divengine/divide" target="_blank" rel="noopener" tabindex="-1">
+                  <img src="images/divide/hero.png" alt="divide: the project window, a Div template in the editor, and its rendered output side by side" width="1848" height="929" loading="lazy" />
+                </a>
+                <div class="slide-text">
+                  <span class="slide-tag">Application</span>
+                  <h3><a href="https://github.com/divengine/divide" target="_blank" rel="noopener">divide</a></h3>
+                  <p>An IDE for building code generators with Div. It checks templates as you type, renders them with the real engine, and shows how Div reached its output. In a terminal or in your browser.</p>
+                  <div class="slide-meta"><span class="slide-chip">Python</span><span class="slide-chip">Linux</span><span class="slide-chip">Windows</span></div>
+                  <div class="slide-links"><a href="https://github.com/divengine/divide" target="_blank" rel="noopener">Discover divide</a><a href="https://github.com/divengine/divide/releases/latest" target="_blank" rel="noopener">Download</a></div>
                 </div>
               </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Routing</span>
-                <h3>ways</h3>
-                <p>
-                  Control-point routing for HTTP and CLI with hooks, rules, and
-                  modular dispatch.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/ways"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/ways
-                  </a>
+              <article class="slide slide--shot" aria-hidden="true" aria-roledescription="slide" aria-label="turbodoo">
+                <a class="slide-media" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener" tabindex="-1">
+                  <img src="images/turbodoo/desktop.png" alt="turbodoo: a folder of Odoo addons, a Python model in the editor, its outline, and the results of Find in files" width="1600" height="856" loading="lazy" />
+                </a>
+                <div class="slide-text">
+                  <span class="slide-tag">Application</span>
+                  <h3><a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">turbodoo</a></h3>
+                  <p>An IDE for Odoo development, in the terminal: addons, models and fields, a language server, debugging and git, in overlapping windows.</p>
+                  <div class="slide-meta"><span class="slide-chip">Python</span><span class="slide-chip">Odoo</span></div>
+                  <div class="slide-links"><a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">Repository</a></div>
                 </div>
               </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Data Engine</span>
-                <h3>matrix</h3>
-                <p>
-                  Spreadsheet-style data with formulas, ranges, and exports to
-                  CSV, JSON, and SQL.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/matrix"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/matrix
-                  </a>
+              <article class="slide slide--shot" aria-hidden="true" aria-roledescription="slide" aria-label="TurboFrame">
+                <a class="slide-media" href="https://github.com/divengine/turboframe" target="_blank" rel="noopener" tabindex="-1">
+                  <img src="images/divide/theme-phosphor-amber.png" alt="divide with the phosphor amber theme: the windows, menus and status line come from TurboFrame" width="1482" height="880" loading="lazy" />
+                </a>
+                <div class="slide-text">
+                  <span class="slide-tag">Framework</span>
+                  <h3><a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">TurboFrame</a></h3>
+                  <p>Desktop applications for the terminal, the Turbo Vision way, in Python. Windows, menus, dialogs and themes, plus a web mode that serves the same application to a browser. divide and turbodoo are built on it.</p>
+                  <div class="slide-meta"><span class="slide-chip">Python</span><span class="slide-chip">Textual</span></div>
+                  <div class="slide-links"><a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">Repository</a></div>
                 </div>
               </article>
+              <article class="slide slide--shot" aria-hidden="true" aria-roledescription="slide" aria-label="Div">
+                <div class="slide-media slide-media--code" role="img" aria-label="A Div template, its data, and the text Div makes from them">
+<pre><span class="k">template</span>  [$products] product =&gt;
+            - {$product.name}: {$product.price}
+          [/$products]
 
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Python</span>
-                <h3>pyvault</h3>
-                <p>
-                  Generates Obsidian vaults from Python codebases and visualizes
-                  modules, classes, and calls.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">Python</span>
-                  <a
-                    href="https://github.com/divengine/pyvault"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/pyvault
-                  </a>
+<span class="k">data</span>      {"products": [{"name": "Potato", "price": 1.5},
+                    {"name": "Onion", "price": 0.8}]}
+
+<span class="k">output</span>    - Potato: 1.5
+          - Onion: 0.8</pre>
+                </div>
+                <div class="slide-text">
+                  <span class="slide-tag">Library</span>
+                  <h3><a href="https://github.com/divengine/div" target="_blank" rel="noopener">Div</a></h3>
+                  <p>The template engine at the heart of the ecosystem. It turns models and data into code, configuration or any other text, in dialects of your own.</p>
+                  <div class="slide-meta"><span class="slide-chip">PHP</span></div>
+                  <div class="slide-links"><a href="https://github.com/divengine/div" target="_blank" rel="noopener">Repository</a><a href="https://github.com/divengine/div/wiki" target="_blank" rel="noopener">Documentation</a></div>
                 </div>
               </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Runtime</span>
-                <h3>laze</h3>
-                <p>
-                  Lazy immutable values powered by closures and optional
-                  constraints for safe config.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/laze"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/laze
-                  </a>
-                </div>
-              </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Types</span>
-                <h3>enum</h3>
-                <p>
-                  Class-based enum pattern with inheritance for legacy PHP and
-                  polymorphic workflows.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/enum"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/enum
-                  </a>
-                </div>
-              </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Interop</span>
-                <h3>ajaxmap</h3>
-                <p>
-                  Expose registered PHP functions and methods directly to the
-                  browser via a simple mapping layer.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/ajaxmap"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/ajaxmap
-                  </a>
-                </div>
-              </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Storage</span>
-                <h3>nodes</h3>
-                <p>
-                  File-based node database with schemas, indexing, and lightweight
-                  search.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/nodes"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/nodes
-                  </a>
-                </div>
-              </article>
-
-              <article class="slide" aria-hidden="true">
-                <span class="slide-tag">Persistence</span>
-                <h3>orm</h3>
-                <p>
-                  Minimal ORM that maps records and tables to explicit class
-                  hierarchies.
-                </p>
-                <div class="slide-meta">
-                  <span class="slide-chip">PHP</span>
-                  <a
-                    href="https://github.com/divengine/orm"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    github.com/divengine/orm
-                  </a>
+              <article class="slide slide--shot" aria-hidden="true" aria-roledescription="slide" aria-label="Runner">
+                <a class="slide-media" href="https://github.com/divengine/runner" target="_blank" rel="noopener" tabindex="-1">
+                  <img src="images/divide/flow-designer-120.png" alt="A Runner Flow open in the Flow Designer of divide: its blocks, their steps, and the jumps between them" width="1482" height="880" loading="lazy" />
+                </a>
+                <div class="slide-text">
+                  <span class="slide-tag">Developer tool</span>
+                  <h3><a href="https://github.com/divengine/runner" target="_blank" rel="noopener">Runner</a></h3>
+                  <p>A small PHP engine that runs flows: ordered steps that share one context. You can design and simulate its Flows in divide.</p>
+                  <div class="slide-meta"><span class="slide-chip">PHP</span></div>
+                  <div class="slide-links"><a href="https://github.com/divengine/runner" target="_blank" rel="noopener">Repository</a></div>
                 </div>
               </article>
             </div>
-
-            <div class="slide-dots" role="tablist" aria-label="Project slides">
-              <button class="slide-dot is-active" type="button" data-slide-to="0" aria-label="div"></button>
-              <button class="slide-dot" type="button" data-slide-to="1" aria-label="ways"></button>
-              <button class="slide-dot" type="button" data-slide-to="2" aria-label="matrix"></button>
-              <button class="slide-dot" type="button" data-slide-to="3" aria-label="pyvault"></button>
-              <button class="slide-dot" type="button" data-slide-to="4" aria-label="laze"></button>
-              <button class="slide-dot" type="button" data-slide-to="5" aria-label="enum"></button>
-              <button class="slide-dot" type="button" data-slide-to="6" aria-label="ajaxmap"></button>
-              <button class="slide-dot" type="button" data-slide-to="7" aria-label="nodes"></button>
-              <button class="slide-dot" type="button" data-slide-to="8" aria-label="orm"></button>
+            <div class="slide-dots" aria-label="Choose a project">
+              <button class="slide-dot is-active" type="button" data-slide-to="0" aria-label="Show divide"></button>
+              <button class="slide-dot" type="button" data-slide-to="1" aria-label="Show turbodoo"></button>
+              <button class="slide-dot" type="button" data-slide-to="2" aria-label="Show TurboFrame"></button>
+              <button class="slide-dot" type="button" data-slide-to="3" aria-label="Show Div"></button>
+              <button class="slide-dot" type="button" data-slide-to="4" aria-label="Show Runner"></button>
             </div>
           </div>
         </section>
@@ -372,15 +260,99 @@
         <section class="projects" id="projects">
           <div class="section-head" data-reveal>
             <p class="eyebrow">Project Atlas</p>
-            <h2>Nine projects, one coherent toolkit</h2>
+            <h2>Applications, frameworks, libraries and tools</h2>
             <p>
-              Each library solves a focused problem. Pick one, or combine them
-              to shape a lightweight stack.
+              Every project solves one problem well. Some are complete
+              applications, others are pieces you build with.
             </p>
           </div>
 
-          <div class="project-grid">
-            <article class="project-card featured project-card--div" data-reveal>
+          <div class="project-group" id="applications">
+            <div class="project-group-head" data-reveal>
+              <h3>Applications</h3>
+              <p>Complete tools you install and use every day.</p>
+            </div>
+            <div class="project-grid">
+            <article class="project-card project-card--app featured" data-reveal>
+              <div class="project-tag">IDE for generators</div>
+              <a class="project-shot" href="https://github.com/divengine/divide" target="_blank" rel="noopener" tabindex="-1">
+                <img src="images/divide/hero.png" alt="divide: a Div template and its rendered output side by side" loading="lazy" width="1482" height="880" />
+              </a>
+              <h3>divide</h3>
+              <p>Build, test and debug code generators made with Div templates. It renders with the real engine, traces how Div reached its output, and runs in a terminal or in your browser.</p>
+              <a href="https://github.com/divengine/divide" target="_blank" rel="noopener">Discover divide</a>
+              <a href="https://github.com/divengine/divide" target="_blank" rel="noopener">Repository</a>
+            </article>
+            <article class="project-card project-card--app" data-reveal>
+              <div class="project-tag">IDE for Odoo</div>
+              <a class="project-shot" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener" tabindex="-1">
+                <img src="images/turbodoo/desktop.png" alt="turbodoo: a Python model of an Odoo addon in the editor, with its outline" loading="lazy" width="1482" height="880" />
+              </a>
+              <h3>turbodoo</h3>
+              <p>An IDE for Odoo addons, in the terminal: models and fields at a glance, a Python language server, debugging and git.</p>
+              <a href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">Repository</a>
+            </article>
+            </div>
+          </div>
+          <div class="project-group" id="frameworks">
+            <div class="project-group-head" data-reveal>
+              <h3>Frameworks</h3>
+              <p>Foundations to build your own applications on.</p>
+            </div>
+            <div class="project-grid">
+            <article class="project-card project-card--framework" data-reveal>
+              <div class="project-tag">Terminal applications</div>
+              <h3>TurboFrame</h3>
+              <p>A Python framework for desktop-style terminal applications in the Turbo Vision tradition: windows, menus, dialogs, themes, and a web mode. divide and turbodoo are built on it.</p>
+              <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">View on GitHub</a>
+            </article>
+            <article class="project-card project-card--ways" data-reveal style="--delay: 0.1s">
+              <div class="project-tag">Routing</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="ways"
+                aria-label="Open code example for ways"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <path class="stroke" d="M18 22 H66 L94 50 H142" />
+                  <circle class="accent-fill" cx="18" cy="22" r="4" />
+                  <circle class="accent-fill" cx="66" cy="22" r="4" />
+                  <circle class="accent-fill" cx="94" cy="50" r="4" />
+                  <circle class="accent-fill" cx="142" cy="50" r="4" />
+                  <path class="accent" d="M136 44 L142 50 L136 56" />
+                </svg>
+              </div>
+              <h3>ways</h3>
+              <p>
+                A control-point router for HTTP and CLI flows with hooks, rules,
+                and modular dispatch.
+              </p>
+              <a
+                href="https://github.com/divengine/ways"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            </div>
+          </div>
+          <div class="project-group" id="libraries">
+            <div class="project-group-head" data-reveal>
+              <h3>Libraries</h3>
+              <p>Focused building blocks for PHP projects. Use one, or combine several.</p>
+            </div>
+            <div class="project-grid">
+            <article class="project-card project-card--div" data-reveal>
               <div class="project-tag">Template Engine</div>
               <button
                 class="project-example-trigger"
@@ -420,46 +392,6 @@
                 View on GitHub
               </a>
             </article>
-
-            <article class="project-card project-card--ways" data-reveal style="--delay: 0.1s">
-              <div class="project-tag">Routing</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="ways"
-                aria-label="Open code example for ways"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <path class="stroke" d="M18 22 H66 L94 50 H142" />
-                  <circle class="accent-fill" cx="18" cy="22" r="4" />
-                  <circle class="accent-fill" cx="66" cy="22" r="4" />
-                  <circle class="accent-fill" cx="94" cy="50" r="4" />
-                  <circle class="accent-fill" cx="142" cy="50" r="4" />
-                  <path class="accent" d="M136 44 L142 50 L136 56" />
-                </svg>
-              </div>
-              <h3>ways</h3>
-              <p>
-                A control-point router for HTTP and CLI flows with hooks, rules,
-                and modular dispatch.
-              </p>
-              <a
-                href="https://github.com/divengine/ways"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
-
             <article class="project-card project-card--matrix" data-reveal style="--delay: 0.2s">
               <div class="project-tag">Data Engine</div>
               <button
@@ -499,7 +431,226 @@
                 View on GitHub
               </a>
             </article>
-
+            <article class="project-card project-card--nodes" data-reveal style="--delay: 0.7s">
+              <div class="project-tag">Storage</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="nodes"
+                aria-label="Open code example for nodes"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <circle class="accent-fill" cx="28" cy="24" r="4" />
+                  <circle class="accent-fill" cx="60" cy="46" r="4" />
+                  <circle class="accent-fill" cx="92" cy="26" r="4" />
+                  <circle class="accent-fill" cx="120" cy="50" r="4" />
+                  <circle class="accent-fill" cx="48" cy="60" r="4" />
+                  <path class="stroke" d="M28 24 L60 46 L92 26 L120 50" />
+                  <path class="stroke" d="M60 46 L48 60" />
+                  <path class="stroke" d="M60 46 L92 26" />
+                </svg>
+              </div>
+              <h3>nodes</h3>
+              <p>
+                A file-based node database with schemas, indexing, and
+                lightweight search.
+              </p>
+              <a
+                href="https://github.com/divengine/nodes"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            <article class="project-card project-card--orm" data-reveal style="--delay: 0.8s">
+              <div class="project-tag">Persistence</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="orm"
+                aria-label="Open code example for orm"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <rect class="fill" x="18" y="16" width="64" height="48" rx="6" />
+                  <rect class="stroke" x="18" y="16" width="64" height="48" rx="6" />
+                  <path class="stroke" d="M18 32 H82" />
+                  <path class="stroke" d="M18 48 H82" />
+                  <circle class="fill" cx="120" cy="40" r="16" />
+                  <circle class="stroke" cx="120" cy="40" r="16" />
+                  <path class="accent" d="M82 40 H104" />
+                  <path class="accent" d="M98 34 L104 40 L98 46" />
+                </svg>
+              </div>
+              <h3>orm</h3>
+              <p>
+                A minimal ORM that maps records and tables to PHP objects with
+                explicit class hierarchies.
+              </p>
+              <a
+                href="https://github.com/divengine/orm"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            <article class="project-card project-card--laze" data-reveal style="--delay: 0.4s">
+              <div class="project-tag">Runtime</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="laze"
+                aria-label="Open code example for laze"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <circle class="stroke" cx="80" cy="40" r="24" />
+                  <path class="stroke" d="M66 28 H94" />
+                  <path class="stroke" d="M66 52 H94" />
+                  <path class="accent" d="M66 28 L94 52" />
+                  <path class="accent" d="M94 28 L66 52" />
+                  <circle class="accent-fill" cx="80" cy="40" r="3" />
+                </svg>
+              </div>
+              <h3>laze</h3>
+              <p>
+                Lazy immutable values backed by closures and optional
+                constraints for safe runtime config.
+              </p>
+              <a
+                href="https://github.com/divengine/laze"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            <article class="project-card project-card--enum" data-reveal style="--delay: 0.5s">
+              <div class="project-tag">Types</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="enum"
+                aria-label="Open code example for enum"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <circle class="accent-fill" cx="80" cy="18" r="4" />
+                  <circle class="accent-fill" cx="40" cy="56" r="4" />
+                  <circle class="accent-fill" cx="80" cy="56" r="4" />
+                  <circle class="accent-fill" cx="120" cy="56" r="4" />
+                  <path class="stroke" d="M80 22 V38" />
+                  <path class="stroke" d="M80 38 H40" />
+                  <path class="stroke" d="M80 38 H120" />
+                  <path class="stroke" d="M40 38 V52" />
+                  <path class="stroke" d="M80 38 V52" />
+                  <path class="stroke" d="M120 38 V52" />
+                </svg>
+              </div>
+              <h3>enum</h3>
+              <p>
+                A class-based enum pattern with inheritance for legacy PHP and
+                polymorphic workflows.
+              </p>
+              <a
+                href="https://github.com/divengine/enum"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            <article class="project-card project-card--ajaxmap" data-reveal style="--delay: 0.6s">
+              <div class="project-tag">Interop</div>
+              <button
+                class="project-example-trigger"
+                type="button"
+                data-example="ajaxmap"
+                aria-label="Open code example for ajaxmap"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 7 L3 12 L8 17" />
+                  <path d="M16 7 L21 12 L16 17" />
+                  <path d="M10 20 L14 4" />
+                </svg>
+              </button>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 160 80" role="presentation">
+                  <rect class="fill" x="18" y="22" width="40" height="36" rx="6" />
+                  <rect class="stroke" x="18" y="22" width="40" height="36" rx="6" />
+                  <rect class="fill" x="102" y="18" width="40" height="44" rx="6" />
+                  <rect class="stroke" x="102" y="18" width="40" height="44" rx="6" />
+                  <path class="accent" d="M60 34 H100" />
+                  <path class="accent" d="M94 28 L100 34 L94 40" />
+                  <path class="stroke" d="M100 52 H60" />
+                  <path class="stroke" d="M66 46 L60 52 L66 58" />
+                </svg>
+              </div>
+              <h3>ajaxmap</h3>
+              <p>
+                Expose PHP functions and static methods to the browser through a
+                focused AJAX mapping layer.
+              </p>
+              <a
+                href="https://github.com/divengine/ajaxmap"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub
+              </a>
+            </article>
+            </div>
+          </div>
+          <div class="project-group" id="tools">
+            <div class="project-group-head" data-reveal>
+              <h3>Developer tools</h3>
+              <p>Engines and helpers for the development workflow.</p>
+            </div>
+            <div class="project-grid">
+            <article class="project-card project-card--tool" data-reveal>
+              <div class="project-tag">Flow engine</div>
+              <h3>Runner</h3>
+              <p>A lightweight PHP engine that runs flows: ordered blocks of steps that share one context. divide designs, checks and simulates its Flows.</p>
+              <a href="https://github.com/divengine/runner" target="_blank" rel="noopener">View on GitHub</a>
+            </article>
+            <article class="project-card project-card--tool" data-reveal>
+              <div class="project-tag">Dialect creator</div>
+              <h3>Dialector</h3>
+              <p>Create your own Div dialect, the set of tags a template uses, section by section. It is also built into divide.</p>
+              <a href="https://github.com/divengine/dialector" target="_blank" rel="noopener">View on GitHub</a>
+            </article>
             <article class="project-card project-card--pyvault" data-reveal style="--delay: 0.3s">
               <div class="project-tag">Python</div>
               <button
@@ -544,211 +695,7 @@
                 View on GitHub
               </a>
             </article>
-
-            <article class="project-card project-card--laze" data-reveal style="--delay: 0.4s">
-              <div class="project-tag">Runtime</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="laze"
-                aria-label="Open code example for laze"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <circle class="stroke" cx="80" cy="40" r="24" />
-                  <path class="stroke" d="M66 28 H94" />
-                  <path class="stroke" d="M66 52 H94" />
-                  <path class="accent" d="M66 28 L94 52" />
-                  <path class="accent" d="M94 28 L66 52" />
-                  <circle class="accent-fill" cx="80" cy="40" r="3" />
-                </svg>
-              </div>
-              <h3>laze</h3>
-              <p>
-                Lazy immutable values backed by closures and optional
-                constraints for safe runtime config.
-              </p>
-              <a
-                href="https://github.com/divengine/laze"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
-
-            <article class="project-card project-card--enum" data-reveal style="--delay: 0.5s">
-              <div class="project-tag">Types</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="enum"
-                aria-label="Open code example for enum"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <circle class="accent-fill" cx="80" cy="18" r="4" />
-                  <circle class="accent-fill" cx="40" cy="56" r="4" />
-                  <circle class="accent-fill" cx="80" cy="56" r="4" />
-                  <circle class="accent-fill" cx="120" cy="56" r="4" />
-                  <path class="stroke" d="M80 22 V38" />
-                  <path class="stroke" d="M80 38 H40" />
-                  <path class="stroke" d="M80 38 H120" />
-                  <path class="stroke" d="M40 38 V52" />
-                  <path class="stroke" d="M80 38 V52" />
-                  <path class="stroke" d="M120 38 V52" />
-                </svg>
-              </div>
-              <h3>enum</h3>
-              <p>
-                A class-based enum pattern with inheritance for legacy PHP and
-                polymorphic workflows.
-              </p>
-              <a
-                href="https://github.com/divengine/enum"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
-
-            <article class="project-card project-card--ajaxmap" data-reveal style="--delay: 0.6s">
-              <div class="project-tag">Interop</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="ajaxmap"
-                aria-label="Open code example for ajaxmap"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <rect class="fill" x="18" y="22" width="40" height="36" rx="6" />
-                  <rect class="stroke" x="18" y="22" width="40" height="36" rx="6" />
-                  <rect class="fill" x="102" y="18" width="40" height="44" rx="6" />
-                  <rect class="stroke" x="102" y="18" width="40" height="44" rx="6" />
-                  <path class="accent" d="M60 34 H100" />
-                  <path class="accent" d="M94 28 L100 34 L94 40" />
-                  <path class="stroke" d="M100 52 H60" />
-                  <path class="stroke" d="M66 46 L60 52 L66 58" />
-                </svg>
-              </div>
-              <h3>ajaxmap</h3>
-              <p>
-                Expose PHP functions and static methods to the browser through a
-                focused AJAX mapping layer.
-              </p>
-              <a
-                href="https://github.com/divengine/ajaxmap"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
-
-            <article class="project-card project-card--nodes" data-reveal style="--delay: 0.7s">
-              <div class="project-tag">Storage</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="nodes"
-                aria-label="Open code example for nodes"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <circle class="accent-fill" cx="28" cy="24" r="4" />
-                  <circle class="accent-fill" cx="60" cy="46" r="4" />
-                  <circle class="accent-fill" cx="92" cy="26" r="4" />
-                  <circle class="accent-fill" cx="120" cy="50" r="4" />
-                  <circle class="accent-fill" cx="48" cy="60" r="4" />
-                  <path class="stroke" d="M28 24 L60 46 L92 26 L120 50" />
-                  <path class="stroke" d="M60 46 L48 60" />
-                  <path class="stroke" d="M60 46 L92 26" />
-                </svg>
-              </div>
-              <h3>nodes</h3>
-              <p>
-                A file-based node database with schemas, indexing, and
-                lightweight search.
-              </p>
-              <a
-                href="https://github.com/divengine/nodes"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
-
-            <article class="project-card project-card--orm" data-reveal style="--delay: 0.8s">
-              <div class="project-tag">Persistence</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="orm"
-                aria-label="Open code example for orm"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <rect class="fill" x="18" y="16" width="64" height="48" rx="6" />
-                  <rect class="stroke" x="18" y="16" width="64" height="48" rx="6" />
-                  <path class="stroke" d="M18 32 H82" />
-                  <path class="stroke" d="M18 48 H82" />
-                  <circle class="fill" cx="120" cy="40" r="16" />
-                  <circle class="stroke" cx="120" cy="40" r="16" />
-                  <path class="accent" d="M82 40 H104" />
-                  <path class="accent" d="M98 34 L104 40 L98 46" />
-                </svg>
-              </div>
-              <h3>orm</h3>
-              <p>
-                A minimal ORM that maps records and tables to PHP objects with
-                explicit class hierarchies.
-              </p>
-              <a
-                href="https://github.com/divengine/orm"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
+            </div>
           </div>
         </section>
 

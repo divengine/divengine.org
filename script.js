@@ -17,7 +17,9 @@ if ("IntersectionObserver" in window) {
 
   revealElements.forEach((el, index) => {
     if (!el.style.getPropertyValue("--delay")) {
-      el.style.setProperty("--delay", `${index * 0.08}s`);
+      // A short ripple among neighbours: the delay used to grow with the element's place on the page, so
+      // the sections near the end (Studio, Mentor) appeared seconds after they were scrolled into view.
+      el.style.setProperty("--delay", `${(index % 4) * 0.08}s`);
     }
     observer.observe(el);
   });
@@ -51,14 +53,59 @@ if (slideshow) {
     }
   };
 
+  // It moves on by itself only when nothing asks it to wait: the Pause button, the mouse or the keyboard
+  // focus on it, a hidden tab, or a system that asks for reduced motion.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pauseButton = slideshow.querySelector("[data-slide='pause']");
+  let paused = reducedMotion.matches;
+  let held = false;
+
+  const stopTimer = () => {
+    clearInterval(timerId);
+    timerId = null;
+  };
+
   const startTimer = () => {
-    if (timerId) {
-      clearInterval(timerId);
+    stopTimer();
+    if (paused || held || document.hidden) {
+      return;
     }
     timerId = setInterval(() => {
       setActiveSlide(current + 1);
-    }, 6500);
+    }, 7000);
   };
+
+  const showPaused = () => {
+    if (pauseButton) {
+      pauseButton.textContent = paused ? "Play" : "Pause";
+      pauseButton.setAttribute("aria-pressed", String(paused));
+    }
+  };
+
+  pauseButton?.addEventListener("click", () => {
+    paused = !paused;
+    showPaused();
+    startTimer();
+  });
+
+  ["mouseenter", "focusin"].forEach((name) =>
+    slideshow.addEventListener(name, () => {
+      held = true;
+      stopTimer();
+    })
+  );
+  slideshow.addEventListener("mouseleave", () => {
+    held = slideshow.contains(document.activeElement);
+    startTimer();
+  });
+  slideshow.addEventListener("focusout", (event) => {
+    if (!slideshow.contains(event.relatedTarget)) {
+      held = slideshow.matches(":hover");
+      startTimer();
+    }
+  });
+
+  showPaused();
 
   prevButton?.addEventListener("click", () => {
     setActiveSlide(current - 1);
@@ -77,13 +124,7 @@ if (slideshow) {
     });
   });
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearInterval(timerId);
-    } else {
-      startTimer();
-    }
-  });
+  document.addEventListener("visibilitychange", startTimer);
 
   startTimer();
 }
@@ -150,4 +191,29 @@ if (modal && exampleButtons.length) {
       closeModal();
     }
   });
+}
+
+// Screencasts play only while they are on screen, and never by themselves when the system asks for
+// reduced motion (their controls stay available).
+const screencasts = Array.from(document.querySelectorAll("video[data-autoplay]"));
+
+if (screencasts.length) {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) {
+    screencasts.forEach((video) => video.setAttribute("controls", ""));
+  } else {
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.play().catch(() => entry.target.setAttribute("controls", ""));
+          } else {
+            entry.target.pause();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    screencasts.forEach((video) => watcher.observe(video));
+  }
 }
