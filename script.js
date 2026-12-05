@@ -332,3 +332,47 @@ document.querySelectorAll("[data-stepper]").forEach((stepper) => {
   tabs.forEach((tab) => tab.addEventListener("click", () => setTimeout(update)));
   update();
 });
+
+// Trace players: Previous and Next move through the recorded events. The step of the event is
+// lit in its lane, the steps already run are marked, and the context after the event is shown.
+// Without JavaScript the events are a plain list.
+document.querySelectorAll("[data-player]").forEach((player) => {
+  const events = Array.from(player.querySelectorAll(".pl-events li"));
+  const cards = new Map(Array.from(player.querySelectorAll(".pl-lane li")).map((li) => [li.dataset.node, li]));
+  const lanes = new Map(Array.from(player.querySelectorAll(".pl-lane")).map((lane) => [lane.dataset.block, lane]));
+  const count = player.querySelector("[data-player-count]");
+  const context = player.querySelector("[data-player-context]");
+  const prev = player.querySelector("[data-player-prev]");
+  const next = player.querySelector("[data-player-next]");
+  const list = player.querySelector(".pl-events");
+  let index = 0;
+
+  const show = (i) => {
+    index = Math.max(0, Math.min(events.length - 1, i));
+    cards.forEach((card) => card.classList.remove("is-current", "is-done"));
+    lanes.forEach((lane) => lane.classList.remove("is-active"));
+    // The steps that started in this run, before this event, are marked as done.
+    let runStart = index;
+    while (runStart > 0 && events[runStart].dataset.type !== "run.start") runStart -= 1;
+    events.slice(runStart, index).forEach((li) => {
+      if (li.dataset.type === "step.start") cards.get(li.dataset.node)?.classList.add("is-done");
+    });
+    const li = events[index];
+    const node = li.dataset.node;
+    if (node) {
+      lanes.get(node.split(".")[0])?.classList.add("is-active");
+      cards.get(node)?.classList.add("is-current");
+    }
+    events.forEach((item, k) => item.classList.toggle("is-current", k === index));
+    list.scrollTop = li.offsetTop - list.clientHeight / 2 + li.offsetHeight / 2;
+    context.textContent = li.dataset.context;
+    count.textContent = `Event ${index + 1} of ${events.length}`;
+    prev.disabled = index === 0;
+    next.disabled = index === events.length - 1;
+  };
+
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  events.forEach((li, k) => li.addEventListener("click", () => show(k)));
+  show(0);
+});

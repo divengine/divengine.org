@@ -1,0 +1,10 @@
+id: hello
+blocks:
+  main:
+    steps:
+      greeting:
+        activity: greet
+      wait:
+        pause: true
+      shout:
+        activity: shout

@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-runner-examples",
+    "description": "The Runner examples of divengine.org/projects/runner/, run with this exact Runner version.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.1",
+        "divengine/runner": "0.3.0"
+    }
+}

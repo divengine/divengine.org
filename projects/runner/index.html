@@ -1,0 +1,710 @@
+<!doctype html>
+<!-- Built by _examples/runner/build.py from _examples/runner/page.html: edit that file, not projects/runner/index.html.
+     Every flow, command, output and trace event below comes from _examples/runner and the output of run.py. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runner: flows that run, wait and resume | Divengine</title>
+    <meta
+      name="description"
+      content="Runner is an open-source PHP engine that runs flows: blocks of steps that share one context, with conditions, calls, jumps and pauses. A paused flow resumes later, even in another process."
+    />
+    <meta property="og:title" content="Runner: flows that run, wait and resume" />
+    <meta
+      property="og:description"
+      content="A PHP engine for flows of steps that share one context, with calls, jumps, pauses and resume."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/runner/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#run">A real run</a>
+          <a href="#simulate">Simulation</a>
+          <a href="#install">Install</a>
+          <a href="../../#projects">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/runner" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <!-- Hero: the promise, and an illustration of a run that pauses and resumes -->
+        <section class="pl-hero" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Runner 0.3.0 &middot; Library for PHP</p>
+            <h1 id="title">Flows that run, wait <span class="hero-mark">and resume</span></h1>
+            <p class="lead">
+              Runner runs flows: blocks of steps that share one context. A step
+              can check a condition, call a PHP function, run another block and
+              come back, jump, or pause. A paused flow picks up later, even in
+              another process, right after the step where it stopped. Use it
+              for orders and approvals, data jobs, or code generators.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#run">Watch a real run</a>
+              <a class="button button-outline" href="https://github.com/divengine/runner/blob/main/docs/README.md" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/runner" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.1 or newer &middot; one file, no dependencies</p>
+          </div>
+          <div class="pl-run" data-play data-reveal role="img" aria-label="An illustration: the steps of block main run one by one, main calls block review, review pauses and the context is saved, then the run resumes and main finishes">
+            <div class="pl-run-lane" aria-hidden="true">
+              <p>main <span class="pl-lane-entry">entry</span></p>
+              <div class="pl-run-card" style="--n: 0"><b>total</b><small>activity</small></div>
+              <div class="pl-run-card" style="--n: 1"><b>review</b><small>call review.check</small></div>
+              <div class="pl-run-card" style="--n: 4"><b>receipt</b><small>activity</small></div>
+            </div>
+            <div class="pl-run-lane" aria-hidden="true">
+              <p>review</p>
+              <div class="pl-run-card" style="--n: 2"><b>check</b><small>condition, pause</small></div>
+              <div class="pl-run-badge">paused &middot; context saved</div>
+              <div class="pl-run-badge pl-run-badge--resume">resumed later, in a new process</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- What a flow is: the YAML, the functions, and the order of a step's keys -->
+        <section class="pl-section" aria-labelledby="flow-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">What a flow is</p>
+              <h2 id="flow-title">Blocks of steps, written in YAML</h2>
+              <p>
+                A flow is a YAML file. The first block is where the flow starts.
+                Each step does its work through small PHP files that return a
+                function, and every step reads and writes the same context: a
+                PHP array.
+              </p>
+              <p>A step can have these keys. They run in this order:</p>
+              <ol class="pl-keys">
+                <li><b>condition</b> If it is false, the rest of the step is skipped.</li>
+                <li><b>context</b> Values merged into the context.</li>
+                <li><b>call</b> Runs another block, then comes back to this step.</li>
+                <li><b>activity</b> A PHP function. What it returns is kept under the step's name.</li>
+                <li><b>jump</b> Goes to another step and does not come back.</li>
+                <li><b>pause</b> Stops the run. The next run continues after this step.</li>
+              </ol>
+            </div>
+            <div data-reveal>
+              <div class="pl-tablist" role="tablist" aria-label="Files of the order example">
+                <button class="pl-tab" role="tab" type="button" id="t-yml" aria-controls="p-yml" aria-selected="true">order.yml</button>
+                <button class="pl-tab" role="tab" type="button" id="t-total" aria-controls="p-total" aria-selected="false">compute_total.php</button>
+                <button class="pl-tab" role="tab" type="button" id="t-review" aria-controls="p-review" aria-selected="false">needs_review.php</button>
+                <button class="pl-tab" role="tab" type="button" id="t-receipt" aria-controls="p-receipt" aria-selected="false">format_receipt.php</button>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-yml" aria-labelledby="t-yml">
+                <p class="pl-panel-title">flows/order.yml</p>
+                <figure class="pl-code"><figcaption>Flow <span>flows/order.yml</span></figcaption><pre>id: order
+description: Compute an order total, pause once for review, then print a receipt
+blocks:
+  main:
+    steps:
+      total:
+        activity: compute_total
+      review:
+        call: review.check
+      receipt:
+        activity: format_receipt
+  review:
+    steps:
+      check:
+        condition: needs_review
+        context:
+          reviewed: true
+        pause: true</pre></figure>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-total" aria-labelledby="t-total">
+                <p class="pl-panel-title">functions/compute_total.php</p>
+                <figure class="pl-code"><figcaption>Activity <span>functions/compute_total.php</span></figcaption><pre>&lt;?php
+
+declare(strict_types=1);
+
+// The returned value is stored in $context[&quot;total&quot;] (the step id).
+return function (array &amp;$context): float {
+    $total = 0.0;
+    foreach ($context[&quot;items&quot;] as $item) {
+        $total += $item[&quot;price&quot;] * $item[&quot;qty&quot;];
+    }
+
+    return $total;
+};</pre></figure>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-review" aria-labelledby="t-review">
+                <p class="pl-panel-title">functions/needs_review.php</p>
+                <figure class="pl-code"><figcaption>Condition <span>functions/needs_review.php</span></figcaption><pre>&lt;?php
+
+declare(strict_types=1);
+
+return fn (array &amp;$context): bool =&gt; $context[&quot;total&quot;] &gt;= 20 &amp;&amp; empty($context[&quot;reviewed&quot;]);</pre></figure>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-receipt" aria-labelledby="t-receipt">
+                <p class="pl-panel-title">functions/format_receipt.php</p>
+                <figure class="pl-code"><figcaption>Activity <span>functions/format_receipt.php</span></figcaption><pre>&lt;?php
+
+declare(strict_types=1);
+
+return fn (array &amp;$context): string =&gt;
+    sprintf(&quot;Total: %.2f%s&quot;, $context[&quot;total&quot;], empty($context[&quot;reviewed&quot;]) ? &quot;&quot; : &quot; (reviewed)&quot;);</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- A real run, event by event -->
+        <section class="pl-section" id="run" aria-labelledby="run-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">A real run</p>
+            <h2 id="run-title">Watch it pause, then resume in a new process</h2>
+            <p>
+              Runner 0.3.0 ran this flow twice from its command line,
+              with items of 10 &times; 2 and 5 &times; 1. The first run paused
+              for review. The second run, a new PHP process with the saved
+              context, finished the flow. Below is what Runner recorded, event
+              by event. Move with Previous and Next.
+            </p>
+          </div>
+          <div data-reveal><div class="pl-player" data-player><div class="pl-lanes" aria-hidden="true"><div class="pl-lane" data-block="main"><p>main <span class="pl-lane-entry">entry</span></p><ol><li data-node="main.total"><b>total</b><small>activity compute_total</small></li><li data-node="main.review"><b>review</b><small>call review.check</small></li><li data-node="main.receipt"><b>receipt</b><small>activity format_receipt</small></li></ol></div><div class="pl-lane" data-block="review"><p>review</p><ol><li data-node="review.check"><b>check</b><small>condition needs_review, context, pause</small></li></ol></div></div><div class="pl-player-side"><div class="pl-player-nav"><button class="slide-button" type="button" data-player-prev>Previous</button><p aria-live="polite" data-player-count></p><button class="slide-button" type="button" data-player-next>Next</button></div><ol class="pl-events"><li data-kind="run" data-type="run.start" data-node="" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}]
+}"><span>run.start</span> Run 1 starts with the context you give it.</li><li data-kind="block" data-type="block.enter" data-node="main" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}]
+}"><span>block.enter</span> Enters block main, the first block.</li><li data-kind="step" data-type="step.start" data-node="main.total" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}]
+}"><span>step.start</span> Step main.total starts.</li><li data-kind="activity" data-type="activity.end" data-node="main.total" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>activity.end</span> Activity compute_total returns 25.0, kept as total.</li><li data-kind="step" data-type="step.start" data-node="main.review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>step.start</span> Step main.review starts.</li><li data-kind="call" data-type="call" data-node="main.review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>call</span> call review.check: runs that block, then comes back here.</li><li data-kind="block" data-type="block.enter" data-node="review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>block.enter</span> Enters block review, called.</li><li data-kind="step" data-type="step.start" data-node="review.check" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>step.start</span> Step review.check starts.</li><li data-kind="condition" data-type="condition" data-node="review.check" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0
+}"><span>condition</span> Condition needs_review is true, so the step goes on.</li><li data-kind="context" data-type="context.update" data-node="review.check" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>context.update</span> The step sets reviewed = true.</li><li data-kind="pause" data-type="pause" data-node="review.check" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>pause</span> pause: the run stops here. Saved: where it is, and where to come back to (main.review).</li><li data-kind="run" data-type="run.end" data-node="" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>run.end</span> Run 1 ends: paused (exit code 3).</li><li data-kind="run" data-type="run.start" data-node="" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>run.start</span> Run 2 starts, in a new PHP process, from the saved context.</li><li data-kind="block" data-type="block.enter" data-node="review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>block.enter</span> Resumes in block review, where it paused.</li><li data-kind="step" data-type="step.skip" data-node="review.check" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>step.skip</span> Skips review.check: it ran before the pause.</li><li data-kind="call" data-type="call.return" data-node="main.review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>call.return</span> Block review ends. Back to main.review.</li><li data-kind="block" data-type="block.enter" data-node="main" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>block.enter</span> Back in block main.</li><li data-kind="step" data-type="step.skip" data-node="main.total" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>step.skip</span> Skips main.total: it ran before the pause.</li><li data-kind="step" data-type="step.start" data-node="main.review" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>step.start</span> Continues step main.review, after its call.</li><li data-kind="step" data-type="step.start" data-node="main.receipt" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true
+}"><span>step.start</span> Step main.receipt starts.</li><li data-kind="activity" data-type="activity.end" data-node="main.receipt" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true,
+  &quot;receipt&quot;: &quot;Total: 25.00 (reviewed)&quot;
+}"><span>activity.end</span> Activity format_receipt returns &quot;Total: 25.00 (reviewed)&quot;, kept as receipt.</li><li data-kind="run" data-type="run.end" data-node="" data-context="{
+  &quot;items&quot;: [{&quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;price&quot;: 5, &quot;qty&quot;: 1}],
+  &quot;total&quot;: 25.0,
+  &quot;reviewed&quot;: true,
+  &quot;receipt&quot;: &quot;Total: 25.00 (reviewed)&quot;
+}"><span>run.end</span> Run 2 ends: done (exit code 0).</li></ol><figure class="pl-code pl-player-ctx"><figcaption>Context <span>after this event</span></figcaption><pre data-player-context></pre></figure></div></div></div>
+        </section>
+
+        <!-- Simulation -->
+        <section class="pl-section" id="simulate" aria-labelledby="sim-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Simulation</p>
+            <h2 id="sim-title">Try a flow without running its functions</h2>
+            <p>
+              Since 0.3.0, Runner can simulate a flow. A test double you declare
+              answers each condition and activity, so no function file is
+              loaded. The flow itself runs on Runner's normal engine, with the
+              same calls, jumps and pauses.
+            </p>
+          </div>
+          <div class="pl-split pl-split--flip">
+            <div data-reveal>
+              <p>
+                Here is an invoice flow. The order is large, so it pauses for
+                approval. Then the first charge is declined: the
+                <span class="pl-kbd">retry</span> step jumps back to
+                <span class="pl-kbd">charge</span>, and the second charge goes
+                through.
+              </p>
+              <p>
+                The real functions would write <span class="pl-kbd">payments.log</span>
+                and <span class="pl-kbd">outbox.log</span>. After the
+                simulation, neither file exists. The events match the ones
+                Runner checks in its own tests.
+              </p>
+              <ul class="pl-points">
+                <li>A double can return a value, give a different answer on each call, fail, or pause.</li>
+                <li>Limits on steps, transfers and seconds stop a simulation that would never end.</li>
+                <li>Values with names like password or token are hidden in the trace.</li>
+              </ul>
+            </div>
+            <figure class="pl-code" data-reveal><figcaption>Test doubles <span>doubles.json</span></figcaption><pre>{
+    &quot;description&quot;: &quot;Large order: pauses for approval, the first charge is declined, the retry is captured&quot;,
+    &quot;doubles&quot;: {
+        &quot;orders:validate_order&quot;: {&quot;returns&quot;: true},
+        &quot;billing:compute_total&quot;: {&quot;returns&quot;: 1250.0},
+        &quot;needs_approval&quot;: {&quot;returns&quot;: true},
+        &quot;billing:charge_card&quot;: {&quot;sequence&quot;: [
+            {&quot;returns&quot;: {&quot;status&quot;: &quot;declined&quot;}, &quot;context&quot;: {&quot;last_charge&quot;: &quot;declined&quot;}},
+            {&quot;returns&quot;: {&quot;status&quot;: &quot;captured&quot;}, &quot;context&quot;: {&quot;last_charge&quot;: &quot;captured&quot;}}
+        ]},
+        &quot;payment_declined&quot;: {&quot;sequence&quot;: [{&quot;returns&quot;: true}, {&quot;returns&quot;: false}]},
+        &quot;send_receipt&quot;: {&quot;returns&quot;: &quot;receipt sent&quot;}
+    },
+    &quot;budget&quot;: {&quot;steps&quot;: 200, &quot;transfers&quot;: 50, &quot;seconds&quot;: 5}
+}</pre></figure>
+          </div>
+          <div class="pl-player-gap" data-reveal><div class="pl-player" data-player><div class="pl-lanes" aria-hidden="true"><div class="pl-lane" data-block="main"><p>main <span class="pl-lane-entry">entry</span></p><ol><li data-node="main.validated"><b>validated</b><small>activity validate_order</small></li><li data-node="main.total"><b>total</b><small>activity compute_total</small></li><li data-node="main.approval"><b>approval</b><small>call approval.check</small></li><li data-node="main.payment"><b>payment</b><small>call payment.charge</small></li><li data-node="main.receipt"><b>receipt</b><small>activity send_receipt</small></li></ol></div><div class="pl-lane" data-block="approval"><p>approval</p><ol><li data-node="approval.check"><b>check</b><small>condition needs_approval, context, pause</small></li></ol></div><div class="pl-lane" data-block="payment"><p>payment</p><ol><li data-node="payment.charge"><b>charge</b><small>activity charge_card</small></li><li data-node="payment.retry"><b>retry</b><small>condition payment_declined, jump payment.charge</small></li></ol></div></div><div class="pl-player-side"><div class="pl-player-nav"><button class="slide-button" type="button" data-player-prev>Previous</button><p aria-live="polite" data-player-count></p><button class="slide-button" type="button" data-player-next>Next</button></div><ol class="pl-events"><li data-kind="run" data-type="run.start" data-node="" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]}
+}"><span>run.start</span> Run 1 starts with the context you give it.</li><li data-kind="block" data-type="block.enter" data-node="main" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]}
+}"><span>block.enter</span> Enters block main, the first block.</li><li data-kind="step" data-type="step.start" data-node="main.validated" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]}
+}"><span>step.start</span> Step main.validated starts.</li><li data-kind="activity" data-type="activity.end" data-node="main.validated" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true
+}"><span>activity.end</span> Activity orders:validate_order returns true, kept as validated. A test double gave this answer.</li><li data-kind="step" data-type="step.start" data-node="main.total" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true
+}"><span>step.start</span> Step main.total starts.</li><li data-kind="activity" data-type="activity.end" data-node="main.total" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>activity.end</span> Activity billing:compute_total returns 1250.0, kept as total. A test double gave this answer.</li><li data-kind="step" data-type="step.start" data-node="main.approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>step.start</span> Step main.approval starts.</li><li data-kind="call" data-type="call" data-node="main.approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>call</span> call approval.check: runs that block, then comes back here.</li><li data-kind="block" data-type="block.enter" data-node="approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>block.enter</span> Enters block approval, called.</li><li data-kind="step" data-type="step.start" data-node="approval.check" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>step.start</span> Step approval.check starts.</li><li data-kind="condition" data-type="condition" data-node="approval.check" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0
+}"><span>condition</span> Condition needs_approval is true, so the step goes on.</li><li data-kind="context" data-type="context.update" data-node="approval.check" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>context.update</span> The step sets approval_requested = true.</li><li data-kind="pause" data-type="pause" data-node="approval.check" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>pause</span> pause: the run stops here. Saved: where it is, and where to come back to (main.approval).</li><li data-kind="run" data-type="run.end" data-node="" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>run.end</span> Run 1 ends: paused (exit code 3).</li><li data-kind="run" data-type="run.start" data-node="" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>run.start</span> Run 2 starts, in a new PHP process, from the saved context.</li><li data-kind="block" data-type="block.enter" data-node="approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>block.enter</span> Resumes in block approval, where it paused.</li><li data-kind="step" data-type="step.skip" data-node="approval.check" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.skip</span> Skips approval.check: it ran before the pause.</li><li data-kind="call" data-type="call.return" data-node="main.approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>call.return</span> Block approval ends. Back to main.approval.</li><li data-kind="block" data-type="block.enter" data-node="main" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>block.enter</span> Back in block main.</li><li data-kind="step" data-type="step.skip" data-node="main.validated" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.skip</span> Skips main.validated: it ran before the pause.</li><li data-kind="step" data-type="step.skip" data-node="main.total" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.skip</span> Skips main.total: it ran before the pause.</li><li data-kind="step" data-type="step.start" data-node="main.approval" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.start</span> Continues step main.approval, after its call.</li><li data-kind="step" data-type="step.start" data-node="main.payment" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.start</span> Step main.payment starts.</li><li data-kind="call" data-type="call" data-node="main.payment" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>call</span> call payment.charge: runs that block, then comes back here.</li><li data-kind="block" data-type="block.enter" data-node="payment" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>block.enter</span> Enters block payment, called.</li><li data-kind="step" data-type="step.start" data-node="payment.charge" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true
+}"><span>step.start</span> Step payment.charge starts.</li><li data-kind="activity" data-type="activity.end" data-node="payment.charge" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>activity.end</span> Activity billing:charge_card returns {&quot;status&quot;: &quot;declined&quot;}, kept as charge. A test double gave this answer.</li><li data-kind="step" data-type="step.start" data-node="payment.retry" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>step.start</span> Step payment.retry starts.</li><li data-kind="condition" data-type="condition" data-node="payment.retry" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>condition</span> Condition payment_declined is true, so the step goes on.</li><li data-kind="jump" data-type="jump" data-node="payment.retry" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>jump</span> jump payment.charge: goes there and does not come back.</li><li data-kind="block" data-type="block.enter" data-node="payment" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>block.enter</span> Enters block payment again, by the jump.</li><li data-kind="step" data-type="step.start" data-node="payment.charge" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;declined&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;declined&quot;}
+}"><span>step.start</span> Step payment.charge starts.</li><li data-kind="activity" data-type="activity.end" data-node="payment.charge" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;}
+}"><span>activity.end</span> Activity billing:charge_card returns {&quot;status&quot;: &quot;captured&quot;}, kept as charge. A test double gave this answer.</li><li data-kind="step" data-type="step.start" data-node="payment.retry" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;}
+}"><span>step.start</span> Step payment.retry starts.</li><li data-kind="condition" data-type="condition" data-node="payment.retry" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;}
+}"><span>condition</span> Condition payment_declined is false, so the rest of the step is skipped.</li><li data-kind="call" data-type="call.return" data-node="main.payment" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;}
+}"><span>call.return</span> Block payment ends. Back to main.payment.</li><li data-kind="step" data-type="step.start" data-node="main.receipt" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;}
+}"><span>step.start</span> Step main.receipt starts.</li><li data-kind="activity" data-type="activity.end" data-node="main.receipt" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;},
+  &quot;receipt&quot;: &quot;receipt sent&quot;
+}"><span>activity.end</span> Activity send_receipt returns &quot;receipt sent&quot;, kept as receipt. A test double gave this answer.</li><li data-kind="run" data-type="run.end" data-node="" data-context="{
+  &quot;order&quot;: {&quot;id&quot;: &quot;A-1001&quot;, &quot;buyer&quot;: &quot;buyer@example.com&quot;, &quot;card_token&quot;: &quot;(hidden by the trace)&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;desk&quot;, &quot;price&quot;: 1100.0, &quot;qty&quot;: 1}, {&quot;sku&quot;: &quot;lamp&quot;, &quot;price&quot;: 75.0, &quot;qty&quot;: 2}]},
+  &quot;validated&quot;: true,
+  &quot;total&quot;: 1250.0,
+  &quot;approval_requested&quot;: true,
+  &quot;last_charge&quot;: &quot;captured&quot;,
+  &quot;charge&quot;: {&quot;status&quot;: &quot;captured&quot;},
+  &quot;receipt&quot;: &quot;receipt sent&quot;
+}"><span>run.end</span> Run 2 ends: done (exit code 0).</li></ol><figure class="pl-code pl-player-ctx"><figcaption>Context <span>after this event</span></figcaption><pre data-player-context></pre></figure></div></div></div>
+        </section>
+
+        <!-- Not only for code generation -->
+        <section class="pl-section" aria-labelledby="uses-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">What it is for</p>
+            <h2 id="uses-title">Any work that happens in steps</h2>
+            <p>
+              Runner runs the steps and keeps them in order. Your application
+              decides where to keep a paused context and when to run it again:
+              Runner is not a queue or a scheduler.
+            </p>
+          </div>
+          <div class="pl-ops">
+            <div class="pl-op" data-reveal>
+              <b>condition, pause, jump</b>
+              <h3>Business processes</h3>
+              <p>Approvals that wait for a person, payments that try again, orders that move through stages.</p>
+            </div>
+            <div class="pl-op" data-reveal>
+              <b>pause, resume</b>
+              <h3>Long jobs</h3>
+              <p>Work that stops and continues in another request or process, without repeating the steps that already ran.</p>
+            </div>
+            <div class="pl-op" data-reveal>
+              <b>call, activity</b>
+              <h3>Generators</h3>
+              <p>Load a model, check it, render it with <a href="../div/">Div</a>, check the result. divide's example generator is a Runner flow.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- divide: what the engine does, what the IDE adds -->
+        <section class="pl-section" aria-labelledby="divide-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">Runner in divide</p>
+              <h2 id="divide-title">See the flow, edit it, replay a simulation</h2>
+              <p>
+                <a href="../divide/">divide</a> works on the same YAML file.
+                Its Flow Designer draws the blocks as lanes, the steps as cards,
+                and every call and jump as a line. You edit the flow on the
+                board, and each change is an edit of the YAML.
+              </p>
+              <p>
+                Runner does the work: divide asks Runner to check, run and
+                simulate the flow. divide adds the view and the editing.
+              </p>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/divide/flow-designer-120.png" alt="divide's Flow Designer: four blocks as lanes, their steps as cards, and the lines of their calls and jumps" width="1848" height="929" loading="lazy" />
+            </figure>
+          </div>
+          <div class="pl-table-wrap" data-reveal>
+            <table class="pl-table">
+              <caption>Who does what</caption>
+              <thead>
+                <tr><th scope="col"><span class="visually-hidden">Task</span></th><th scope="col">Runner, the engine</th><th scope="col">divide, the IDE</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">The flow</th><td>Reads the YAML and compiles it to PHP. Rejects unknown keys.</td><td>Draws it in the Flow Designer and edits the YAML. Shows Runner's verdict.</td></tr>
+                <tr><th scope="row">Running</th><td>Runs it, pauses it, and resumes it from a saved context.</td><td>Ctrl+F9 asks Runner to run it, and keeps the context so you can resume.</td></tr>
+                <tr><th scope="row">Simulation</th><td>Answers functions with test doubles and records every event.</td><td>Shift+F9 asks Runner to simulate, then replays the events on the board, forwards and backwards.</td></tr>
+                <tr><th scope="row">Functions</th><td>Finds each function file, by name and module.</td><td>Lists them, makes new ones, and opens them in the PHP editor.</td></tr>
+                <tr><th scope="row">One function, line by line</th><td>Not part of Runner.</td><td>Function Mock Simulation runs one function's real PHP code, with doubles only for what it asks the context for. It is not a sandbox.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="pl-frame pl-player-gap" data-reveal>
+            <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/divide/flow-simulation-poster.png" aria-label="divide replays a Runner simulation on the Flow Designer's board, event by event, pauses, and resumes in a new process">
+              <source src="../../media/divide/flow-simulation.webm" type="video/webm" />
+              <source src="../../media/divide/flow-simulation.mp4" type="video/mp4" />
+            </video>
+            <figcaption>In divide: Runner simulates the flow, and divide replays the events on the board.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Facts -->
+        <section class="pl-section" aria-labelledby="facts-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Under the hood</p>
+            <h2 id="facts-title">Small on purpose</h2>
+          </div>
+          <div class="pl-facts">
+            <div class="pl-fact" data-reveal>
+              <h3>One file, one class</h3>
+              <p>No runtime dependencies. Use it from PHP, or from the terminal with the command line it comes with.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>YAML becomes PHP</h3>
+              <p>A flow compiles to a real PHP function. You can run it or save its source, which comes out the same every time.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Tested</h3>
+              <p>On PHP 8.1 to 8.5, on every change. It follows the <a href="https://github.com/rafageist/book-sequential-flow-model" target="_blank" rel="noopener">Sequential Flow Model</a>.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Your code, trusted</h3>
+              <p>Flows, conditions and activities are PHP code you trust. Runner does not sandbox them.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Install: a complete example -->
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Your first paused flow in three steps</h2>
+            <p>A complete example. You need PHP 8.1 or newer and Composer.</p>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Create a project with Runner</h3>
+              <p>In an empty folder.</p>
+              <pre>mkdir hello-runner
+cd hello-runner
+composer require divengine/runner:0.3.0</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Add four files</h3>
+              <p>flows/hello.yml:</p>
+              <pre class="pl-pre-exact">id: hello
+blocks:
+  main:
+    steps:
+      greeting:
+        activity: greet
+      wait:
+        pause: true
+      shout:
+        activity: shout</pre>
+              <p>functions/greet.php:</p>
+              <pre class="pl-pre-exact">&lt;?php
+return fn (array &amp;$context): string =&gt;
+    &quot;Hello &quot; . $context[&quot;name&quot;];</pre>
+              <p>functions/shout.php:</p>
+              <pre class="pl-pre-exact">&lt;?php
+return fn (array &amp;$context): string =&gt;
+    strtoupper($context[&quot;greeting&quot;]) . &quot;!&quot;;</pre>
+              <p>input.json:</p>
+              <pre class="pl-pre-exact">{&quot;name&quot;: &quot;Ada&quot;}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>3. Run, then resume</h3>
+              <p>The first run stops at <span class="pl-kbd">wait</span> and saves the context:</p>
+              <pre>php vendor/divengine/runner/bin/run.php flows/hello.yml --context input.json --root functions --save-context state.json</pre>
+              <pre class="pl-pre-exact pl-pre-out">paused</pre>
+              <p>The second run continues after it:</p>
+              <pre>php vendor/divengine/runner/bin/run.php flows/hello.yml --context state.json --save-context state.json</pre>
+              <pre class="pl-pre-exact pl-pre-out">done</pre>
+              <p>What the last step left in the context:</p>
+              <pre>php -r &#x27;echo json_decode(file_get_contents(&quot;state.json&quot;), true)[&quot;shout&quot;], PHP_EOL;&#x27;</pre>
+              <pre class="pl-pre-exact pl-pre-out">HELLO ADA!</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Prefer an IDE? <a href="../divide/">divide</a> runs, draws and
+            simulates Runner flows. Every example on this page, with the
+            commands to run it again with Runner 0.3.0, is in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/runner" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/runner/blob/main/docs/README.md" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://github.com/divengine/runner/blob/main/docs/tracing-and-simulation.md" target="_blank" rel="noopener">Tracing and simulation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/runner" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/runner/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/runner" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Runner is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../../#projects">All projects</a>
+          <a href="https://github.com/divengine/runner" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>
