@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-div-examples",
+    "description": "The Div examples of divengine.org/projects/div/, rendered with this exact Div version.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "divengine/div": "6.1.4"
+    }
+}

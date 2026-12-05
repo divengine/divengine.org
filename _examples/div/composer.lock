@@ -1,0 +1,132 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "9b81a3eb40a812fac670b92f191af9ce",
+    "packages": [
+        {
+            "name": "divengine/div",
+            "version": "6.1.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/div.git",
+                "reference": "30c9b1bfc7262edf408e309228aafeb42e6c5f50"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/div/zipball/30c9b1bfc7262edf408e309228aafeb42e6c5f50",
+                "reference": "30c9b1bfc7262edf408e309228aafeb42e6c5f50",
+                "shasum": ""
+            },
+            "require": {
+                "divengine/functions": "^1.0",
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^10.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@divengine.com",
+                    "homepage": "https://rafageist.com",
+                    "role": "Founder"
+                }
+            ],
+            "description": "Div PHP Template Engine",
+            "homepage": "https://divengine.com",
+            "keywords": [
+                "code generator",
+                "template engine"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/div/issues",
+                "source": "https://github.com/divengine/div/tree/v6.1.4"
+            },
+            "time": "2026-11-17T15:37:49+00:00",
+            "published-time": "2026-11-17T15:40:04+00:00"
+        },
+        {
+            "name": "divengine/functions",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/functions.git",
+                "reference": "494165fbac064eb958324519b8c82bc237818269"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/functions/zipball/494165fbac064eb958324519b8c82bc237818269",
+                "reference": "494165fbac064eb958324519b8c82bc237818269",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "phpunit/phpunit": "^11.2"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "divengine\\": "src/",
+                    "divengine\\tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@divengine.com",
+                    "homepage": "https://rafageist.com",
+                    "role": "Founder"
+                }
+            ],
+            "description": "Div PHP Functions",
+            "homepage": "https://divengine.org",
+            "keywords": [
+                "functions",
+                "helpers",
+                "php language",
+                "utilities"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/functions/issues",
+                "source": "https://github.com/divengine/functions/tree/v1.0.1"
+            },
+            "time": "2024-08-06T03:39:31+00:00",
+            "published-time": "2024-08-06T03:41:27+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

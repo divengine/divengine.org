@@ -263,9 +263,13 @@ Stored in the `products` table.
               </p>
               <p>
                 So one pass can write template code that the next pass
-                resolves: templates that write templates. Here, the first pass
+                resolves: templates that write templates. Here, Div first
                 turns <span class="pl-kbd">{$list}</span> into the name of a
-                list, and the next pass loops over that list.
+                list, and then loops over that list.
+              </p>
+              <p>
+                The states on the right are a real trace of one render with
+                Div 6.1.4, recorded with Div's log mode.
               </p>
             </div>
             <div class="pl-stepper" data-stepper data-reveal>
@@ -273,7 +277,7 @@ Stored in the `products` table.
                 <button class="slide-button" type="button" data-step-prev>Previous</button>
                 <ol class="pl-tablist" role="tablist" aria-label="Passes">
                   <li><button class="pl-tab" role="tab" type="button" id="t-s0" aria-controls="p-s0" aria-selected="true">Template</button></li>
-                  <li><button class="pl-tab" role="tab" type="button" id="t-s1" aria-controls="p-s1" aria-selected="false">After pass 1</button></li>
+                  <li><button class="pl-tab" role="tab" type="button" id="t-s1" aria-controls="p-s1" aria-selected="false">In between</button></li>
                   <li><button class="pl-tab" role="tab" type="button" id="t-s2" aria-controls="p-s2" aria-selected="false">Result</button></li>
                 </ol>
                 <button class="slide-button" type="button" data-step-next>Next</button>
@@ -285,10 +289,10 @@ Stored in the `products` table.
                 <p class="pl-stepper-note">The loop's name is itself a variable: <span class="pl-kbd">${$list}</span>.</p>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-s1" aria-labelledby="t-s1" data-step>
-                <p class="pl-panel-title">After pass 1</p>
-                <figure class="pl-code"><figcaption>After pass 1 <span>new template code</span></figcaption><pre>[$fruits] item =&gt;
+                <p class="pl-panel-title">In between</p>
+                <figure class="pl-code"><figcaption>In between <span>new template code</span></figcaption><pre>[$fruits] item =&gt;
 - {$item}[/$fruits]</pre></figure>
-                <p class="pl-stepper-note">The first pass wrote a loop over <span class="pl-kbd">$fruits</span>. It is ordinary Div again, so the next pass can resolve it.</p>
+                <p class="pl-stepper-note">Div wrote a loop over <span class="pl-kbd">$fruits</span>. It is ordinary Div again, so the next pass resolves it. (Left out: a step where Div only sets the loop's body aside.)</p>
               </div>
               <div class="pl-panel" role="tabpanel" id="p-s2" aria-labelledby="t-s2" data-step>
                 <p class="pl-panel-title">Result</p>
@@ -296,7 +300,7 @@ Stored in the `products` table.
 - apple
 - pear
 - plum</pre></figure>
-                <p class="pl-stepper-note">Another pass would change nothing, so Div stops. It also stops at a safety limit, so a template can never loop forever.</p>
+                <p class="pl-stepper-note">Another pass changes nothing, so Div stops. Div also counts its passes: after 100 (the default), it stops with an error that warns of a possible endless cycle.</p>
               </div>
             </div>
           </div>
@@ -383,7 +387,7 @@ Hello {{ name }}!
             </div>
             <div class="pl-mech" data-reveal>
               <h3>Formulas and formats</h3>
-              <p>Arithmetic and number formats inside the template, with a safe list of PHP functions.</p>
+              <p>Arithmetic and number formats inside the template, using only the PHP functions Div allows.</p>
               <div class="pl-compare">
                 <figure class="pl-code"><figcaption>Template</figcaption><pre>Total: (# {$price} * {$qty} :2. #)</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
@@ -487,31 +491,53 @@ class ProductGreeter
         <section class="pl-section" id="install" aria-labelledby="install-title">
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Install</p>
-            <h2 id="install-title">Two steps to your first output</h2>
-            <p>PHP 8.0 or newer and Composer.</p>
+            <h2 id="install-title">Your first output in three steps</h2>
+            <p>A complete example. You need PHP 8.0 or newer and Composer.</p>
           </div>
           <div class="pl-install">
             <div class="pl-install-card" data-reveal>
-              <h3>1. Add Div</h3>
-              <p>In your project's folder.</p>
-              <pre>composer require divengine/div</pre>
+              <h3>1. Create a project with Div</h3>
+              <p>In an empty folder.</p>
+              <pre>mkdir hello-div
+cd hello-div
+composer require divengine/div:6.1.4</pre>
             </div>
             <div class="pl-install-card" data-reveal>
-              <h3>2. Render a template</h3>
-              <p>A template file and its data.</p>
-              <pre>&lt;?php
+              <h3>2. Add two files</h3>
+              <p>hello.tpl, the template:</p>
+              <pre class="pl-pre-exact">Hello {$name}!
+[$items] item =&gt;
+- {$item}[/$items]</pre>
+              <p>render.php, the data and the call:</p>
+              <pre class="pl-pre-exact">&lt;?php
 require 'vendor/autoload.php';
 
 use divengine\div;
 
-echo new div('product.tpl', $model);</pre>
+echo new div('hello.tpl', [
+    'name' =&gt; 'Ada',
+    'items' =&gt; ['models', 'templates', 'code'],
+]);</pre>
             </div>
             <div class="pl-install-card" data-reveal>
-              <h3>Or start in divide</h3>
-              <p>Its Tools &gt; Composer packages adds Div to a project, and its help includes Div's documentation.</p>
-              <pre>divide ~/my-generator</pre>
+              <h3>3. Run it</h3>
+              <p>The command:</p>
+              <pre>php render.php</pre>
+              <p>What Div 6.1.4 prints:</p>
+              <pre class="pl-pre-exact">Hello Ada!
+
+- models
+- templates
+- code</pre>
             </div>
           </div>
+          <p class="pl-install-note" data-reveal>
+            Prefer an IDE? In <a href="../divide/">divide</a>, Tools &gt;
+            Composer packages adds Div to a project, and the help includes
+            Div's documentation. Every example on this page, with the commands
+            to make it again with Div 6.1.4, is in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/div" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
           <div class="pl-links" data-reveal>
             <a class="button button-primary" href="https://github.com/divengine/div/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
             <a class="button button-outline" href="https://github.com/divengine/help-div-es/wiki" target="_blank" rel="noopener" hreflang="es">Documentaci&oacute;n en espa&ntilde;ol</a>

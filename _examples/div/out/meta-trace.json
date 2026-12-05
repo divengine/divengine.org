@@ -1,0 +1,17 @@
+{
+    "states": [
+        {
+            "message": "Parsing all...",
+            "src": "[${$list}] item =>\n- {$item}[/${$list}]\n"
+        },
+        {
+            "message": "Template | size: 38",
+            "src": "[$fruits] item =>\n- {$item}[/$fruits]\n"
+        },
+        {
+            "message": "Template | size: 23",
+            "src": "\n- apple\n- pear\n- plum\n"
+        }
+    ],
+    "output": "\n- apple\n- pear\n- plum\n"
+}

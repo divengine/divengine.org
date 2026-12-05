@@ -1,7 +1,7 @@
 <?php
 // Renders every Div example of projects/div/ with the real Div engine, into out/.
-// php _examples/div/render.php PATH/TO/vendor/autoload.php   (a project with divengine/div installed)
-require $argv[1];
+// Uses the Div version that composer.json pins (composer install, in this folder). See README.md.
+require $argv[1] ?? __DIR__ . '/vendor/autoload.php';
 
 use divengine\div;
 
@@ -17,9 +17,6 @@ $cases = [
     'canon' => ['name' => 'Ada', 'items' => ['models', 'templates', 'code']],
     'twig' => ['name' => 'Ada', 'items' => ['models', 'templates', 'code']],
     'ignore' => ['name' => 'Product'],
-    // Until nothing changes: the first pass (the list it points to is unknown), then the result
-    'meta-pass1:meta' => ['list' => 'fruits'],
-    'meta' => ['list' => 'fruits', 'fruits' => ['apple', 'pear', 'plum']],
     // Mechanisms
     'capsule' => ['product' => ['name' => 'Banana', 'price' => 20.5]],
     'cond' => ['stock' => 3],
@@ -34,4 +31,20 @@ foreach ($cases as $key => $data) {
     file_put_contents("$here/out/$out.txt", (string) new div("$here/templates/$tpl.tpl", $data));
     echo "$out\n";
 }
-echo 'Div ', (new ReflectionClass(div::class))->getStaticPropertyValue('__version'), "\n";
+// The quick start, run as a reader runs it: php render.php in its folder, with Div in vendor/.
+$quick = "$here/quickstart";
+if (!file_exists("$quick/vendor")) {
+    symlink(dirname((new ReflectionClass(div::class))->getFileName(), 4), "$quick/vendor");
+}
+$php = escapeshellarg(PHP_BINARY);
+exec("cd " . escapeshellarg($quick) . " && $php render.php 2>&1", $lines, $status);
+if ($status !== 0) {
+    fwrite(STDERR, implode("\n", $lines) . "\n");
+    exit(1);
+}
+file_put_contents("$here/out/quickstart.txt", shell_exec("cd " . escapeshellarg($quick) . " && $php render.php"));
+echo "quickstart\n";
+
+$version = (new ReflectionClass(div::class))->getStaticPropertyValue('__version');
+file_put_contents("$here/out/version.txt", "$version\n");
+echo "Div $version\n";
