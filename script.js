@@ -217,3 +217,17 @@ if (screencasts.length) {
     screencasts.forEach((video) => watcher.observe(video));
   }
 }
+
+// Concept animations (the Model, Template, Code flow) run only while they are on screen, and not at all
+// when the system asks for reduced motion: then the final state is shown.
+const animations = Array.from(document.querySelectorAll("[data-play]"));
+
+if (animations.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const player = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-playing", entry.isIntersecting));
+    },
+    { threshold: 0.3 }
+  );
+  animations.forEach((el) => player.observe(el));
+}

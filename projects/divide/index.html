@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>divide: the IDE for building code generators | Divengine</title>
+    <meta
+      name="description"
+      content="divide is an open-source IDE for building, testing and debugging code generators made with Div templates. It runs in a terminal or in your browser, on Linux and Windows."
+    />
+    <meta property="og:title" content="divide: the IDE for building code generators" />
+    <meta
+      property="og:description"
+      content="Check templates as you type, render with the real Div engine, and see how Div reached its output. In a terminal or in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/divide/" />
+    <meta property="og:image" content="https://divengine.org/images/divide/hero.png" />
+    <link rel="icon" href="../../images/divide/divide.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="../../#projects">All projects</a>
+        </nav>
+        <a
+          class="button button-ghost"
+          href="https://github.com/divengine/divide"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+      </header>
+
+      <main id="main">
+        <!-- Hero: the promise, the links, and the tour screencast large under them -->
+        <section class="pl-hero" aria-labelledby="title">
+          <div data-reveal>
+            <img class="pl-hero-logo" src="../../images/divide/divide.svg" alt="" width="76" height="76" />
+            <p class="eyebrow">divide 0.12.0 &middot; Application</p>
+            <h1 id="title">The IDE for building <span class="hero-mark">code generators</span></h1>
+            <p class="lead">
+              divide is where you build, test and debug generators made with
+              Div templates. It checks templates as you type, renders them with
+              the real Div engine, and shows step by step how Div reached its
+              output. In a terminal or in your browser.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/divengine/divide/releases/latest" target="_blank" rel="noopener">Download</a>
+              <a class="button button-outline" href="https://github.com/divengine/divide/wiki" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/divide" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux and Windows &middot; macOS from source</p>
+          </div>
+          <figure class="pl-frame pl-glow" data-reveal>
+            <video
+              data-autoplay
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="../../media/divide/tour-poster.png"
+              width="900"
+              height="580"
+              aria-label="A one-minute tour of divide: completion from the data, errors before rendering, a render with Div, the render trace, the data tree, the outline and the dialect creator"
+            >
+              <source src="../../media/divide/tour.mp4" type="video/mp4" />
+              <source src="../../media/divide/tour.webm" type="video/webm" />
+            </video>
+            <figcaption>divide in under a minute. Each step is captioned in the video.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Concept: Model, Template, Code, animated -->
+        <section class="pl-section" id="how" aria-labelledby="how-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">How a generator works</p>
+            <h2 id="how-title">Model &rarr; Template &rarr; Code</h2>
+            <p>
+              A generator takes a model, runs it through templates, and writes
+              the code you would otherwise type by hand. divide is built for
+              the middle step: writing and checking the templates against your
+              real data.
+            </p>
+          </div>
+          <div class="pl-flow" data-play data-reveal role="img" aria-label="A model with an entity named Product and two fields, a Div template that loops over the fields, and the PHP class it generates with one property per field">
+            <div class="pl-flow-box">
+              <h3>Model <span>product.json</span></h3>
+<pre>{
+  "entity": "<span class="v">Product</span>",
+<span class="pl-flow-line hl-model">  "fields": [</span><span class="pl-flow-line hl-model">    {"name": "<span class="v">name</span>",  "type": "<span class="v">string</span>"},</span><span class="pl-flow-line hl-model">    {"name": "<span class="v">price</span>", "type": "<span class="v">float</span>"}</span><span class="pl-flow-line hl-model">  ]</span>}</pre>
+            </div>
+            <div class="pl-flow-arrow a1" aria-hidden="true"><i></i></div>
+            <div class="pl-flow-box">
+              <h3>Template <span>entity.tpl</span></h3>
+<pre>&lt;?php
+
+class <span class="t">{$entity}</span>
+{
+<span class="pl-flow-line hl-tpl"><span class="t">[$fields] field =&gt;</span></span><span class="pl-flow-line hl-tpl">    public <span class="t">{$field.type}</span> $<span class="t">{$field.name}</span>;</span><span class="pl-flow-line hl-tpl"><span class="t">[/$fields]</span></span>}</pre>
+            </div>
+            <div class="pl-flow-arrow a2" aria-hidden="true"><i></i></div>
+            <div class="pl-flow-box">
+              <h3>Code <span>Product.php</span></h3>
+<pre><span class="pl-flow-line out" style="--n: 0">&lt;?php</span>
+<span class="pl-flow-line out" style="--n: 1">class Product</span><span class="pl-flow-line out" style="--n: 2">{</span><span class="pl-flow-line out" style="--n: 3">    public string $name;</span><span class="pl-flow-line out" style="--n: 4">    public float $price;</span><span class="pl-flow-line out" style="--n: 5">}</span></pre>
+            </div>
+          </div>
+          <div class="pl-flow-legend" aria-hidden="true">
+            <p>Your data, in JSON.</p>
+            <p>The rules, in Div. divide checks them as you type.</p>
+            <p>The result. The same inputs give the same code.</p>
+          </div>
+        </section>
+
+        <!-- Positioning -->
+        <section class="pl-section" aria-labelledby="why-title">
+          <div class="pl-split" id="features">
+            <div data-reveal>
+              <p class="eyebrow">A specialised IDE</p>
+              <h2 id="why-title">It speaks Div the way Div does</h2>
+              <p>
+                You can write the same templates in any editor. divide adds
+                what a general editor does not know: each template's dialect,
+                your project's Div setup, and the real engine.
+              </p>
+              <ul class="pl-points">
+                <li>Every Div construct highlighted, in the template's own dialect.</li>
+                <li>Errors before you render: unclosed loops, broken JSON, tags Div would leave as text.</li>
+                <li>Completion from your real data: <span class="pl-kbd">{$</span> offers the keys of the template's data.</li>
+                <li><span class="pl-kbd">Ctrl+F9</span> renders with PHP and Div, unsaved edits included, side by side with the template.</li>
+              </ul>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/divide/hero.png" alt="divide: the project window, a Div template in the editor, and its rendered output side by side" width="1848" height="929" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Render trace: a wide stage -->
+        <section class="pl-section" aria-labelledby="trace-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Render trace</p>
+            <h2 id="trace-title">See how Div reached its output</h2>
+            <p>
+              Press <span class="pl-kbd">F7</span> in a template and divide
+              replays the render: every pass Div made, what it matched, what
+              each condition decided, and which include it loaded.
+            </p>
+          </div>
+          <figure class="pl-frame pl-glow" data-reveal>
+            <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/trace-poster.png" width="900" height="580"
+              aria-label="The render trace: the template at the top, and below it the steps Div took, with the matching part of the template highlighted at each step">
+              <source src="../../media/divide/trace.webm" type="video/webm" />
+              <source src="../../media/divide/trace.mp4" type="video/mp4" />
+            </video>
+          </figure>
+          <ol class="pl-steps">
+            <li data-reveal>Each step of the render, in order, with what changed.</li>
+            <li data-reveal>The part of the template that step touched, highlighted.</li>
+            <li data-reveal>Conditions, loops and includes explained in plain words.</li>
+          </ol>
+        </section>
+
+        <!-- Flow Designer: text left, screenshot with a screencast over its corner -->
+        <section class="pl-section" aria-labelledby="flow-title">
+          <div class="pl-split pl-split--flip">
+            <div data-reveal>
+              <p class="eyebrow">Flow Designer</p>
+              <h2 id="flow-title">Design the steps of a generator</h2>
+              <p>
+                A generator is often a sequence: load the model, validate it,
+                generate, check. With
+                <a href="https://github.com/divengine/runner" target="_blank" rel="noopener">Runner</a>,
+                that sequence is a Flow, and divide draws it as blocks and
+                steps you can edit, check and simulate one step at a time.
+              </p>
+              <ul class="pl-points">
+                <li>Blocks, steps and the jumps between them, on one screen.</li>
+                <li>Problems found as you edit, before anything runs.</li>
+                <li>A simulation that pauses at each step and shows the context.</li>
+              </ul>
+            </div>
+            <div class="pl-overlap" data-reveal>
+              <figure class="pl-frame">
+                <img src="../../images/divide/flow-designer-120.png" alt="The Flow Designer: three blocks of steps side by side, the arrows of their jumps, and the details of the selected step" width="1482" height="880" loading="lazy" />
+              </figure>
+              <figure class="pl-frame pl-overlap-small">
+                <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/flow-simulation-poster.png" width="900" height="580"
+                  aria-label="A Flow simulation: divide runs the Flow step by step and pauses to show its context">
+                  <source src="../../media/divide/flow-simulation.mp4" type="video/mp4" />
+                  <source src="../../media/divide/flow-simulation.webm" type="video/webm" />
+                </video>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Debugging: text left, screencast right -->
+        <section class="pl-section" aria-labelledby="debug-title">
+          <div class="pl-split">
+            <div data-reveal>
+              <p class="eyebrow">Run and debug</p>
+              <h2 id="debug-title">The PHP around your templates, too</h2>
+              <p>
+                Generators have PHP of their own. divide runs it and debugs it
+                with Xdebug, in the spirit of Turbo Pascal: breakpoints,
+                stepping, watches and the call stack, in windows next to the
+                code.
+              </p>
+              <ul class="pl-points">
+                <li>A PHP language server: hover, go to definition, completion.</li>
+                <li>A PHP web server for generators with an HTTP interface.</li>
+                <li>Git, Composer and Find in files without leaving the IDE.</li>
+              </ul>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/debugging-poster.png" width="900" height="580"
+                aria-label="Debugging PHP in divide: a breakpoint, stepping through the code, and the watches and call stack windows">
+                <source src="../../media/divide/debugging.webm" type="video/webm" />
+                <source src="../../media/divide/debugging.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Native and web: two frames side by side -->
+        <section class="pl-section" aria-labelledby="web-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Terminal or browser</p>
+            <h2 id="web-title">The same divide, wherever you work</h2>
+            <p>
+              divide is keyboard first, in the spirit of the Borland IDEs. It
+              runs in any terminal, over SSH and in tmux. With
+              <span class="pl-kbd">divide --web</span> it serves the same IDE
+              to a browser on your computer, and each tab is its own divide.
+            </p>
+          </div>
+          <div class="pl-pair">
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/divide/theme-phosphor-amber.png" alt="divide in a terminal with the phosphor amber theme: the project window and a template with git marks" width="1482" height="880" loading="lazy" />
+              <figcaption><span class="pl-kbd">divide .</span> in a terminal, with one of its themes</figcaption>
+            </figure>
+            <figure class="pl-frame pl-frame--browser" data-reveal>
+              <div class="hv-bar" aria-hidden="true"><span></span><span></span><span></span><em>127.0.0.1:8000</em></div>
+              <img src="../../images/divide/web-fixed.png" alt="divide in a web browser: the same menus, editor and status line as in the terminal" width="1280" height="800" loading="lazy" />
+              <figcaption><span class="pl-kbd">divide --web .</span> in a browser on the same computer</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- AI agents: text and diagram, then the dialog -->
+        <section class="pl-section" aria-labelledby="agents-title">
+          <div class="pl-split pl-split--flip">
+            <div data-reveal>
+              <p class="eyebrow">AI coding agents</p>
+              <h2 id="agents-title">Agents check their work with the real engine</h2>
+              <p>
+                divide has an MCP server. An AI coding agent such as Claude
+                Code, Codex or OpenCode gets the same checks, renders and
+                render traces you see in the IDE, through the real Div engine.
+              </p>
+              <p>
+                divide complements agents, it does not replace them: an agent
+                should not have to write large amounts of predictable code
+                that a checked generator can produce.
+              </p>
+              <div class="pl-flow pl-flow--agents" data-play aria-label="An AI agent talks to divide's MCP server, which uses the real Div engine" role="img">
+                <div class="pl-flow-box"><strong>AI agent</strong>asks</div>
+                <div class="pl-flow-arrow a1" aria-hidden="true"><i></i></div>
+                <div class="pl-flow-box"><strong>divide</strong>MCP server</div>
+                <div class="pl-flow-arrow a2" aria-hidden="true"><i></i></div>
+                <div class="pl-flow-box"><strong>Div</strong>real engine</div>
+              </div>
+            </div>
+            <figure class="pl-frame" data-reveal>
+              <img src="../../images/divide/mcp-server.png" alt="The MCP server dialog in divide: running on 127.0.0.1, with the requests and the connected agent" width="1482" height="880" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Short facts -->
+        <section class="pl-section" aria-labelledby="facts-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Under the hood</p>
+            <h2 id="facts-title">Built to be trusted</h2>
+          </div>
+          <div class="pl-facts">
+            <div class="pl-fact" data-reveal>
+              <h3>Reproducible generation</h3>
+              <p>
+                The same template and data give the same output when
+                everything else that takes effect is controlled too: the time,
+                random values, the PHP functions a template calls. divide
+                renders with the real engine, so what you check is what you
+                get.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Built on TurboFrame</h3>
+              <p>
+                Its windows, menus, editor, search, Git windows and web mode
+                come from
+                <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">TurboFrame</a>,
+                the Divengine framework for terminal applications. turbodoo
+                shares it.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Linux and Windows</h3>
+              <p>
+                Every change is tested on both, in a terminal and in a browser,
+                from the installed command and from the packaged binary.
+                macOS runs it from source.
+              </p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Free software</h3>
+              <p>
+                GPL, version 3 or later. Built in public: issues, discussions
+                and pull requests are welcome. Its help comes in English and
+                Spanish.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Install -->
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Ready to run, nothing else to install</h2>
+            <p>For rendering, your project needs PHP 8 and Div (<span class="pl-kbd">composer require divengine/div</span>).</p>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>Windows</h3>
+              <p>With Scoop, or the <span class="pl-kbd">.msi</span> installer from the latest release.</p>
+              <pre>scoop install https://github.com/divengine/divide/releases/latest/download/divide.json</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>Linux</h3>
+              <p>A <span class="pl-kbd">.deb</span>, <span class="pl-kbd">.rpm</span>, <span class="pl-kbd">.apk</span> or Arch package, an AppImage, or the binary alone.</p>
+              <pre>sudo apt install ./divide_*_amd64.deb</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>From source</h3>
+              <p>Any system with Python 3.11 or newer, macOS included.</p>
+              <pre>pipx install git+https://github.com/divengine/divide.git</pre>
+            </div>
+          </div>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/divide/releases/latest" target="_blank" rel="noopener">Latest release</a>
+            <a class="button button-outline" href="https://github.com/divengine/divide/releases" target="_blank" rel="noopener">All releases</a>
+            <a class="button button-outline" href="https://github.com/divengine/divide/wiki" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://github.com/divengine/help-divide-es/wiki" target="_blank" rel="noopener" hreflang="es">Ayuda en espa&ntilde;ol</a>
+            <a class="button button-ghost" href="https://github.com/divengine/divide" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>divide is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../../#projects">All projects</a>
+          <a href="https://github.com/divengine/divide" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>
