@@ -1,0 +1,16 @@
+{
+  "cli": [
+    {
+      "cmd": "php index.php hello Ada",
+      "out": "Hello Ada\n"
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/hello/Ada",
+      "status": 200,
+      "body": "Hello Ada\n"
+    }
+  ]
+}

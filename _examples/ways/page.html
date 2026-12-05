@@ -1,0 +1,346 @@
+<!doctype html>
+<!-- Built by _examples/ways/build.py from _examples/ways/page.html: edit that file, not projects/ways/index.html.
+     Every piece of code and every output below comes from _examples/ways and the output of run.py. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ways: control points for PHP applications | Divengine</title>
+    <meta
+      name="description"
+      content="Ways is a small open-source PHP library for routing and control flow. A control point runs from an HTTP request, the command line or your own PHP code, with arguments, rules, hooks and shared data."
+    />
+    <meta property="og:title" content="Ways: control points for PHP applications" />
+    <meta
+      property="og:description"
+      content="One control point, reached from HTTP, the command line or PHP code, with arguments, rules, hooks and shared data."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/ways/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#entries">Three ways in</a>
+          <a href="#together">Working together</a>
+          <a href="#install">Install</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/ways" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <!-- Hero: the promise, and one control point reached from three entries -->
+        <section class="pl-hero" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Ways {{version}} &middot; Library for PHP</p>
+            <h1 id="title">Control points, <span class="hero-mark">reached from anywhere</span></h1>
+            <p class="lead">
+              Ways routes requests, but it thinks in control points rather than
+              routes: pieces of work that run when a way matches. The same
+              control point answers an HTTP request, a command line or a call
+              from your own PHP code. Rules decide whether it runs, hooks add
+              behaviour without touching it, and control points pass data to
+              each other.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#entries">See it run</a>
+              <a class="button button-outline" href="https://github.com/divengine/ways/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+              <a class="button button-ghost" href="https://github.com/divengine/ways" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; one class in one file, no dependencies</p>
+          </div>
+          <div class="pl-ways" data-play data-reveal role="img" aria-label="An illustration: an HTTP request, a command line and a PHP call reach the same control point, /hello/{name}; its rules are checked, its hooks run, then it runs and prints Hello Ada">
+            <div class="pl-ways-in" aria-hidden="true">
+              <div class="pl-ways-entry" style="--n: 0"><small>HTTP</small><b>GET /hello/Ada</b></div>
+              <div class="pl-ways-entry" style="--n: 1"><small>Command line</small><b>php cli.php hello Ada</b></div>
+              <div class="pl-ways-entry" style="--n: 2"><small>PHP code</small><b>ways::invoke('/hello/Ada')</b></div>
+            </div>
+            <div class="pl-ways-arrow" aria-hidden="true"></div>
+            <div class="pl-ways-point" aria-hidden="true">
+              <small>Control point</small>
+              <b>/hello/{name}</b>
+              <ol>
+                <li>rules</li>
+                <li>hooks</li>
+                <li>run</li>
+              </ol>
+            </div>
+            <div class="pl-ways-arrow" aria-hidden="true"></div>
+            <div class="pl-ways-out" aria-hidden="true"><small>Output</small><b>Hello Ada</b></div>
+          </div>
+        </section>
+
+        <!-- One control point, three entries: the definition and three real runs -->
+        <section class="pl-section" id="entries" aria-labelledby="entries-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Three ways in</p>
+            <h2 id="entries-title">Write it once, call it from the web, the terminal or PHP</h2>
+            <p>
+              A control point is a closure or a class method listening on a
+              way. <span class="pl-kbd">{name}</span> captures part of the way
+              as an argument. The example app loads the same file from three
+              entry scripts. These are their real outputs with Ways {{version}}.
+            </p>
+          </div>
+          <div class="pl-explorer" data-reveal>
+            <figure class="pl-code">
+              <figcaption>Control point <span>points/hello.php</span></figcaption>
+<pre>{{file:app/points/hello.php}}</pre>
+            </figure>
+            <div>
+              <div class="pl-tablist" role="tablist" aria-label="Choose an entry">
+                <button class="pl-tab" role="tab" type="button" id="t-cli" aria-controls="p-cli" aria-selected="true">Command line</button>
+                <button class="pl-tab" role="tab" type="button" id="t-http" aria-controls="p-http" aria-selected="false">HTTP</button>
+                <button class="pl-tab" role="tab" type="button" id="t-php" aria-controls="p-php" aria-selected="false">PHP code</button>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+                <p class="pl-panel-title">Command line</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Entry <span>cli.php</span></figcaption><pre>{{file:app/cli.php}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:0}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-http" aria-labelledby="t-http">
+                <p class="pl-panel-title">HTTP</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Entry <span>index.php</span></figcaption><pre>{{file:app/index.php}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Response <span>PHP's built-in server</span></figcaption><pre>{{http:0}}</pre></figure>
+                </div>
+              </div>
+              <div class="pl-panel" role="tabpanel" id="p-php" aria-labelledby="t-php">
+                <p class="pl-panel-title">PHP code</p>
+                <div class="pl-explorer-out">
+                  <figure class="pl-code"><figcaption>Caller <span>direct.php</span></figcaption><pre>{{file:app/direct.php}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>Output <span>php direct.php</span></figcaption><pre>{{direct}}</pre></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ways: arguments with checkers, request methods -->
+        <section class="pl-section" aria-labelledby="match-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Matching</p>
+            <h2 id="match-title">Ways that check what they accept</h2>
+            <p>
+              An argument can name a checker after a bar: any PHP function or
+              static method that returns true or false. A way can also be tied
+              to a request method, such as <span class="pl-kbd">post://</span>.
+              When nothing matches, nothing runs.
+            </p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>An argument checker</h3>
+              <p><span class="pl-kbd">is_int</span> lets <span class="pl-kbd">42</span> through and stops <span class="pl-kbd">abc</span>.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>points/orders.php</figcaption><pre>{{file:app/points/orders.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:1}}
+
+{{cli:2}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>A request method</h3>
+              <p>The same path, asked with GET and with POST.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>points/contact.php</figcaption><pre>{{file:app/points/contact.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Responses</figcaption><pre>{{http:2}}
+
+{{http:3}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Control points together: shared data, require, rules, hooks -->
+        <section class="pl-section" id="together" aria-labelledby="together-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Working together</p>
+            <h2 id="together-title">Control points share data, depend on each other, and can be extended</h2>
+            <p>
+              Every control point that matches a way runs, in the order they
+              were registered. What one returns is merged into the data the
+              next one receives. The line in brackets is printed by
+              <span class="pl-kbd">cli.php</span> after each run, with
+              <span class="pl-kbd">ways::getTotalExecutions()</span>.
+            </p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Shared data</h3>
+              <p>Two control points on <span class="pl-kbd">/report</span>: one loads, the other shows.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>points/report.php</figcaption><pre>{{file:app/points/report.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:3}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Requirements</h3>
+              <p>A control point can require another one, which runs first even though its own way was not asked for.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>points/invoice.php</figcaption><pre>{{file:app/points/invoice.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:6}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Rules</h3>
+              <p>A rule receives the data and the arguments and returns true or false. Rules are named, so many control points can share one.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>points/login.php</figcaption><pre>{{file:app/points/login.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:4}}
+
+{{cli:5}}</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Hooks</h3>
+              <p>A plugin hooks into a control point that does not know about it. Hooks can run before a control point's file is included or before it runs.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>welcome.php and plugin.php</figcaption><pre>{{file:app/welcome.php}}
+
+{{file:app/plugin.php}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:9}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controller classes described by their comments -->
+        <section class="pl-section" aria-labelledby="classes-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Controller classes</p>
+            <h2 id="classes-title">Classes that say where they listen</h2>
+            <p>
+              For larger applications, a control point can be a class.
+              <span class="pl-kbd">ways::register()</span> reads its id and its
+              ways from comments in the file, and includes the file only when
+              one of its ways is asked for. <span class="pl-kbd">#listen</span>
+              runs <span class="pl-kbd">Run()</span>;
+              <span class="pl-kbd">#listen@Bye</span> runs another method.
+            </p>
+          </div>
+          <div class="pl-explorer pl-explorer--even" data-reveal>
+            <figure class="pl-code">
+              <figcaption>Controller <span>Greeter.php</span></figcaption>
+<pre>{{file:app/Greeter.php}}</pre>
+            </figure>
+            <div class="pl-stack">
+              <figure class="pl-code"><figcaption>Registration <span>in ways.php</span></figcaption><pre>divengine\ways::register(__DIR__ . '/Greeter.php');</pre></figure>
+              <figure class="pl-code pl-code--out"><figcaption>Terminal</figcaption><pre>{{cli:7}}
+
+{{cli:8}}</pre></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" aria-labelledby="facts-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="facts-title">Small, and easy to embed</h2>
+          </div>
+          <div class="pl-facts">
+            <div class="pl-fact" data-reveal>
+              <h3>One class, one file</h3>
+              <p>No dependencies besides PHP's JSON extension. Install it with Composer or include the file.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Web and terminal</h3>
+              <p>On the web, the way comes from the URL (or a <span class="pl-kbd">_url</span> parameter behind a rewrite rule). In a terminal, from the command's arguments.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Control points, not controllers</h3>
+              <p>Several control points can answer one way, and one control point can call, require or hook into others. That suits plugin architectures.</p>
+            </div>
+            <div class="pl-fact" data-reveal>
+              <h3>Checked</h3>
+              <p>Version {{version}} added tests of matching, data, hooks and rules, and static analysis with PHPStan, run on every pull request.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Try it in a minute</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>1. Add Ways to a project</h3>
+              <p>With Composer, in an empty folder.</p>
+              <pre>composer require divengine/ways:{{version}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>2. Write a control point</h3>
+              <p>index.php:</p>
+              <pre class="pl-pre-exact">{{file:quickstart/index.php}}</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>3. Run it</h3>
+              <p>From the terminal:</p>
+              <pre>{{qcmd:0}}</pre>
+              <pre class="pl-pre-exact pl-pre-out">{{qout:0}}</pre>
+              <p>Or on the web, with PHP's server, and open <span class="pl-kbd">http://localhost:8000/hello/Ada</span>:</p>
+              <pre>php -S localhost:8000 index.php</pre>
+              <p>Keep the name <span class="pl-kbd">index.php</span>: under PHP's server, Ways reads the way from the URL relative to the script, and a request to a file that does not exist is given to index.php.</p>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Every example on this page, with the commands to run it again with
+            Ways {{version}}, is in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/ways" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/ways/tree/master/docs" target="_blank" rel="noopener">Documentation</a>
+            <a class="button button-outline" href="https://packagist.org/packages/divengine/ways" target="_blank" rel="noopener">Packagist</a>
+            <a class="button button-outline" href="https://github.com/divengine/ways/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/ways" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Ways is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/ways" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

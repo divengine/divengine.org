@@ -1627,3 +1627,192 @@ html:not(.js) .pl-events {
     transform: none;
   }
 }
+
+/* ---- Ways (projects/ways/)
+   .pl-ways   the hero illustration: three entries reach one control point, which prints its output
+   .pl-stack  figures stacked in one column */
+.pl-explorer--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pl-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.pl-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) 44px minmax(0, 1fr) 44px minmax(0, 0.8fr);
+  align-items: center;
+  max-width: 900px;
+  margin: 8px auto 0;
+  text-align: left;
+}
+
+.pl-flow-wrap:has(> .pl-ways) {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pl-ways-in {
+  display: grid;
+  gap: 12px;
+}
+
+.pl-ways-entry,
+.pl-ways-point,
+.pl-ways-out {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 25, 48, 0.9);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--gray-100);
+  min-width: 0;
+}
+
+.pl-ways b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.pl-ways small {
+  font-family: "Sora", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.pl-ways-point {
+  padding: 16px 18px;
+  border-color: rgba(169, 183, 208, 0.35);
+  background: linear-gradient(160deg, rgba(37, 54, 90, 0.9), rgba(15, 25, 48, 0.9));
+}
+
+.pl-ways-point b {
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.pl-ways-point ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-ways-point li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.72rem;
+  color: var(--gray-200);
+}
+
+.pl-ways-arrow {
+  position: relative;
+  height: 2px;
+  margin: 0 8px;
+  background: rgba(169, 183, 208, 0.45);
+}
+
+.pl-ways-arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  border: 5px solid transparent;
+  border-left: 7px solid rgba(169, 183, 208, 0.7);
+  border-right: 0;
+}
+
+/* Each entry lights up in turn; the control point and the output answer every time. */
+.pl-ways.is-playing .pl-ways-entry {
+  animation: pl-ways-entry 9s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 3s);
+}
+
+.pl-ways.is-playing .pl-ways-point li {
+  animation: pl-ways-beat 3s ease-in-out infinite;
+}
+
+.pl-ways.is-playing .pl-ways-point li:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.pl-ways.is-playing .pl-ways-point li:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.pl-ways.is-playing .pl-ways-out {
+  animation: pl-ways-beat 3s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes pl-ways-entry {
+  0%, 26%, 100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+  }
+  4%, 22% {
+    border-color: rgba(169, 196, 230, 0.8);
+    box-shadow: 0 0 0 3px rgba(94, 122, 165, 0.35);
+  }
+}
+
+@keyframes pl-ways-beat {
+  0%, 45%, 100% {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: transparent;
+  }
+  12%, 32% {
+    border-color: rgba(169, 196, 230, 0.8);
+    background-color: rgba(94, 122, 165, 0.3);
+  }
+}
+
+.pl-ways-out {
+  background-color: rgba(15, 25, 48, 0.9);
+}
+
+@media (max-width: 980px) {
+  .pl-explorer--even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pl-ways {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+
+  .pl-ways-arrow {
+    width: 2px;
+    height: 24px;
+    margin: 8px auto;
+  }
+
+  .pl-ways-arrow::after {
+    right: -4px;
+    top: auto;
+    bottom: -2px;
+    border: 5px solid transparent;
+    border-top: 7px solid rgba(169, 183, 208, 0.7);
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-ways .pl-ways-entry,
+  .pl-ways .pl-ways-point li,
+  .pl-ways .pl-ways-out {
+    animation: none !important;
+  }
+}

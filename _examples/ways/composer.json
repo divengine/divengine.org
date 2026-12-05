@@ -1,0 +1,10 @@
+{
+    "name": "divengine/divengine-org-ways-examples",
+    "description": "The Ways examples of divengine.org/projects/ways/, run with this exact Ways version.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "divengine/ways": "2.5.0"
+    }
+}

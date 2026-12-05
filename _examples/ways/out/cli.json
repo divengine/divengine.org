@@ -1,0 +1,42 @@
+[
+  {
+    "cmd": "php cli.php hello Ada",
+    "out": "Hello Ada\n[control points run: 1]\n"
+  },
+  {
+    "cmd": "php cli.php orders 42",
+    "out": "Order #42\n[control points run: 1]\n"
+  },
+  {
+    "cmd": "php cli.php orders abc",
+    "out": "[control points run: 0]\n"
+  },
+  {
+    "cmd": "php cli.php report",
+    "out": "3 orders, 120 EUR\n[control points run: 2]\n"
+  },
+  {
+    "cmd": "php cli.php admin login",
+    "out": "Login form of the admin section\n[control points run: 1]\n"
+  },
+  {
+    "cmd": "php cli.php shop login",
+    "out": "[control points run: 0]\n"
+  },
+  {
+    "cmd": "php cli.php invoice",
+    "out": "Invoice for Ada Lovelace\n[control points run: 2]\n"
+  },
+  {
+    "cmd": "php cli.php greeter",
+    "out": "Greeter::Run()\n[control points run: 1]\n"
+  },
+  {
+    "cmd": "php cli.php greeter bye",
+    "out": "Greeter::Bye()\n[control points run: 1]\n"
+  },
+  {
+    "cmd": "php cli.php welcome",
+    "out": "Welcome, Grace (set by the plugin)\n[control points run: 1]\n"
+  }
+]

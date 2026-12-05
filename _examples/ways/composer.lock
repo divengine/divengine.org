@@ -1,0 +1,69 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "1250fe20eecb5cc9c2930839d4b777d2",
+    "packages": [
+        {
+            "name": "divengine/ways",
+            "version": "2.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/ways.git",
+                "reference": "78333630c0eadc8a6bf0829de3aad5d803f5eb29"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/ways/zipball/78333630c0eadc8a6bf0829de3aad5d803f5eb29",
+                "reference": "78333630c0eadc8a6bf0829de3aad5d803f5eb29",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "divengine/functions": "^1.0",
+                "phpstan/phpstan": "^1.12",
+                "phpunit/phpunit": "^11.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "divengine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Div PHP Ways",
+            "homepage": "https://divengine.com/ways",
+            "keywords": [
+                "controllers",
+                "flow control",
+                "mvc",
+                "routing"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/ways/issues",
+                "source": "https://github.com/divengine/ways/tree/v2.5.0"
+            },
+            "time": "2026-05-01T17:20:06+00:00",
+            "published-time": "2026-05-01T17:22:45+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.0"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

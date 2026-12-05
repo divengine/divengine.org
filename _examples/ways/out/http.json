@@ -1,0 +1,26 @@
+[
+  {
+    "method": "GET",
+    "path": "/hello/Ada",
+    "status": 200,
+    "body": "Hello Ada\n"
+  },
+  {
+    "method": "GET",
+    "path": "/report",
+    "status": 200,
+    "body": "3 orders, 120 EUR\n"
+  },
+  {
+    "method": "GET",
+    "path": "/contact",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "method": "POST",
+    "path": "/contact",
+    "status": 200,
+    "body": "Message received\n"
+  }
+]
