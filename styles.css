@@ -906,7 +906,9 @@ body.modal-open {
   gap: 16px;
 }
 
-[data-reveal] {
+/* Hidden until scrolled into view only when JavaScript runs (the "js" class on <html>): without it,
+   everything is shown at once. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -1326,4 +1328,54 @@ button:focus-visible {
   .hero {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- without JavaScript: every slide shown, one under the other; no controls that would do nothing */
+html:not(.js) .showcase-slideshow .slide {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  grid-area: auto;
+  margin-bottom: 36px;
+}
+
+html:not(.js) .slideshow-controls,
+html:not(.js) .slide-dots,
+html:not(.js) .project-example-trigger,
+html:not(.js) .hv-pause {
+  display: none;
+}
+
+/* ---- pause buttons for anything that moves by itself */
+.hv-pause,
+.motion-toggle {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(8, 13, 30, 0.8);
+  color: var(--gray-100);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hv-pause:hover,
+.motion-toggle:hover {
+  background: rgba(37, 54, 90, 0.95);
+  border-color: var(--accent-soft);
+}
+
+.hv-pause {
+  left: 0;
+  bottom: 0;
+}
+
+.hero-visual.is-paused *,
+.is-paused,
+.is-paused * {
+  animation-play-state: paused !important;
 }

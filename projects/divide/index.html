@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="../../styles.css" />
     <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -77,11 +78,12 @@
               <a class="button button-outline" href="https://github.com/divengine/divide/wiki" target="_blank" rel="noopener">Documentation</a>
               <a class="button button-ghost" href="https://github.com/divengine/divide" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux and Windows &middot; macOS from source</p>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Supported on Linux and Windows &middot; macOS is experimental</p>
           </div>
           <figure class="pl-frame pl-glow" data-reveal>
             <video
               data-autoplay
+              controls
               muted
               loop
               playsinline
@@ -123,8 +125,7 @@
 <pre>&lt;?php
 
 class <span class="t">{$entity}</span>
-{
-<span class="pl-flow-line hl-tpl"><span class="t">[$fields] field =&gt;</span></span><span class="pl-flow-line hl-tpl">    public <span class="t">{$field.type}</span> $<span class="t">{$field.name}</span>;</span><span class="pl-flow-line hl-tpl"><span class="t">[/$fields]</span></span>}</pre>
+<span class="pl-flow-line hl-tpl">{<span class="t">[$fields] field =&gt;</span></span><span class="pl-flow-line hl-tpl">    public <span class="t">{$field.type}</span> $<span class="t">{$field.name}</span>;<span class="t">[/$fields]</span></span>}</pre>
             </div>
             <div class="pl-flow-arrow a2" aria-hidden="true"><i></i></div>
             <div class="pl-flow-box">
@@ -176,7 +177,7 @@ class <span class="t">{$entity}</span>
             </p>
           </div>
           <figure class="pl-frame pl-glow" data-reveal>
-            <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/trace-poster.png" width="900" height="580"
+            <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/divide/trace-poster.png" width="900" height="580"
               aria-label="The render trace: the template at the top, and below it the steps Div took, with the matching part of the template highlighted at each step">
               <source src="../../media/divide/trace.webm" type="video/webm" />
               <source src="../../media/divide/trace.mp4" type="video/mp4" />
@@ -205,7 +206,7 @@ class <span class="t">{$entity}</span>
               <ul class="pl-points">
                 <li>Blocks, steps and the jumps between them, on one screen.</li>
                 <li>Problems found as you edit, before anything runs.</li>
-                <li>A simulation that pauses at each step and shows the context.</li>
+                <li>A simulation that pauses at each step and shows the context (Runner 0.3 or newer).</li>
               </ul>
             </div>
             <div class="pl-overlap" data-reveal>
@@ -213,7 +214,7 @@ class <span class="t">{$entity}</span>
                 <img src="../../images/divide/flow-designer-120.png" alt="The Flow Designer: three blocks of steps side by side, the arrows of their jumps, and the details of the selected step" width="1482" height="880" loading="lazy" />
               </figure>
               <figure class="pl-frame pl-overlap-small">
-                <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/flow-simulation-poster.png" width="900" height="580"
+                <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/divide/flow-simulation-poster.png" width="900" height="580"
                   aria-label="A Flow simulation: divide runs the Flow step by step and pauses to show its context">
                   <source src="../../media/divide/flow-simulation.mp4" type="video/mp4" />
                   <source src="../../media/divide/flow-simulation.webm" type="video/webm" />
@@ -230,19 +231,19 @@ class <span class="t">{$entity}</span>
               <p class="eyebrow">Run and debug</p>
               <h2 id="debug-title">The PHP around your templates, too</h2>
               <p>
-                Generators have PHP of their own. divide runs it and debugs it
-                with Xdebug, in the spirit of Turbo Pascal: breakpoints,
+                Generators have PHP of their own. divide runs it and, with
+                Xdebug installed, debugs it in the spirit of Turbo Pascal: breakpoints,
                 stepping, watches and the call stack, in windows next to the
                 code.
               </p>
               <ul class="pl-points">
-                <li>A PHP language server: hover, go to definition, completion.</li>
-                <li>A PHP web server for generators with an HTTP interface.</li>
+                <li>A PHP language server (phpactor or intelephense): hover, go to definition, completion.</li>
+                <li>PHP's built-in web server, for generators with an HTTP interface.</li>
                 <li>Git, Composer and Find in files without leaving the IDE.</li>
               </ul>
             </div>
             <figure class="pl-frame" data-reveal>
-              <video data-autoplay muted loop playsinline preload="none" poster="../../media/divide/debugging-poster.png" width="900" height="580"
+              <video data-autoplay controls muted loop playsinline preload="none" poster="../../media/divide/debugging-poster.png" width="900" height="580"
                 aria-label="Debugging PHP in divide: a breakpoint, stepping through the code, and the watches and call stack windows">
                 <source src="../../media/divide/debugging.webm" type="video/webm" />
                 <source src="../../media/divide/debugging.mp4" type="video/mp4" />
@@ -336,9 +337,10 @@ class <span class="t">{$entity}</span>
             <div class="pl-fact" data-reveal>
               <h3>Linux and Windows</h3>
               <p>
-                Every change is tested on both, in a terminal and in a browser,
-                from the installed command and from the packaged binary.
-                macOS runs it from source.
+                The supported platforms. Every change is tested on both, and
+                divide is opened in a real browser from the installed command
+                and from the packaged binary. macOS is experimental and not
+                officially supported: it runs from source, with no packages.
               </p>
             </div>
             <div class="pl-fact" data-reveal>
@@ -372,7 +374,7 @@ class <span class="t">{$entity}</span>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>From source</h3>
-              <p>Any system with Python 3.11 or newer, macOS included.</p>
+              <p>Python 3.11 or newer. This is also the way to try it on macOS, which is experimental and not officially supported.</p>
               <pre>pipx install git+https://github.com/divengine/divide.git</pre>
             </div>
           </div>

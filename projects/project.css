@@ -242,7 +242,7 @@
 /* ---- concept animation: boxes and arrows */
 .pl-flow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.3fr) 56px minmax(0, 0.9fr);
   align-items: stretch;
   gap: 0;
 }
@@ -279,7 +279,7 @@
   margin: 0;
   padding: 16px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   line-height: 1.6;
   color: var(--gray-200);
   white-space: pre;
@@ -388,8 +388,8 @@
 
 .pl-flow-legend {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 128px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 0 56px;
   margin: 18px 0 0;
   font-size: 0.9rem;
   color: var(--gray-300);
@@ -579,4 +579,24 @@
   .pl-flow-arrow i {
     display: none;
   }
+}
+
+/* ---- pause buttons on screencasts and concept animations (added by script.js) */
+.pl-frame,
+.pl-flow-wrap {
+  position: relative;
+}
+
+.pl-frame .motion-toggle {
+  right: 12px;
+  top: 12px;
+}
+
+.pl-frame--browser .motion-toggle {
+  top: 50px;
+}
+
+.pl-flow-wrap .motion-toggle {
+  right: 0;
+  top: -44px;
 }

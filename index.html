@@ -30,6 +30,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script
       defer
       src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
@@ -77,9 +78,10 @@
             </h1>
             <p class="lead">
               Divengine is an open-source ecosystem of applications,
-              frameworks, libraries and developer tools. IDEs that run in a
-              terminal or a browser, a framework for terminal applications, the
-              Div template engine, and the pieces around them. Small, readable,
+              frameworks, libraries and developer tools. IDEs for the terminal
+              (divide runs in a browser too), a framework for terminal
+              applications, the Div template engine, and the pieces around
+              them. Small, readable,
               and free to use, change and share.
             </p>
             <div class="hero-actions">
@@ -94,15 +96,16 @@
               <li>Terminal and browser</li>
             </ul>
           </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hv-frame hv-back">
+          <div class="hero-visual">
+            <button class="hv-pause" type="button" data-motion-toggle aria-pressed="false">Pause animation</button>
+            <div class="hv-frame hv-back" aria-hidden="true">
               <img src="images/turbodoo/desktop.png" alt="" width="1600" height="856" />
             </div>
-            <div class="hv-frame hv-browser">
+            <div class="hv-frame hv-browser" aria-hidden="true">
               <div class="hv-bar"><span></span><span></span><span></span><em>127.0.0.1:8000</em></div>
               <img src="images/divide/web-fixed.png" alt="" width="1280" height="800" />
             </div>
-            <div class="hv-card">
+            <div class="hv-card" aria-hidden="true">
 <pre><span class="k">[$products]</span> product =&gt;
   {$product.name}
 <span class="k">[/$products]</span></pre>
@@ -180,8 +183,7 @@
               <article class="slide slide--shot" aria-hidden="true" aria-roledescription="slide" aria-label="Div">
                 <div class="slide-media slide-media--code" role="img" aria-label="A Div template, its data, and the text Div makes from them">
 <pre><span class="k">template</span>  [$products] product =&gt;
-            - {$product.name}: {$product.price}
-          [/$products]
+            - {$product.name}: {$product.price}[/$products]
 
 <span class="k">data</span>      {"products": [{"name": "Potato", "price": 1.5},
                     {"name": "Onion", "price": 0.8}]}

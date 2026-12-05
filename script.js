@@ -193,41 +193,92 @@ if (modal && exampleButtons.length) {
   });
 }
 
-// Screencasts play only while they are on screen, and never by themselves when the system asks for
-// reduced motion (their controls stay available).
+// Anything that moves by itself can be paused: screencasts, the concept animations, and the floating
+// screenshots of the home page. Screencasts and concept animations play only while they are on screen.
+// Under prefers-reduced-motion nothing plays by itself: screencasts keep their native controls, and the
+// concept animations show their final state.
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canWatch = "IntersectionObserver" in window;
+
+const toggleButton = (label, onToggle) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "motion-toggle";
+  button.setAttribute("aria-pressed", "false");
+  button.textContent = "Pause";
+  button.setAttribute("aria-label", `Pause ${label}`);
+  button.addEventListener("click", () => {
+    const paused = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(paused));
+    button.textContent = paused ? "Play" : "Pause";
+    button.setAttribute("aria-label", `${paused ? "Play" : "Pause"} ${label}`);
+    onToggle(paused);
+  });
+  return button;
+};
+
 const screencasts = Array.from(document.querySelectorAll("video[data-autoplay]"));
 
-if (screencasts.length) {
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still || !("IntersectionObserver" in window)) {
-    screencasts.forEach((video) => video.setAttribute("controls", ""));
-  } else {
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.play().catch(() => entry.target.setAttribute("controls", ""));
-          } else {
-            entry.target.pause();
-          }
-        });
-      },
-      { threshold: 0.35 }
+if (screencasts.length && !still && canWatch) {
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting && video.dataset.userPaused !== "true") {
+          video.play().catch(() => video.setAttribute("controls", ""));
+        } else {
+          video.pause();
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  screencasts.forEach((video) => {
+    video.removeAttribute("controls");
+    const label = (video.getAttribute("aria-label") || "the screencast").split(":")[0];
+    video.parentElement.prepend(
+      toggleButton(`screencast: ${label}`, (paused) => {
+        video.dataset.userPaused = String(paused);
+        if (paused) {
+          video.pause();
+        } else {
+          video.play().catch(() => video.setAttribute("controls", ""));
+        }
+      })
     );
-    screencasts.forEach((video) => watcher.observe(video));
-  }
+    watcher.observe(video);
+  });
 }
 
-// Concept animations (the Model, Template, Code flow) run only while they are on screen, and not at all
-// when the system asks for reduced motion: then the final state is shown.
 const animations = Array.from(document.querySelectorAll("[data-play]"));
 
-if (animations.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (animations.length && !still && canWatch) {
   const player = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => entry.target.classList.toggle("is-playing", entry.isIntersecting));
     },
     { threshold: 0.3 }
   );
-  animations.forEach((el) => player.observe(el));
+  animations.forEach((el) => {
+    const wrap = document.createElement("div");
+    wrap.className = "pl-flow-wrap";
+    el.replaceWith(wrap);
+    wrap.append(toggleButton("the animation", (paused) => el.classList.toggle("is-paused", paused)), el);
+    player.observe(el);
+  });
+}
+
+const motionToggle = document.querySelector("[data-motion-toggle]");
+
+if (motionToggle) {
+  const visual = motionToggle.closest(".hero-visual");
+  if (still) {
+    motionToggle.hidden = true;
+  }
+  motionToggle.addEventListener("click", () => {
+    const paused = motionToggle.getAttribute("aria-pressed") !== "true";
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionToggle.textContent = paused ? "Play animation" : "Pause animation";
+    visual.classList.toggle("is-paused", paused);
+  });
 }
