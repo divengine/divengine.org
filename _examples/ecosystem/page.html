@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Built by _examples/ecosystem/build.py from _examples/ecosystem/page.html: edit those files, not projects/ecosystem/index.html.
+     Every project and relation below comes from the tables in build.py, each relation with its source. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How the projects connect | Divengine</title>
+    <meta
+      name="description"
+      content="An interactive map of the Divengine open source ecosystem: which projects depend on each other, which work together, which can be combined and what is still in development, each relation with its source."
+    />
+    <meta property="og:title" content="How the Divengine projects connect" />
+    <meta property="og:description" content="Dependencies, integrations, possible combinations and work in progress, on one interactive map." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/ecosystem/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#map">Map</a>
+          <a href="#turbodoo">Release or main</a>
+          <a href="#relations">Sources</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">The ecosystem &middot; {{projects}} projects</p>
+            <h1 id="title">How the projects <span class="hero-mark">connect</span></h1>
+            <p class="lead">
+              Some projects are built on others, some work with others, some
+              can be combined and some relations exist only on a main branch.
+              The map tells them apart, and every line comes from a published
+              release, a fixed commit or a project's own documentation.
+            </p>
+            <ul class="eco-legend" aria-label="The four kinds of relation">
+              <li><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span><b>Dependency</b> required by a published release</li>
+              <li><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span><b>Integration</b> works with it, without requiring it</li>
+              <li><span class="eco-swatch eco-swatch--combination" aria-hidden="true"></span><b>Combination</b> can be used together</li>
+              <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span><b>In development</b> main branch or planned</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#map">Explore the map</a>
+              <a class="button button-ghost" href="#relations">Every relation and its source</a>
+            </div>
+            <p class="pl-hero-note">Checked on {{checked}} against each project's latest release and main branch.</p>
+          </div>
+        </section>
+
+        <section class="pl-section" id="map" aria-labelledby="map-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Map</p>
+            <h2 id="map-title">Choose a project, see what it relates to</h2>
+            <p id="map-hint">
+              Select a project with a click, or with Tab and Enter, to light up
+              its relations and read where each one comes from. Arrows point
+              to the project that is used. Esc clears the selection.
+            </p>
+          </div>
+          <div class="eco-filters" role="group" aria-label="Show or hide a kind of relation" hidden>
+            <button type="button" class="eco-filter" data-kind="dependency" aria-pressed="true"><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Dependencies <span class="eco-count">{{count:dependency}}</span></button>
+            <button type="button" class="eco-filter" data-kind="integration" aria-pressed="true"><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span>Integrations <span class="eco-count">{{count:integration}}</span></button>
+            <button type="button" class="eco-filter" data-kind="combination" aria-pressed="true"><span class="eco-swatch eco-swatch--combination" aria-hidden="true"></span>Combinations <span class="eco-count">{{count:combination}}</span></button>
+            <button type="button" class="eco-filter" data-kind="development" aria-pressed="true"><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span>In development <span class="eco-count">{{count:development}}</span></button>
+          </div>
+          <div class="eco-explorer">
+            <div class="eco-canvas" data-reveal>
+              <p class="eco-scroll-hint">Scroll sideways to see the whole map.</p>
+              <div class="eco-scroll">
+{{map}}
+              </div>
+            </div>
+            <aside class="eco-panel" aria-labelledby="panel-title" aria-live="polite">
+              <div class="eco-panel-body">
+                <p class="eco-panel-kind">{{projects}} projects, {{edges}} relations</p>
+                <h3 id="panel-title">One project at a time</h3>
+                <p>
+                  Choose a project on the map: its relations light up, and they
+                  are listed here with their sources. The status colours are the
+                  catalog's: green for active projects, blue for released ones,
+                  amber without a release, dashed while in development.
+                </p>
+                <p>Every relation is also listed, with its source, <a href="#relations">under the map</a>.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="pl-section" id="turbodoo" aria-labelledby="turbodoo-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Release or main branch</p>
+            <h2 id="turbodoo-title">TurboFrame in turbodoo</h2>
+            <p>
+              turbodoo is moving to TurboFrame, but no release has it yet. What
+              you install today, v0.1.0, is built on Textual alone; the main
+              branch has been built on TurboFrame since 2 December.
+            </p>
+          </div>
+          <div class="eco-versus">
+            <div class="eco-version" data-reveal>
+              <p class="eco-version-tag"><span class="pl-status pl-status--released">Release</span> v0.1.0 &middot; 30 Nov 2026</p>
+              <h3>Built on Textual</h3>
+              <p>It requires Textual, textual-vision and pygls. No TurboFrame.</p>
+              <a href="https://github.com/divengine/turbodoo/blob/v0.1.0/pyproject.toml" target="_blank" rel="noopener">pyproject.toml at v0.1.0</a>
+            </div>
+            <div class="eco-version eco-version--main" data-reveal>
+              <p class="eco-version-tag"><span class="pl-status pl-status--early">Main branch</span> 5 Dec 2026, not released</p>
+              <h3>Built on TurboFrame v0.3.0</h3>
+              <p>It pins TurboFrame at 8d0a3a4, the commit of TurboFrame's v0.3.0 release.</p>
+              <a href="https://github.com/divengine/turbodoo/blob/6944bb5dbe52f01f3d510e3c219e7299f165260b/pyproject.toml" target="_blank" rel="noopener">pyproject.toml on main (6944bb5)</a>
+            </div>
+          </div>
+          <ol class="eco-timeline" data-reveal aria-label="turbodoo and TurboFrame, day by day">
+            <li><time datetime="2026-11-30">30 Nov</time><span>turbodoo <b>v0.1.0</b> is released, without TurboFrame.</span></li>
+            <li><time datetime="2026-12-01">1 Dec</time><span>Main runs its acceptance tests with TurboFrame's test utilities. <a href="https://github.com/divengine/turbodoo/commit/cff058a" target="_blank" rel="noopener">cff058a</a></span></li>
+            <li><time datetime="2026-12-02">2 Dec</time><span>Main is built on TurboFrame <b>v0.2.0</b>, which replaces turbodoo's own copies. <a href="https://github.com/divengine/turbodoo/commit/a201fbb" target="_blank" rel="noopener">a201fbb</a></span></li>
+            <li><time datetime="2026-12-03">3 Dec</time><span>Main moves to TurboFrame <b>v0.2.1</b>. <a href="https://github.com/divengine/turbodoo/commit/3a2bad0" target="_blank" rel="noopener">3a2bad0</a></span></li>
+            <li><time datetime="2026-12-04">4 Dec</time><span>Main moves to TurboFrame <b>v0.3.0</b>. <a href="https://github.com/divengine/turbodoo/commit/ccebb94" target="_blank" rel="noopener">ccebb94</a></span></li>
+            <li><time datetime="2026-12-05">5 Dec</time><span>Main gets TurboFrame's web mode: <span class="pl-kbd">turbodoo --web</span>. <a href="https://github.com/divengine/turbodoo/commit/6682f97" target="_blank" rel="noopener">6682f97</a></span></li>
+          </ol>
+          <p class="pl-install-note" data-reveal>
+            divide is the project whose release is already built on TurboFrame:
+            divide v0.12.0 requires TurboFrame v0.3.0. Turbops plans its windows
+            on TurboFrame and manages no server yet.
+          </p>
+        </section>
+
+        <section class="pl-section" id="relations" aria-labelledby="relations-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Sources</p>
+            <h2 id="relations-title">Every relation, and where it comes from</h2>
+            <p>
+              Each link opens the file that shows the relation, at a release
+              tag or at a fixed commit, so it still says the same thing after
+              the next change.
+            </p>
+          </div>
+          <div class="eco-rels">
+{{relations}}
+          </div>
+          <div class="eco-alone" data-reveal>
+            <h3>No relation drawn</h3>
+            <p>
+              <strong>pyvault, Laze, Enum, Mirror, C# Mapper</strong> and
+              <strong>PHP Function for Node-RED</strong> require no other
+              Divengine project and none requires them: each one works on its
+              own.
+            </p>
+            <p>
+              <strong>Divengine Studio</strong> is a self-hosted platform in
+              development, built on Drupal 11. Its main branch requires no other
+              Divengine project. How it relates to the rest of the ecosystem
+              will be studied in a later iteration, so the map shows it without
+              lines.
+            </p>
+          </div>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="../">Every project, with its status</a>
+            <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">Divengine on GitHub</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="application/json" id="eco-data">{{data}}</script>
+    <script src="../../script.js"></script>
+    <script src="ecosystem.js"></script>
+  </body>
+</html>

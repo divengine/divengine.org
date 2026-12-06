@@ -602,6 +602,15 @@ a {
   font-size: 14px;
 }
 
+.project-card .project-warning {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(224, 182, 96, 0.5);
+  background: rgba(190, 150, 60, 0.12);
+  color: #f3e6c4;
+  font-size: 13px;
+}
+
 .project-card a {
   margin-top: auto;
   font-weight: 500;
@@ -1241,7 +1250,9 @@ button:focus-visible {
 
 .projects-more {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
   margin-top: 8px;
 }
 

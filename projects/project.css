@@ -1920,3 +1920,519 @@ html:not(.js) .pl-events {
     animation: none !important;
   }
 }
+
+/* ---- the ecosystem map (projects/ecosystem/, built by _examples/ecosystem/build.py, driven by
+   projects/ecosystem/ecosystem.js). Four kinds of line: dependency (solid), integration (dashes that
+   flow towards the project used), combination (dots, no arrow) and development (dash-dot, pulsing). */
+.eco-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin: 28px auto 0;
+  padding: 0;
+  max-width: 900px;
+  font-size: 0.86rem;
+  color: var(--gray-300);
+}
+
+.eco-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eco-legend b {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.eco-swatch {
+  display: inline-block;
+  flex: none;
+  width: 30px;
+  height: 0;
+  border-top: 3px solid var(--eco-dependency);
+  vertical-align: middle;
+}
+
+.eco-swatch--integration {
+  border-top: 3px dashed var(--eco-integration);
+}
+
+.eco-swatch--combination {
+  border-top: 3px dotted var(--eco-combination);
+}
+
+.eco-swatch--development {
+  height: 3px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--eco-development) 0 8px, transparent 8px 11px,
+    var(--eco-development) 11px 13px, transparent 13px 16px);
+}
+
+:root {
+  --eco-dependency: #a9c2e8;
+  --eco-integration: #7fd1a8;
+  --eco-combination: #9aa6bd;
+  --eco-development: #e0b660;
+}
+
+.eco-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.eco-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 25, 48, 0.75);
+  color: var(--gray-100);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.eco-filter:hover {
+  border-color: var(--accent-soft);
+}
+
+.eco-filter[aria-pressed="false"] {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.eco-filter[aria-pressed="false"] .eco-swatch {
+  filter: grayscale(1);
+}
+
+.eco-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.78em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.eco-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 22px;
+  align-items: start;
+}
+
+.eco-canvas {
+  position: relative;
+  border-radius: var(--radius-l);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(94, 122, 165, 0.16), transparent 55%),
+    rgba(10, 17, 36, 0.7);
+  padding: 14px;
+}
+
+.eco-scroll {
+  overflow-x: auto;
+}
+
+.eco-scroll-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: var(--gray-300);
+}
+
+.eco-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  font-family: "Sora", sans-serif;
+}
+
+.eco-pause {
+  top: 12px;
+  right: 12px;
+}
+
+.eco-band {
+  fill: var(--gray-300);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eco-band-line {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.eco-edge {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+}
+
+.eco-edge--dependency { stroke: var(--eco-dependency); }
+.eco-edge--integration { stroke: var(--eco-integration); stroke-dasharray: 8 6; }
+.eco-edge--combination { stroke: var(--eco-combination); stroke-dasharray: 1 6; stroke-width: 2.4; }
+.eco-edge--development { stroke: var(--eco-development); stroke-dasharray: 10 4 2 4; }
+
+.eco-arrow path { fill: var(--accent-soft); }
+.eco-arrow--dependency path { fill: var(--eco-dependency); }
+.eco-arrow--integration path { fill: var(--eco-integration); }
+.eco-arrow--development path { fill: var(--eco-development); }
+
+.hide-dependency .eco-edge--dependency,
+.hide-integration .eco-edge--integration,
+.hide-combination .eco-edge--combination,
+.hide-development .eco-edge--development {
+  display: none;
+}
+
+.eco-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.3s ease;
+}
+
+.eco-node rect {
+  fill: rgba(22, 37, 74, 0.96);
+  stroke: rgba(169, 183, 208, 0.55);
+  stroke-width: 1.5;
+  transition: fill 0.2s ease, stroke-width 0.2s ease;
+}
+
+.eco-node--active rect { stroke: rgba(120, 210, 160, 0.75); }
+.eco-node--released rect { stroke: rgba(169, 183, 208, 0.75); }
+.eco-node--preview rect { stroke: rgba(220, 190, 110, 0.75); }
+.eco-node--early rect { stroke: rgba(255, 255, 255, 0.5); stroke-dasharray: 5 4; }
+
+.eco-name {
+  fill: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.eco-meta {
+  fill: var(--gray-300);
+  font-size: 12px;
+}
+
+.eco-node:hover rect,
+.eco-node.is-current rect {
+  fill: rgba(44, 66, 112, 0.98);
+  stroke-width: 2.5;
+}
+
+.eco-node:focus-visible rect {
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.has-focus .eco-edge:not(.is-on) {
+  opacity: 0.1;
+}
+
+.has-focus .eco-edge.is-on {
+  stroke-width: 3.2;
+}
+
+.has-focus .eco-node:not(.is-on) {
+  opacity: 0.35;
+}
+
+/* entrance: projects fade in one after the other, then the lines */
+.js .eco-canvas:not(.is-ready) .eco-node,
+.js .eco-canvas:not(.is-ready) .eco-edges {
+  opacity: 0;
+}
+
+.js .eco-canvas.is-visible:not(.is-ready) .eco-node {
+  animation: eco-in 0.5s ease forwards;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.js .eco-canvas.is-visible:not(.is-ready) .eco-edges {
+  animation: eco-in 0.8s ease 0.8s forwards;
+}
+
+.eco-canvas.is-playing .eco-edge--integration {
+  animation: eco-flow 1.1s linear infinite;
+}
+
+.eco-canvas.is-playing .eco-edge--development {
+  animation: eco-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes eco-in {
+  to { opacity: 1; }
+}
+
+@keyframes eco-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes eco-pulse {
+  50% { stroke-opacity: 0.45; }
+}
+
+.eco-panel {
+  position: sticky;
+  top: 24px;
+  border-radius: var(--radius-m);
+  border: 1px solid rgba(169, 183, 208, 0.25);
+  background: linear-gradient(160deg, rgba(37, 54, 90, 0.85), rgba(15, 25, 48, 0.9));
+  padding: 22px 20px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.eco-panel h3 {
+  margin: 4px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.4rem;
+}
+
+.eco-panel p {
+  margin: 0 0 12px;
+  color: var(--gray-200);
+}
+
+.eco-panel-kind {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft) !important;
+}
+
+.eco-panel-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray-300) !important;
+}
+
+.eco-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.eco-panel-head .eco-swatch {
+  width: 22px;
+}
+
+.eco-panel-list,
+.eco-rel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eco-panel-list li,
+.eco-rel li {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+  color: var(--gray-100);
+}
+
+.eco-panel-list a,
+.eco-rel li a {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--accent-soft);
+}
+
+.eco-panel-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.eco-versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+
+.eco-version {
+  padding: 22px;
+  border-radius: var(--radius-m);
+  background: rgba(15, 25, 48, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.eco-version--main {
+  border-color: rgba(224, 182, 96, 0.45);
+}
+
+.eco-version h3 {
+  margin: 8px 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+}
+
+.eco-version-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gray-300) !important;
+}
+
+.eco-version a {
+  color: var(--accent-soft);
+  font-size: 0.88rem;
+}
+
+.eco-timeline {
+  list-style: none;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 0;
+  border-left: 2px solid rgba(224, 182, 96, 0.4);
+}
+
+.eco-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0 8px 20px;
+  color: var(--gray-100);
+}
+
+.eco-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  border: 2px solid var(--eco-development);
+}
+
+.eco-timeline li:first-child::before {
+  border-color: var(--accent-soft);
+}
+
+.eco-timeline time {
+  font-weight: 600;
+  color: var(--white);
+}
+
+.eco-timeline a {
+  color: var(--accent-soft);
+  font-size: 0.85rem;
+}
+
+.eco-rels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.eco-rel,
+.eco-alone {
+  padding: 22px;
+  border-radius: var(--radius-m);
+  background: rgba(15, 25, 48, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eco-rel h3,
+.eco-alone h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+}
+
+.eco-rel > p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--gray-300);
+}
+
+.eco-alone {
+  margin-top: 18px;
+}
+
+.pl-cat-warning {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(224, 182, 96, 0.5);
+  background: rgba(190, 150, 60, 0.12);
+  color: #f3e6c4;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1060px) {
+  .eco-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .eco-scroll-hint {
+    display: block;
+  }
+
+  .eco-versus,
+  .eco-rels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .eco-canvas:not(.is-ready) .eco-node,
+  .js .eco-canvas:not(.is-ready) .eco-edges {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .eco-edge,
+  .eco-node,
+  .eco-node rect,
+  .eco-filter {
+    transition: none;
+    animation: none !important;
+  }
+}

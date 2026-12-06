@@ -1,0 +1,376 @@
+<!doctype html>
+<!-- Built by _examples/ecosystem/build.py from _examples/ecosystem/page.html: edit those files, not projects/ecosystem/index.html.
+     Every project and relation below comes from the tables in build.py, each relation with its source. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How the projects connect | Divengine</title>
+    <meta
+      name="description"
+      content="An interactive map of the Divengine open source ecosystem: which projects depend on each other, which work together, which can be combined and what is still in development, each relation with its source."
+    />
+    <meta property="og:title" content="How the Divengine projects connect" />
+    <meta property="og:description" content="Dependencies, integrations, possible combinations and work in progress, on one interactive map." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/ecosystem/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#map">Map</a>
+          <a href="#turbodoo">Release or main</a>
+          <a href="#relations">Sources</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">The ecosystem &middot; 20 projects</p>
+            <h1 id="title">How the projects <span class="hero-mark">connect</span></h1>
+            <p class="lead">
+              Some projects are built on others, some work with others, some
+              can be combined and some relations exist only on a main branch.
+              The map tells them apart, and every line comes from a published
+              release, a fixed commit or a project's own documentation.
+            </p>
+            <ul class="eco-legend" aria-label="The four kinds of relation">
+              <li><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span><b>Dependency</b> required by a published release</li>
+              <li><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span><b>Integration</b> works with it, without requiring it</li>
+              <li><span class="eco-swatch eco-swatch--combination" aria-hidden="true"></span><b>Combination</b> can be used together</li>
+              <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span><b>In development</b> main branch or planned</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#map">Explore the map</a>
+              <a class="button button-ghost" href="#relations">Every relation and its source</a>
+            </div>
+            <p class="pl-hero-note">Checked on 6 December 2026 against each project's latest release and main branch.</p>
+          </div>
+        </section>
+
+        <section class="pl-section" id="map" aria-labelledby="map-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Map</p>
+            <h2 id="map-title">Choose a project, see what it relates to</h2>
+            <p id="map-hint">
+              Select a project with a click, or with Tab and Enter, to light up
+              its relations and read where each one comes from. Arrows point
+              to the project that is used. Esc clears the selection.
+            </p>
+          </div>
+          <div class="eco-filters" role="group" aria-label="Show or hide a kind of relation" hidden>
+            <button type="button" class="eco-filter" data-kind="dependency" aria-pressed="true"><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Dependencies <span class="eco-count">2</span></button>
+            <button type="button" class="eco-filter" data-kind="integration" aria-pressed="true"><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span>Integrations <span class="eco-count">4</span></button>
+            <button type="button" class="eco-filter" data-kind="combination" aria-pressed="true"><span class="eco-swatch eco-swatch--combination" aria-hidden="true"></span>Combinations <span class="eco-count">8</span></button>
+            <button type="button" class="eco-filter" data-kind="development" aria-pressed="true"><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span>In development <span class="eco-count">3</span></button>
+          </div>
+          <div class="eco-explorer">
+            <div class="eco-canvas" data-reveal>
+              <p class="eco-scroll-hint">Scroll sideways to see the whole map.</p>
+              <div class="eco-scroll">
+<svg class="eco-svg" viewBox="0 0 1040 740" role="group" aria-labelledby="map-title map-hint">
+<defs>
+<marker id="arrow-dependency" class="eco-arrow eco-arrow--dependency" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-integration" class="eco-arrow eco-arrow--integration" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-combination" class="eco-arrow eco-arrow--combination" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-development" class="eco-arrow eco-arrow--development" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+</defs>
+<text class="eco-band" x="20" y="636">Each of these works on its own</text>
+<line class="eco-band-line" x1="20" y1="648" x2="1020" y2="648" />
+<g class="eco-edges">
+<path class="eco-edge eco-edge--dependency" d="M363.5 111.0 Q265.0 165.0 166.5 219.0" data-from="divide" data-to="turboframe" data-kind="dependency" style="--i: 0" marker-end="url(#arrow-dependency)"><title>divide is built on TurboFrame v0.3.0</title></path>
+<path class="eco-edge eco-edge--dependency" d="M648.7 291.0 Q710.0 330.0 771.3 369.0" data-from="div" data-to="functions" data-kind="dependency" style="--i: 1" marker-end="url(#arrow-dependency)"><title>Div requires Functions 1.x</title></path>
+<path class="eco-edge eco-edge--integration" d="M451.0 111.0 Q510.0 170.0 569.0 229.0" data-from="divide" data-to="div" data-kind="integration" style="--i: 2" marker-end="url(#arrow-integration)"><title>divide renders and checks templates with the Div installed in your project</title></path>
+<path class="eco-edge eco-edge--integration" d="M404.5 111.0 Q375.0 170.0 345.5 229.0" data-from="divide" data-to="runner" data-kind="integration" style="--i: 3" marker-end="url(#arrow-integration)"><title>divide runs Flows with Runner&#x27;s own command line (Runner 0.2), and simulates them (Runner 0.3)</title></path>
+<path class="eco-edge eco-edge--integration" d="M501.0 80.0 Q570.0 80.0 639.0 80.0" data-from="divide" data-to="dialector" data-kind="integration" style="--i: 4" marker-end="url(#arrow-integration)"><title>divide has Dialector built in: Tools &gt; Dialector, validated by Div</title></path>
+<path class="eco-edge eco-edge--integration" d="M699.3 111.0 Q660.0 170.0 620.7 229.0" data-from="dialector" data-to="div" data-kind="integration" style="--i: 5" marker-end="url(#arrow-integration)"><title>Dialector creates the dialects Div reads</title></path>
+<path class="eco-edge eco-edge--combination" d="M411.0 260.0 Q465.0 260.0 519.0 260.0" data-from="runner" data-to="div" data-kind="combination" style="--i: 6"><title>Runner and Div make a generator: a Runner Flow orders the stages and Div renders the code</title></path>
+<path class="eco-edge eco-edge--combination" d="M553.5 291.0 Q375.0 410.0 196.5 529.0" data-from="div" data-to="nodes" data-kind="combination" style="--i: 7"><title>Div can be combined with Nodes in a generator, to keep its data; divide&#x27;s documentation leaves that role undecided</title></path>
+<path class="eco-edge eco-edge--combination" d="M572.1 291.0 Q465.0 410.0 357.9 529.0" data-from="div" data-to="ways" data-kind="combination" style="--i: 8"><title>Div can be combined with Ways in a generator, for control points and rules; divide&#x27;s documentation leaves that role undecided</title></path>
+<path class="eco-edge eco-edge--combination" d="M537.2 529.0 Q565.0 410.0 592.8 291.0" data-from="matrix" data-to="div" data-kind="combination" style="--i: 9"><title>Matrix works with Div, says its README</title></path>
+<path class="eco-edge eco-edge--combination" d="M449.0 560.0 Q430.0 560.0 411.0 560.0" data-from="matrix" data-to="ways" data-kind="combination" style="--i: 10"><title>Matrix works with Ways, says its README</title></path>
+<path class="eco-edge eco-edge--combination" d="M464.6 591.0 Q340.0 650.0 215.4 591.0" data-from="matrix" data-to="nodes" data-kind="combination" style="--i: 11"><title>Matrix works with Nodes, says its README</title></path>
+<path class="eco-edge eco-edge--combination" d="M611.0 560.0 Q630.0 560.0 649.0 560.0" data-from="matrix" data-to="orm" data-kind="combination" style="--i: 12"><title>Matrix works with ORM, says its README</title></path>
+<path class="eco-edge eco-edge--combination" d="M595.4 591.0 Q720.0 650.0 844.6 591.0" data-from="matrix" data-to="ajaxmap" data-kind="combination" style="--i: 13"><title>Matrix works with AjaxMap, says its README (mind AjaxMap&#x27;s security warning)</title></path>
+<path class="eco-edge eco-edge--development" d="M110.0 111.0 Q110.0 165.0 110.0 219.0" data-from="turbodoo" data-to="turboframe" data-kind="development" style="--i: 14" marker-end="url(#arrow-development)"><title>turbodoo&#x27;s main branch is built on TurboFrame v0.3.0; its release v0.1.0 is not</title></path>
+<path class="eco-edge eco-edge--development" d="M110.0 389.0 Q110.0 335.0 110.0 281.0" data-from="turbops" data-to="turboframe" data-kind="development" style="--i: 15" marker-end="url(#arrow-development)"><title>Turbops&#x27;s windows are planned on TurboFrame: its optional tui extra pins v0.2.1</title></path>
+<path class="eco-edge eco-edge--development" d="M586.2 529.0 Q675.0 480.0 763.8 431.0" data-from="matrix" data-to="functions" data-kind="development" style="--i: 16" marker-end="url(#arrow-development)"><title>Matrix&#x27;s main branch requires Functions 1.x; its release 1.3.0 does not</title></path>
+</g>
+<g class="eco-nodes">
+<g class="eco-node eco-node--active" data-node="turbodoo" transform="translate(35 55)" style="--i: 0" tabindex="0" role="button" aria-pressed="false" aria-label="turbodoo, IDE for Odoo, active, v0.1.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">turbodoo</text>
+<text class="eco-meta" x="14" y="39">v0.1.0</text>
+</g>
+<g class="eco-node eco-node--active" data-node="divide" transform="translate(345 55)" style="--i: 1" tabindex="0" role="button" aria-pressed="false" aria-label="divide, IDE for generators, active, v0.12.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">divide</text>
+<text class="eco-meta" x="14" y="39">v0.12.0</text>
+</g>
+<g class="eco-node eco-node--preview" data-node="dialector" transform="translate(645 55)" style="--i: 2" tabindex="0" role="button" aria-pressed="false" aria-label="Dialector, Dialect creator, no release yet, no release">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Dialector</text>
+<text class="eco-meta" x="14" y="39">no release</text>
+</g>
+<g class="eco-node eco-node--early" data-node="studio" transform="translate(860 55)" style="--i: 3" tabindex="0" role="button" aria-pressed="false" aria-label="Divengine Studio, Engineering context platform, in development, no release">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Divengine Studio</text>
+<text class="eco-meta" x="14" y="39">no release</text>
+</g>
+<g class="eco-node eco-node--active" data-node="turboframe" transform="translate(35 225)" style="--i: 4" tabindex="0" role="button" aria-pressed="false" aria-label="TurboFrame, Terminal app framework, active, v0.3.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">TurboFrame</text>
+<text class="eco-meta" x="14" y="39">v0.3.0</text>
+</g>
+<g class="eco-node eco-node--active" data-node="runner" transform="translate(255 235)" style="--i: 5" tabindex="0" role="button" aria-pressed="false" aria-label="Runner, Flow engine, active, v0.3.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Runner</text>
+<text class="eco-meta" x="14" y="39">v0.3.0</text>
+</g>
+<g class="eco-node eco-node--active" data-node="div" transform="translate(525 235)" style="--i: 6" tabindex="0" role="button" aria-pressed="false" aria-label="Div, Template engine, active, v6.1.4">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Div</text>
+<text class="eco-meta" x="14" y="39">v6.1.4</text>
+</g>
+<g class="eco-node eco-node--released" data-node="matrix" transform="translate(455 535)" style="--i: 7" tabindex="0" role="button" aria-pressed="false" aria-label="Matrix, Spreadsheet logic, released, v1.3.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Matrix</text>
+<text class="eco-meta" x="14" y="39">v1.3.0</text>
+</g>
+<g class="eco-node eco-node--early" data-node="turbops" transform="translate(35 395)" style="--i: 8" tabindex="0" role="button" aria-pressed="false" aria-label="Turbops, Infrastructure workspace, in development, planning">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Turbops</text>
+<text class="eco-meta" x="14" y="39">planning</text>
+</g>
+<g class="eco-node eco-node--released" data-node="functions" transform="translate(745 375)" style="--i: 9" tabindex="0" role="button" aria-pressed="false" aria-label="Functions, Utility functions, released, v1.0.1">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Functions</text>
+<text class="eco-meta" x="14" y="39">v1.0.1</text>
+</g>
+<g class="eco-node eco-node--released" data-node="nodes" transform="translate(75 535)" style="--i: 10" tabindex="0" role="button" aria-pressed="false" aria-label="Nodes, File-based database, released, v2.0.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Nodes</text>
+<text class="eco-meta" x="14" y="39">v2.0.0</text>
+</g>
+<g class="eco-node eco-node--active" data-node="ways" transform="translate(255 535)" style="--i: 11" tabindex="0" role="button" aria-pressed="false" aria-label="Ways, Routing and control, active, v2.5.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Ways</text>
+<text class="eco-meta" x="14" y="39">v2.5.0</text>
+</g>
+<g class="eco-node eco-node--released" data-node="orm" transform="translate(655 535)" style="--i: 12" tabindex="0" role="button" aria-pressed="false" aria-label="ORM, Object mapping, released, v1.0.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">ORM</text>
+<text class="eco-meta" x="14" y="39">v1.0.0</text>
+</g>
+<g class="eco-node eco-node--released" data-node="ajaxmap" transform="translate(835 535)" style="--i: 13" tabindex="0" role="button" aria-pressed="false" aria-label="AjaxMap, PHP from JavaScript, released, v1.3.0">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">AjaxMap</text>
+<text class="eco-meta" x="14" y="39">v1.3.0</text>
+</g>
+<g class="eco-node eco-node--released" data-node="pyvault" transform="translate(20 665)" style="--i: 14" tabindex="0" role="button" aria-pressed="false" aria-label="pyvault, Code knowledge graph, released, v1.0.3">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">pyvault</text>
+<text class="eco-meta" x="14" y="39">v1.0.3</text>
+</g>
+<g class="eco-node eco-node--released" data-node="laze" transform="translate(190 665)" style="--i: 15" tabindex="0" role="button" aria-pressed="false" aria-label="Laze, Lazy values, released, v1.1.1">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Laze</text>
+<text class="eco-meta" x="14" y="39">v1.1.1</text>
+</g>
+<g class="eco-node eco-node--released" data-node="enum" transform="translate(360 665)" style="--i: 16" tabindex="0" role="button" aria-pressed="false" aria-label="Enum, Class-based enums, released, v1.0.2">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Enum</text>
+<text class="eco-meta" x="14" y="39">v1.0.2</text>
+</g>
+<g class="eco-node eco-node--preview" data-node="mirror" transform="translate(530 665)" style="--i: 17" tabindex="0" role="button" aria-pressed="false" aria-label="Mirror, Remote classes, no release yet, no release">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">Mirror</text>
+<text class="eco-meta" x="14" y="39">no release</text>
+</g>
+<g class="eco-node eco-node--preview" data-node="csmapper" transform="translate(700 665)" style="--i: 18" tabindex="0" role="button" aria-pressed="false" aria-label="C# Mapper, Code generator, no release yet, no release">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">C# Mapper</text>
+<text class="eco-meta" x="14" y="39">no release</text>
+</g>
+<g class="eco-node eco-node--early" data-node="nodered" transform="translate(870 665)" style="--i: 19" tabindex="0" role="button" aria-pressed="false" aria-label="PHP Function, Node-RED node, in development, experimental">
+<rect width="150" height="50" rx="12" />
+<text class="eco-name" x="14" y="22">PHP Function</text>
+<text class="eco-meta" x="14" y="39">experimental</text>
+</g>
+</g>
+</svg>
+              </div>
+            </div>
+            <aside class="eco-panel" aria-labelledby="panel-title" aria-live="polite">
+              <div class="eco-panel-body">
+                <p class="eco-panel-kind">20 projects, 17 relations</p>
+                <h3 id="panel-title">One project at a time</h3>
+                <p>
+                  Choose a project on the map: its relations light up, and they
+                  are listed here with their sources. The status colours are the
+                  catalog's: green for active projects, blue for released ones,
+                  amber without a release, dashed while in development.
+                </p>
+                <p>Every relation is also listed, with its source, <a href="#relations">under the map</a>.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="pl-section" id="turbodoo" aria-labelledby="turbodoo-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Release or main branch</p>
+            <h2 id="turbodoo-title">TurboFrame in turbodoo</h2>
+            <p>
+              turbodoo is moving to TurboFrame, but no release has it yet. What
+              you install today, v0.1.0, is built on Textual alone; the main
+              branch has been built on TurboFrame since 2 December.
+            </p>
+          </div>
+          <div class="eco-versus">
+            <div class="eco-version" data-reveal>
+              <p class="eco-version-tag"><span class="pl-status pl-status--released">Release</span> v0.1.0 &middot; 30 Nov 2026</p>
+              <h3>Built on Textual</h3>
+              <p>It requires Textual, textual-vision and pygls. No TurboFrame.</p>
+              <a href="https://github.com/divengine/turbodoo/blob/v0.1.0/pyproject.toml" target="_blank" rel="noopener">pyproject.toml at v0.1.0</a>
+            </div>
+            <div class="eco-version eco-version--main" data-reveal>
+              <p class="eco-version-tag"><span class="pl-status pl-status--early">Main branch</span> 5 Dec 2026, not released</p>
+              <h3>Built on TurboFrame v0.3.0</h3>
+              <p>It pins TurboFrame at 8d0a3a4, the commit of TurboFrame's v0.3.0 release.</p>
+              <a href="https://github.com/divengine/turbodoo/blob/6944bb5dbe52f01f3d510e3c219e7299f165260b/pyproject.toml" target="_blank" rel="noopener">pyproject.toml on main (6944bb5)</a>
+            </div>
+          </div>
+          <ol class="eco-timeline" data-reveal aria-label="turbodoo and TurboFrame, day by day">
+            <li><time datetime="2026-11-30">30 Nov</time><span>turbodoo <b>v0.1.0</b> is released, without TurboFrame.</span></li>
+            <li><time datetime="2026-12-01">1 Dec</time><span>Main runs its acceptance tests with TurboFrame's test utilities. <a href="https://github.com/divengine/turbodoo/commit/cff058a" target="_blank" rel="noopener">cff058a</a></span></li>
+            <li><time datetime="2026-12-02">2 Dec</time><span>Main is built on TurboFrame <b>v0.2.0</b>, which replaces turbodoo's own copies. <a href="https://github.com/divengine/turbodoo/commit/a201fbb" target="_blank" rel="noopener">a201fbb</a></span></li>
+            <li><time datetime="2026-12-03">3 Dec</time><span>Main moves to TurboFrame <b>v0.2.1</b>. <a href="https://github.com/divengine/turbodoo/commit/3a2bad0" target="_blank" rel="noopener">3a2bad0</a></span></li>
+            <li><time datetime="2026-12-04">4 Dec</time><span>Main moves to TurboFrame <b>v0.3.0</b>. <a href="https://github.com/divengine/turbodoo/commit/ccebb94" target="_blank" rel="noopener">ccebb94</a></span></li>
+            <li><time datetime="2026-12-05">5 Dec</time><span>Main gets TurboFrame's web mode: <span class="pl-kbd">turbodoo --web</span>. <a href="https://github.com/divengine/turbodoo/commit/6682f97" target="_blank" rel="noopener">6682f97</a></span></li>
+          </ol>
+          <p class="pl-install-note" data-reveal>
+            divide is the project whose release is already built on TurboFrame:
+            divide v0.12.0 requires TurboFrame v0.3.0. Turbops plans its windows
+            on TurboFrame and manages no server yet.
+          </p>
+        </section>
+
+        <section class="pl-section" id="relations" aria-labelledby="relations-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Sources</p>
+            <h2 id="relations-title">Every relation, and where it comes from</h2>
+            <p>
+              Each link opens the file that shows the relation, at a release
+              tag or at a fixed commit, so it still says the same thing after
+              the next change.
+            </p>
+          </div>
+          <div class="eco-rels">
+<div class="eco-rel eco-rel--dependency" data-reveal>
+<h3><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Dependency <span class="eco-count">2</span></h3>
+<p>Declared in a published release: one project requires the other.</p>
+<ul>
+<li>divide is built on TurboFrame v0.3.0. <a href="https://github.com/divengine/divide/blob/v0.12.0/pyproject.toml" target="_blank" rel="noopener">divide v0.12.0, pyproject.toml: turboframe @ v0.3.0</a></li>
+<li>Div requires Functions 1.x. <a href="https://github.com/divengine/div/blob/v6.1.4/composer.json" target="_blank" rel="noopener">Div v6.1.4, composer.json: divengine/functions ^1.0</a></li>
+</ul>
+</div>
+<div class="eco-rel eco-rel--integration" data-reveal>
+<h3><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span>Integration <span class="eco-count">4</span></h3>
+<p>Works with the other project, without requiring it as a package.</p>
+<ul>
+<li>divide renders and checks templates with the Div installed in your project. <a href="https://github.com/divengine/divide/blob/v0.12.0/README.md" target="_blank" rel="noopener">divide v0.12.0, README: rendering needs php and Div in your project</a></li>
+<li>divide runs Flows with Runner&#x27;s own command line (Runner 0.2), and simulates them (Runner 0.3). <a href="https://github.com/divengine/divide/blob/v0.12.0/README.md" target="_blank" rel="noopener">divide v0.12.0, README: Runner Flows</a></li>
+<li>divide has Dialector built in: Tools &gt; Dialector, validated by Div. <a href="https://github.com/divengine/divide/blob/v0.12.0/README.md" target="_blank" rel="noopener">divide v0.12.0, README: Your own dialects</a></li>
+<li>Dialector creates the dialects Div reads. <a href="https://github.com/divengine/div/blob/v6.1.4/README.md" target="_blank" rel="noopener">Div v6.1.4, README: dialects, linked to Dialector</a></li>
+</ul>
+</div>
+<div class="eco-rel eco-rel--combination" data-reveal>
+<h3><span class="eco-swatch eco-swatch--combination" aria-hidden="true"></span>Combination <span class="eco-count">8</span></h3>
+<p>Can be used together, as the projects' own documentation says.</p>
+<ul>
+<li>Runner and Div make a generator: a Runner Flow orders the stages and Div renders the code. <a href="https://github.com/divengine/divide/tree/v0.12.0/examples/generator" target="_blank" rel="noopener">divide v0.12.0, examples/generator: requires Div ^6.1 and Runner ^0.3</a></li>
+<li>Div can be combined with Nodes in a generator, to keep its data; divide&#x27;s documentation leaves that role undecided. <a href="https://github.com/divengine/divide/blob/v0.12.0/README.md" target="_blank" rel="noopener">divide v0.12.0, README</a></li>
+<li>Div can be combined with Ways in a generator, for control points and rules; divide&#x27;s documentation leaves that role undecided. <a href="https://github.com/divengine/divide/blob/v0.12.0/README.md" target="_blank" rel="noopener">divide v0.12.0, README</a></li>
+<li>Matrix works with Div, says its README. <a href="https://github.com/divengine/matrix/blob/v1.3.0/README.md" target="_blank" rel="noopener">Matrix v1.3.0, README</a></li>
+<li>Matrix works with Ways, says its README. <a href="https://github.com/divengine/matrix/blob/v1.3.0/README.md" target="_blank" rel="noopener">Matrix v1.3.0, README</a></li>
+<li>Matrix works with Nodes, says its README. <a href="https://github.com/divengine/matrix/blob/v1.3.0/README.md" target="_blank" rel="noopener">Matrix v1.3.0, README</a></li>
+<li>Matrix works with ORM, says its README. <a href="https://github.com/divengine/matrix/blob/v1.3.0/README.md" target="_blank" rel="noopener">Matrix v1.3.0, README</a></li>
+<li>Matrix works with AjaxMap, says its README (mind AjaxMap&#x27;s security warning). <a href="https://github.com/divengine/matrix/blob/v1.3.0/README.md" target="_blank" rel="noopener">Matrix v1.3.0, README</a></li>
+</ul>
+</div>
+<div class="eco-rel eco-rel--development" data-reveal>
+<h3><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span>In development <span class="eco-count">3</span></h3>
+<p>Only on a main branch, or planned: in no release yet.</p>
+<ul>
+<li>turbodoo&#x27;s main branch is built on TurboFrame v0.3.0; its release v0.1.0 is not. <a href="https://github.com/divengine/turbodoo/blob/6944bb5dbe52f01f3d510e3c219e7299f165260b/pyproject.toml" target="_blank" rel="noopener">turbodoo main (5 Dec), pyproject.toml: turboframe @ 8d0a3a4, the commit of v0.3.0</a></li>
+<li>Turbops&#x27;s windows are planned on TurboFrame: its optional tui extra pins v0.2.1. <a href="https://github.com/divengine/turbops/blob/0e6e883aa0051a7fa9e671f55d2a99c0b7fca896/pyproject.toml" target="_blank" rel="noopener">Turbops main (3 Dec), pyproject.toml: turboframe @ 75dbdee, the commit of v0.2.1</a></li>
+<li>Matrix&#x27;s main branch requires Functions 1.x; its release 1.3.0 does not. <a href="https://github.com/divengine/matrix/blob/9eb6db870d54e21be230ba0b453eb104279f1690/composer.json" target="_blank" rel="noopener">Matrix main (7 Jan), composer.json: divengine/functions ^1.0</a></li>
+</ul>
+</div>
+          </div>
+          <div class="eco-alone" data-reveal>
+            <h3>No relation drawn</h3>
+            <p>
+              <strong>pyvault, Laze, Enum, Mirror, C# Mapper</strong> and
+              <strong>PHP Function for Node-RED</strong> require no other
+              Divengine project and none requires them: each one works on its
+              own.
+            </p>
+            <p>
+              <strong>Divengine Studio</strong> is a self-hosted platform in
+              development, built on Drupal 11. Its main branch requires no other
+              Divengine project. How it relates to the rest of the ecosystem
+              will be studied in a later iteration, so the map shows it without
+              lines.
+            </p>
+          </div>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="../">Every project, with its status</a>
+            <a class="button button-ghost" href="https://github.com/divengine" target="_blank" rel="noopener">Divengine on GitHub</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="application/json" id="eco-data">{"nodes":{"turbodoo":{"name":"turbodoo","kind":"IDE for Odoo","status":"active","statusLabel":"Active","release":"v0.1.0","url":"../turbodoo/","note":"Its release, v0.1.0, is built on Textual alone. Its main branch is built on TurboFrame v0.3.0, which no release of turbodoo includes yet. Some of its files are adapted from divide; it does not depend on divide."},"divide":{"name":"divide","kind":"IDE for generators","status":"active","statusLabel":"Active","release":"v0.12.0","url":"../divide/","note":"Built on TurboFrame. It renders with the Div of your project, runs Runner's Flows with Runner's own command line and has Dialector built in."},"dialector":{"name":"Dialector","kind":"Dialect creator","status":"preview","statusLabel":"No release yet","release":"no release","url":"../dialector/","note":"A web app that creates Div dialects. divide has its own Dialector (Tools > Dialector)."},"studio":{"name":"Divengine Studio","kind":"Engineering context platform","status":"early","statusLabel":"In development","release":"no release","url":"https://divengine.com","note":"A self-hosted platform on Drupal 11, in development. Its main branch requires no other Divengine project. How it relates to the rest will be studied in a later iteration, so the map draws no line to it yet."},"turboframe":{"name":"TurboFrame","kind":"Terminal app framework","status":"active","statusLabel":"Active","release":"v0.3.0","url":"../turboframe/","note":"The framework divide is built on. turbodoo's main branch and Turbops' plans use it too."},"runner":{"name":"Runner","kind":"Flow engine","status":"active","statusLabel":"Active","release":"v0.3.0","url":"../runner/","note":"Runs Flows written in YAML. It requires only PHP."},"div":{"name":"Div","kind":"Template engine","status":"active","statusLabel":"Active","release":"v6.1.4","url":"../div/","note":"Requires Functions. divide renders with it; Dialector creates its dialects."},"matrix":{"name":"Matrix","kind":"Spreadsheet logic","status":"released","statusLabel":"Released","release":"v1.3.0","url":"../matrix/","note":"Release 1.3.0 requires only PHP. Its main branch adds Functions. Its README says it works with Div, Ways, Nodes, AjaxMap and ORM, none of which it requires."},"turbops":{"name":"Turbops","kind":"Infrastructure workspace","status":"early","statusLabel":"In development","release":"planning","url":"https://github.com/divengine/turbops","note":"Planned: nothing manages a server yet. Its windows will use TurboFrame."},"functions":{"name":"Functions","kind":"Utility functions","status":"released","statusLabel":"Released","release":"v1.0.1","url":"../functions/","note":"Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."},"nodes":{"name":"Nodes","kind":"File-based database","status":"released","statusLabel":"Released","release":"v2.0.0","url":"../nodes/","note":"Requires only PHP. divide's documentation names it as a library a generator may use."},"ways":{"name":"Ways","kind":"Routing and control","status":"active","statusLabel":"Active","release":"v2.5.0","url":"../ways/","note":"Requires only PHP (Functions only for its own tests). divide's documentation names it as a library a generator may use."},"orm":{"name":"ORM","kind":"Object mapping","status":"released","statusLabel":"Released","release":"v1.0.0","url":"../orm/","note":"Requires PHP with PDO."},"ajaxmap":{"name":"AjaxMap","kind":"PHP from JavaScript","status":"released","statusLabel":"Released","release":"v1.3.0","url":"https://github.com/divengine/ajaxmap","note":"Version 1.3.0 evaluates what the browser sends (unserialize and eval on the server, eval in the browser): have it reviewed for security before using it in production."},"pyvault":{"name":"pyvault","kind":"Code knowledge graph","status":"released","statusLabel":"Released","release":"v1.0.3","url":"../pyvault/","note":"A Python tool that works on its own."},"laze":{"name":"Laze","kind":"Lazy values","status":"released","statusLabel":"Released","release":"v1.1.1","url":"../laze/","note":"Requires only PHP."},"enum":{"name":"Enum","kind":"Class-based enums","status":"released","statusLabel":"Released","release":"v1.0.2","url":"../enum/","note":"Requires only PHP."},"mirror":{"name":"Mirror","kind":"Remote classes","status":"preview","statusLabel":"No release yet","release":"no release","url":"https://github.com/divengine/mirror","note":"Requires only PHP. No release yet."},"csmapper":{"name":"C# Mapper","kind":"Code generator","status":"preview","statusLabel":"No release yet","release":"no release","url":"https://github.com/divengine/csmapper","note":"A C# command line tool that works on its own. No release yet."},"nodered":{"name":"PHP Function","kind":"Node-RED node","status":"early","statusLabel":"In development","release":"experimental","url":"https://github.com/divengine/node-red-contrib-php-function","note":"PHP Function for Node-RED: experimental, works on its own."}},"edges":[{"from":"divide","to":"turboframe","kind":"dependency","sentence":"divide is built on TurboFrame v0.3.0","source":"divide v0.12.0, pyproject.toml: turboframe @ v0.3.0","url":"https://github.com/divengine/divide/blob/v0.12.0/pyproject.toml"},{"from":"div","to":"functions","kind":"dependency","sentence":"Div requires Functions 1.x","source":"Div v6.1.4, composer.json: divengine/functions ^1.0","url":"https://github.com/divengine/div/blob/v6.1.4/composer.json"},{"from":"divide","to":"div","kind":"integration","sentence":"divide renders and checks templates with the Div installed in your project","source":"divide v0.12.0, README: rendering needs php and Div in your project","url":"https://github.com/divengine/divide/blob/v0.12.0/README.md"},{"from":"divide","to":"runner","kind":"integration","sentence":"divide runs Flows with Runner's own command line (Runner 0.2), and simulates them (Runner 0.3)","source":"divide v0.12.0, README: Runner Flows","url":"https://github.com/divengine/divide/blob/v0.12.0/README.md"},{"from":"divide","to":"dialector","kind":"integration","sentence":"divide has Dialector built in: Tools > Dialector, validated by Div","source":"divide v0.12.0, README: Your own dialects","url":"https://github.com/divengine/divide/blob/v0.12.0/README.md"},{"from":"dialector","to":"div","kind":"integration","sentence":"Dialector creates the dialects Div reads","source":"Div v6.1.4, README: dialects, linked to Dialector","url":"https://github.com/divengine/div/blob/v6.1.4/README.md"},{"from":"runner","to":"div","kind":"combination","sentence":"Runner and Div make a generator: a Runner Flow orders the stages and Div renders the code","source":"divide v0.12.0, examples/generator: requires Div ^6.1 and Runner ^0.3","url":"https://github.com/divengine/divide/tree/v0.12.0/examples/generator"},{"from":"div","to":"nodes","kind":"combination","sentence":"Div can be combined with Nodes in a generator, to keep its data; divide's documentation leaves that role undecided","source":"divide v0.12.0, README","url":"https://github.com/divengine/divide/blob/v0.12.0/README.md"},{"from":"div","to":"ways","kind":"combination","sentence":"Div can be combined with Ways in a generator, for control points and rules; divide's documentation leaves that role undecided","source":"divide v0.12.0, README","url":"https://github.com/divengine/divide/blob/v0.12.0/README.md"},{"from":"matrix","to":"div","kind":"combination","sentence":"Matrix works with Div, says its README","source":"Matrix v1.3.0, README","url":"https://github.com/divengine/matrix/blob/v1.3.0/README.md"},{"from":"matrix","to":"ways","kind":"combination","sentence":"Matrix works with Ways, says its README","source":"Matrix v1.3.0, README","url":"https://github.com/divengine/matrix/blob/v1.3.0/README.md"},{"from":"matrix","to":"nodes","kind":"combination","sentence":"Matrix works with Nodes, says its README","source":"Matrix v1.3.0, README","url":"https://github.com/divengine/matrix/blob/v1.3.0/README.md"},{"from":"matrix","to":"orm","kind":"combination","sentence":"Matrix works with ORM, says its README","source":"Matrix v1.3.0, README","url":"https://github.com/divengine/matrix/blob/v1.3.0/README.md"},{"from":"matrix","to":"ajaxmap","kind":"combination","sentence":"Matrix works with AjaxMap, says its README (mind AjaxMap's security warning)","source":"Matrix v1.3.0, README","url":"https://github.com/divengine/matrix/blob/v1.3.0/README.md"},{"from":"turbodoo","to":"turboframe","kind":"development","sentence":"turbodoo's main branch is built on TurboFrame v0.3.0; its release v0.1.0 is not","source":"turbodoo main (5 Dec), pyproject.toml: turboframe @ 8d0a3a4, the commit of v0.3.0","url":"https://github.com/divengine/turbodoo/blob/6944bb5dbe52f01f3d510e3c219e7299f165260b/pyproject.toml"},{"from":"turbops","to":"turboframe","kind":"development","sentence":"Turbops's windows are planned on TurboFrame: its optional tui extra pins v0.2.1","source":"Turbops main (3 Dec), pyproject.toml: turboframe @ 75dbdee, the commit of v0.2.1","url":"https://github.com/divengine/turbops/blob/0e6e883aa0051a7fa9e671f55d2a99c0b7fca896/pyproject.toml"},{"from":"matrix","to":"functions","kind":"development","sentence":"Matrix's main branch requires Functions 1.x; its release 1.3.0 does not","source":"Matrix main (7 Jan), composer.json: divengine/functions ^1.0","url":"https://github.com/divengine/matrix/blob/9eb6db870d54e21be230ba0b453eb104279f1690/composer.json"}],"kinds":{"dependency":"Dependency","integration":"Integration","combination":"Combination","development":"In development"}}</script>
+    <script src="../../script.js"></script>
+    <script src="ecosystem.js"></script>
+  </body>
+</html>
