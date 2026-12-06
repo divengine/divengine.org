@@ -3,14 +3,20 @@
      Every example and every output below comes from _examples/nodes/examples and what they printed. -->
 <html lang="en">
   <head>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
       gtag("js", new Date());
       gtag("config", "G-7EDBCRWMKM");
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nodes: a database of files for PHP | Divengine</title>
