@@ -1,7 +1,8 @@
 // The ecosystem map (projects/ecosystem/): choosing a project lights up its relations and lists them,
 // with their sources, in the panel; the filter buttons show or hide a kind of relation. The data comes
-// from #eco-data, written by _examples/ecosystem/build.py with the map. Without JavaScript the map is a
-// picture and the list of relations under it says everything.
+// from #eco-data, written by _examples/ecosystem/build.py with the map. ?project=<id> in the address opens
+// the map with that project chosen. Without JavaScript the map is a picture and the list of relations under
+// it says everything.
 (() => {
   const source = document.getElementById("eco-data");
   const canvas = document.querySelector(".eco-canvas");
@@ -115,6 +116,14 @@
     } else {
       panel.innerHTML = intro;
     }
+    // The address names the project chosen, so the map can be linked to with it chosen.
+    const url = new URL(window.location.href);
+    if (id) {
+      url.searchParams.set("project", id);
+    } else {
+      url.searchParams.delete("project");
+    }
+    window.history.replaceState(null, "", url);
   };
 
   nodes.forEach((node) => {
@@ -169,6 +178,12 @@
         }
       });
     });
+  }
+
+  // The project pages link to the map with ?project=<id>#map: that project comes chosen.
+  const asked = new URLSearchParams(window.location.search).get("project");
+  if (asked && Object.prototype.hasOwnProperty.call(data.nodes, asked)) {
+    choose(asked);
   }
 
   // The lines move while the map is on screen: integrations flow, work in progress pulses. They can be

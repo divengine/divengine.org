@@ -2828,3 +2828,85 @@ a.pl-cat-item:hover strong,
 a.pl-cat-item:focus-visible strong {
   text-decoration: underline;
 }
+
+/* ---- In the ecosystem: the block each project page gets from _examples/ecosystem/build.py */
+.pl-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 28px;
+  padding: 28px;
+  border-radius: var(--radius-m);
+  background: rgba(15, 25, 48, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pl-connect h2 {
+  margin-top: 0;
+}
+
+.pl-connect-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.pl-connect-list > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.pl-connect-list dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.pl-connect-list dd {
+  margin: 0;
+}
+
+.pl-connect-dev {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-connect-dev li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pl-connect-dev .eco-swatch {
+  position: relative;
+  top: -3px;
+}
+
+.pl-connect-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.pl-connect-links .button {
+  align-self: flex-start;
+}
+
+@media (max-width: 760px) {
+  .pl-connect {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px;
+  }
+
+  .pl-connect-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

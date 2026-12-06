@@ -16,8 +16,12 @@ update CHECKED.
 
     python3 _examples/ecosystem/build.py
 
-It stops if a line of the map crosses a project it does not join, or if page.html holds an
-unknown marker.
+It also writes the "In the ecosystem" block of every project page of the site (see connect()):
+its relations from the same tables, a link that opens the map with the project chosen
+(../ecosystem/?project=<id>#map) and the guided tours it takes part in.
+
+It stops if a line of the map crosses a project it does not join, if page.html holds an
+unknown marker, or if a project page lacks its block's markers.
 """
 import html
 import json
@@ -244,6 +248,104 @@ def data() -> str:
     text = json.dumps({"nodes": nodes, "edges": edges, "kinds": kinds}, ensure_ascii=False, separators=(",", ":"))
     return text.replace("</", "<\\/")
 
+# Each project page of the site (projects/<id>/) has a block with its relations, a link that opens the
+# map with the project chosen, and the guided tours it takes part in. build() rewrites the block, between
+# START and END, in the page's source (_examples/<id>/page.html, when there is one) and in the built page,
+# so the page's own generator does not need to run again.
+TOURS = {
+    "model-driven": ("Model-driven development", "A real generator with divide, Div, Runner and Dialector.",
+                     ("divide", "div", "runner", "dialector")),
+    "terminal-apps": ("Terminal applications with TurboFrame",
+                      "divide, turbodoo and Turbops, each as far along as it really is.",
+                      ("divide", "turboframe", "turbodoo")),
+}
+START = "<!-- connect: written by _examples/ecosystem/build.py from its tables, edit them there -->"
+END = "<!-- /connect -->"
+# Said next to a project's name wherever a page lists it.
+WARNINGS = {"ajaxmap": "needs a security review before production"}
+# What a list of projects is called on a page, by kind, for the project that uses (0) and that is used (1).
+NAMES = {("dependency", 0): "Requires", ("dependency", 1): "Required by",
+         ("integration", 0): "Works with", ("integration", 1): "Works with",
+         ("combination", 0): "Can be combined with", ("combination", 1): "Can be combined with"}
+
+
+def connect(n: str) -> str:
+    name = NODES[n][0]
+    mine = [e for e in EDGES if n in (e[0], e[1])]
+    pad = " " * 8
+    rows = []
+    for kind in ("dependency", "integration", "combination"):
+        for side in (0, 1):
+            others = []
+            for e in mine:
+                if e[2] == kind and e[side] == n:
+                    o = e[1 - side]
+                    if o not in others:
+                        others.append(o)
+            label = NAMES[(kind, side)]
+            if not others:
+                continue
+            if rows and rows[-1][0] == label and rows[-1][1] == kind:
+                rows[-1][2].extend(o for o in others if o not in rows[-1][2])
+            else:
+                rows.append((label, kind, others))
+    out = [START,
+           '<section class="pl-section" id="connect" aria-labelledby="connect-title">',
+           '  <div class="pl-connect" data-reveal>',
+           '    <div class="pl-connect-text">',
+           '      <p class="eyebrow">In the ecosystem</p>',
+           f'      <h2 id="connect-title">How {esc(name)} connects</h2>']
+    if rows:
+        out.append('      <dl class="pl-connect-list">')
+        for label, kind, others in rows:
+            links = []
+            for o in others:
+                url = NODES[o][4]
+                ext = "" if url.startswith("../") else ' target="_blank" rel="noopener"'
+                warn = f" ({WARNINGS[o]})" if o in WARNINGS else ""
+                links.append(f'<a href="{esc(url)}"{ext}>{esc(NODES[o][0])}</a>{warn}')
+            out.append(f'        <div><dt><span class="eco-swatch eco-swatch--{kind}" aria-hidden="true"></span>'
+                       f'{label}</dt><dd>{", ".join(links)}</dd></div>')
+        out.append('      </dl>')
+    dev = [e for e in mine if e[2] == "development"]
+    if dev:
+        out.append('      <ul class="pl-connect-dev">')
+        for a, _b, _k, what, *_ in dev:
+            out.append(f'        <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span>'
+                       f'<span>{html.escape(sentence(a, what), quote=False)}.</span></li>')
+        out.append('      </ul>')
+    if not mine:
+        out.append(f'      <p>{esc(name)} works on its own: it requires no other Divengine project, and none requires it.</p>')
+    out += ['    </div>',
+            '    <div class="pl-connect-links">',
+            f'      <a class="button button-primary" href="../ecosystem/?project={n}#map">See {esc(name)} on the map</a>']
+    for slug, (title, text, members) in TOURS.items():
+        if n in members:
+            out += [f'      <a class="pl-cat-item pl-cat-item--page" href="../ecosystem/{slug}/">',
+                    '        <span class="pl-cat-kind">Guided tour</span>',
+                    f'        <strong>{esc(title)}</strong>',
+                    f'        <span>{esc(text)}</span>',
+                    '      </a>']
+    out += ['    </div>', '  </div>', '</section>', END]
+    return "\n".join(pad + line for line in out)
+
+
+def write_connect() -> None:
+    block = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+    for n, v in NODES.items():
+        if not v[4].startswith("../"):
+            continue
+        text = connect(n).strip()
+        files = [here.parent / n / "page.html", site / "projects" / n / "index.html"]
+        for f in files:
+            if not f.exists():
+                continue
+            page = f.read_text(encoding="utf-8")
+            if len(block.findall(page)) != 1:
+                raise SystemExit(f"{f.relative_to(site)} needs one connect block, between {START} and {END}")
+            f.write_text(block.sub(lambda m: text, page), encoding="utf-8")
+            print(f.relative_to(site))
+
 
 def build() -> None:
     check_crossings()
@@ -262,6 +364,7 @@ def build() -> None:
     target.parent.mkdir(exist_ok=True)
     target.write_text(page, encoding="utf-8")
     print(target.relative_to(site), len(NODES), "projects,", len(EDGES), "relations")
+    write_connect()
 
 
 if __name__ == "__main__":
