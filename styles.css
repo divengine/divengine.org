@@ -505,11 +505,6 @@ a {
   --visual-fill: rgba(88, 108, 162, 0.24);
 }
 
-.project-card--ajaxmap {
-  --visual-accent: #b0c6e8;
-  --visual-fill: rgba(92, 118, 175, 0.24);
-}
-
 .project-card--nodes {
   --visual-accent: #a8bee0;
   --visual-fill: rgba(86, 112, 168, 0.24);
@@ -600,15 +595,6 @@ a {
   margin: 0;
   color: var(--gray-300);
   font-size: 14px;
-}
-
-.project-card .project-warning {
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(224, 182, 96, 0.5);
-  background: rgba(190, 150, 60, 0.12);
-  color: #f3e6c4;
-  font-size: 13px;
 }
 
 .project-card a {

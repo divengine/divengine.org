@@ -1,0 +1,22 @@
+{
+    "model": "model/package_info.json",
+    "class": "Acme\\Registry\\Dto\\PackageInfo",
+    "regenerated": true,
+    "stages": [
+        "load",
+        "schema",
+        "identifiers",
+        "php",
+        "readme",
+        "manifest",
+        "lint",
+        "verify",
+        "report"
+    ],
+    "lint": "ok",
+    "checks": 13,
+    "outputs": {
+        "src/PackageInfo.php": "ac59efe956bc3cfa9f5bc831d3215ab9528e58ce9077eaae1273acda0d9ccb07",
+        "README.md": "b22addb7d131e03287af9b186bf1b565270e7ee9ce88c0c0e2eba8f1568204a5"
+    }
+}

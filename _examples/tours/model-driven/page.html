@@ -1,0 +1,370 @@
+<!doctype html>
+<!-- Built by _examples/tours/build.py from _examples/tours/model-driven/page.html: edit that file, not projects/ecosystem/model-driven/index.html.
+     The model, template, Flow and every output below come from _examples/tours/model-driven/out, written by run.sh. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Model-driven development with divide, Div, Runner and Dialector | Divengine</title>
+    <meta
+      name="description"
+      content="A guided tour of a real generator: a JSON model, Div templates and a Runner Flow that validates, generates and checks a PHP class, developed in divide, with your own template tags from Dialector."
+    />
+    <meta property="og:title" content="Model-driven development, step by step" />
+    <meta property="og:description" content="A real generator, from a JSON model to a checked PHP class: divide, Div, Runner and Dialector working together." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/ecosystem/model-driven/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <link rel="stylesheet" href="../../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#tour">Tour</a>
+          <a href="#try">Try it</a>
+          <a href="../">Ecosystem map</a>
+          <a href="../../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/divide/tree/v0.12.0/examples/generator" target="_blank" rel="noopener">The generator</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Guided tour &middot; Model-driven development</p>
+            <h1 id="title">From a model to <span class="hero-mark">checked code</span></h1>
+            <p class="lead">
+              A real generator, step by step. A JSON model describes a PHP
+              class; Div templates say how to write it; a Runner Flow validates
+              the model, generates only when something changed and checks what
+              it wrote; divide is where you build all of it. Dialector adds your
+              own template tags when you want them.
+            </p>
+            <ul class="tour-legend" aria-label="What the badges mean">
+              <li><span class="tour-badge tour-badge--shown">Demonstrated</span> in a published release, and shown here</li>
+              <li><span class="tour-badge tour-badge--possible">Possible</span> named by the projects, not shown</li>
+              <li><span class="tour-badge tour-badge--planned">Planned</span> nothing is planned for this tour</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#tour">Start the tour</a>
+              <a class="button button-ghost" href="#try">Run it yourself</a>
+            </div>
+            <p class="pl-hero-note">
+              The generator is divide v0.12.0's <span class="pl-kbd">examples/generator</span>,
+              run for this page with Div 6.1.4, Runner 0.3.0 and PHP 8.5.
+            </p>
+          </div>
+        </section>
+
+        <section class="pl-section" id="tour" aria-labelledby="tour-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Tour</p>
+            <h2 id="tour-title">Who does what</h2>
+            <p>
+              Each step lights up the projects at work and what passes between
+              them. Use the numbers, Previous and Next, or the arrow keys; Play
+              moves on by itself.
+            </p>
+          </div>
+
+          <div class="tour" data-tour data-seconds="10">
+            <div class="tour-stage" data-reveal>
+              <svg class="tour-svg" viewBox="0 0 960 430" role="img" aria-labelledby="diagram-title">
+                <title id="diagram-title">The generator: a JSON model goes into a Runner Flow; its generate step renders Div templates, which may use a dialect made with Dialector; the Flow writes the outputs. divide surrounds it all. Nodes and Ways are possible additions.</title>
+                <defs>
+                  <marker id="ta" class="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker>
+                </defs>
+                <rect class="tp-frame" data-part="divide" x="8" y="8" width="944" height="414" rx="22" />
+                <text class="t-frame" x="30" y="36">divide v0.12.0 &middot; the IDE around every stage</text>
+
+                <g class="tp" data-part="model">
+                  <rect x="38" y="172" width="154" height="86" rx="14" />
+                  <text class="t-name" x="54" y="204">Model</text>
+                  <text class="t-sub" x="54" y="226">JSON: a class</text>
+                  <text class="t-sub" x="54" y="243">and its fields</text>
+                </g>
+
+                <g class="tp" data-part="flow">
+                  <rect x="250" y="128" width="444" height="176" rx="16" />
+                  <text class="t-name" x="268" y="160">Runner Flow</text>
+                  <text class="t-sub" x="268" y="180">flows/generate_php_dto.yml</text>
+                </g>
+                <g class="tp" data-part="st-load"><rect x="264" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="297" y="222">load</text></g>
+                <g class="tp" data-part="st-validate"><rect x="335" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="368" y="222">validate</text></g>
+                <g class="tp" data-part="st-current"><rect x="406" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="439" y="222">current</text></g>
+                <g class="tp" data-part="st-generate"><rect x="477" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="510" y="222">generate</text></g>
+                <g class="tp" data-part="st-verify"><rect x="548" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="581" y="222">verify</text></g>
+                <g class="tp" data-part="st-report"><rect x="619" y="200" width="66" height="34" rx="8" /><text class="t-chip" x="652" y="222">report</text></g>
+                <text class="t-sub" x="268" y="270">calls come back &middot; the jump skips generate</text>
+                <text class="t-sub" x="268" y="288">when nothing changed</text>
+
+                <g class="tp" data-part="div">
+                  <rect x="420" y="46" width="176" height="62" rx="14" />
+                  <text class="t-name" x="436" y="74">Div templates</text>
+                  <text class="t-sub" x="436" y="94">class and README</text>
+                </g>
+
+                <g class="tp" data-part="dialect">
+                  <rect x="652" y="46" width="168" height="62" rx="14" />
+                  <text class="t-name" x="668" y="74">Dialector</text>
+                  <text class="t-sub" x="668" y="94">your own tags</text>
+                </g>
+
+                <g class="tp" data-part="outputs">
+                  <rect x="750" y="150" width="180" height="132" rx="14" />
+                  <text class="t-name" x="766" y="180">Outputs</text>
+                  <text class="t-sub" x="766" y="204">src/PackageInfo.php</text>
+                  <text class="t-sub" x="766" y="224">README.md</text>
+                  <text class="t-sub" x="766" y="244">manifest.json</text>
+                  <text class="t-sub" x="766" y="264">report.json</text>
+                </g>
+
+                <g class="tp tp--possible" data-part="nodes">
+                  <rect x="38" y="322" width="154" height="62" rx="14" />
+                  <text class="t-name" x="54" y="350">Nodes</text>
+                  <text class="t-sub" x="54" y="370">possible: its data</text>
+                </g>
+                <g class="tp tp--possible" data-part="ways">
+                  <rect x="460" y="340" width="176" height="62" rx="14" />
+                  <text class="t-name" x="476" y="368">Ways</text>
+                  <text class="t-sub" x="476" y="388">possible: control points</text>
+                </g>
+                <path class="tl" data-link="model-flow" d="M192 215 H246" marker-end="url(#ta)" />
+                <path class="tl" data-link="div-flow" d="M507 108 V196" marker-end="url(#ta)" />
+                <path class="tl" data-link="dialect-div" d="M648 78 H596" marker-end="url(#ta)" />
+                <path class="tl" data-link="flow-outputs" d="M694 215 H746" marker-end="url(#ta)" />
+                <path class="tl tl--possible" d="M115 318 V258" />
+                <path class="tl tl--possible" d="M547 336 V304" />
+              </svg>
+            </div>
+
+            <div class="tour-controls" hidden>
+              <button type="button" class="tour-btn" data-prev aria-label="Previous step">&larr; Previous</button>
+              <div class="tour-dots" role="group" aria-label="Steps"></div>
+              <button type="button" class="tour-btn" data-next aria-label="Next step">Next &rarr;</button>
+              <button type="button" class="tour-btn" data-play-tour aria-pressed="false">Play the tour</button>
+              <p class="tour-status" aria-live="polite"></p>
+            </div>
+
+            <ol class="tour-steps">
+              <li class="tour-step" data-parts="model divide">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>1. Describe what you want, once</h3>
+                <p>
+                  The model is the only input: a namespace, a class, a
+                  description and its fields, each with a type and whether it
+                  may be null. Nothing about PHP syntax is in it.
+                </p>
+                <p>
+                  In divide, templates get completion from this data, the data
+                  tree shows it, and a small provider script gives the templates
+                  exactly the data the generator renders with.
+                </p>
+                <figure class="pl-code"><figcaption>model/package_info.json</figcaption><pre data-lang="json">{{file:out/model.json}}</pre></figure>
+                <p class="tour-gain"><b>You get</b> one place to change: a new field is one line in the model, never an edit in generated code.</p>
+              </li>
+
+              <li class="tour-step" data-parts="div divide">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>2. Say how to write it, with Div</h3>
+                <p>
+                  A Div template is the code you want, with the model's values
+                  in tags: <span class="pl-kbd">{$class}</span>, a loop over
+                  <span class="pl-kbd">[$fields]</span>, a condition for
+                  nullable types. A second template writes the README.
+                </p>
+                <p>
+                  divide checks a template before it renders (Alt+F9), renders
+                  it with the Div of your project, and its render trace shows
+                  what Div did in each pass.
+                </p>
+                <div class="tour-cols">
+                  <figure class="pl-code"><figcaption>templates/dto.tpl, the start</figcaption><pre data-lang="div">{{lines:out/dto.tpl:1-18}}</pre></figure>
+                  <figure class="tour-shot">
+                    <img src="../../../media/divide/trace-poster.png" alt="divide's render trace on a template: the steps Div took, and what it wrote in the selected step, in green" width="900" height="580" loading="lazy" />
+                    <figcaption>divide's render trace, here on another template.</figcaption>
+                  </figure>
+                </div>
+                <p class="tour-gain"><b>You get</b> the rules of the code in one readable file, and errors before anything is rendered.</p>
+              </li>
+
+              <li class="tour-step" data-parts="dialect div divide" data-links="dialect-div">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span> <span class="tour-badge tour-badge--possible">Not used by this generator</span></p>
+                <h3>3. Your own tags, with Dialector</h3>
+                <p>
+                  When Div's tags clash with the code you generate, or your team
+                  prefers another look, a dialect changes them. Dialector builds
+                  one section by section; Div validates it and reads it.
+                </p>
+                <ul>
+                  <li>divide has Dialector built in (Tools &gt; Dialector), with a live preview, Div's verdict on every change, and a wizard that translates templates from one dialect to another with Div's own <span class="pl-kbd">translate()</span>.</li>
+                  <li>Dialector is also a web app. Its page shows one order rendered by Div 6.1.4 from three dialects.</li>
+                  <li>This generator keeps Div's default tags: it needs no dialect.</li>
+                </ul>
+                <p><a href="../../dialector/">See dialects at work on Dialector's page</a></p>
+                <p class="tour-gain"><b>You get</b> templates in the syntax that suits your target, checked by the engine that renders them.</p>
+              </li>
+
+              <li class="tour-step" data-parts="flow st-load st-validate st-current st-generate st-verify st-report divide" data-links="model-flow">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>4. Order the stages, with a Runner Flow</h3>
+                <p>
+                  The Flow says what happens and in which order: load the model,
+                  validate it, skip generation when the outputs are current,
+                  generate, verify, report. Each step is a small PHP function.
+                  A <span class="pl-kbd">call</span> runs another Block and comes
+                  back; the <span class="pl-kbd">jump</span> goes on from
+                  <span class="pl-kbd">.verify</span>.
+                </p>
+                <div class="tour-cols">
+                  <figure class="pl-code"><figcaption>flows/generate_php_dto.yml, Block main</figcaption><pre data-lang="yaml">{{lines:out/flow.yml:3-23}}</pre></figure>
+                  <figure class="tour-shot">
+                    <img src="../../../images/divide/flow-designer-120.png" alt="divide's Flow Designer on this Flow: the Blocks main, validate and generate as lanes, the Steps as cards, calls and the jump as lines" width="1482" height="880" loading="lazy" />
+                    <figcaption>This Flow in divide's Flow Designer: Blocks as lanes, calls and the jump as lines.</figcaption>
+                  </figure>
+                </div>
+                <p>
+                  In divide, Ctrl+F9 runs it with Runner's own command line and
+                  Shift+F9 simulates it with test doubles: no function runs, and
+                  Runner's trace is replayed on the board.
+                </p>
+                <p class="tour-gain"><b>You get</b> a generator whose stages you can see, edit on a board and try without running them.</p>
+              </li>
+
+              <li class="tour-step" data-parts="flow st-generate div outputs" data-links="model-flow div-flow flow-outputs">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>5. Run it: the Flow renders with Div and checks the outputs</h3>
+                <p>
+                  The generate Block renders both templates with Div, then
+                  writes a manifest of the inputs' and outputs' hashes. The
+                  verify stage lints the class, renders the templates again in
+                  memory and compares, loads the class and checks it against the
+                  model. This run printed <span class="pl-kbd">{{file:out/run1.txt}}</span>.
+                </p>
+                <div class="tour-cols">
+                  <figure class="pl-code pl-code--out"><figcaption>build/src/PackageInfo.php, the start</figcaption><pre data-lang="php">{{lines:out/PackageInfo.php:1-30}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>build/report.json</figcaption><pre data-lang="json">{{file:out/report1.json}}</pre></figure>
+                </div>
+                <p class="tour-gain"><b>You get</b> generated code that was linted, compared and loaded before you look at it, and a report that says so.</p>
+              </li>
+
+              <li class="tour-step" data-parts="st-validate st-current outputs" data-links="model-flow">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>6. Run it again, or break the model</h3>
+                <p>
+                  Run it again with nothing changed: the
+                  <span class="pl-kbd">current</span> step jumps over
+                  generation, and the report lists no
+                  <span class="pl-kbd">php</span>, <span class="pl-kbd">readme</span>
+                  or <span class="pl-kbd">manifest</span> stage. Give the model a
+                  wrong type and a field twice: validation ends the run before
+                  anything is written.
+                </p>
+                <div class="tour-cols">
+                  <figure class="pl-code pl-code--out"><figcaption>The second run: build/report.json</figcaption><pre data-lang="json">{{file:out/report2.json}}</pre></figure>
+                  <figure class="pl-code pl-code--out"><figcaption>A broken model: what the run printed</figcaption><pre>{{file:out/broken.txt}}</pre></figure>
+                </div>
+                <p class="tour-gain"><b>You get</b> the same bytes from the same inputs, no work when nothing changed, and nothing written from a model that is wrong.</p>
+              </li>
+
+              <li class="tour-step" data-parts="nodes ways">
+                <p class="tour-badges"><span class="tour-badge tour-badge--possible">Possible</span></p>
+                <h3>7. What could join later</h3>
+                <p>
+                  divide's documentation names two more Divengine libraries a
+                  generator may use for its own needs: <a href="../../nodes/">Nodes</a>
+                  to keep its data in files, and <a href="../../ways/">Ways</a>
+                  for control points, for example to expose HTTP operations.
+                  divide does not integrate them, and their role in generator
+                  development is not decided.
+                </p>
+                <p>
+                  Nothing else is planned here. How much of a generator's
+                  orchestration belongs in the IDE is an open question in
+                  divide's vision, and this generator is one way to build one,
+                  not the way: a PHP script that renders a template with Div is a
+                  generator too.
+                </p>
+                <p class="tour-gain"><b>You get</b> a clear line between what works today and what is only being considered.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="pl-section" id="try" aria-labelledby="try-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Try it</p>
+            <h2 id="try-title">Run the generator yourself</h2>
+            <p>It is in divide's repository. With PHP and Composer:</p>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>Without divide</h3>
+              <p>Runner's own command line, twice: the second run skips generation.</p>
+              <pre data-lang="bash">cd examples/generator
+composer install
+php vendor/divengine/runner/bin/run.php flows/generate_php_dto.yml \
+  --context generate.json --root functions</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>In divide</h3>
+              <p>Open the folder, then the Flow: Run &gt; Flow designer to see it, Ctrl+F9 to run it with <span class="pl-kbd">generate.json</span> as the context.</p>
+              <pre data-lang="bash">divide examples/generator</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            The runs on this page, and the recipe that makes them again, are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/tours/model-driven" target="_blank" rel="noopener">the site's repository</a>.
+            Flows and their functions are trusted PHP code: Runner is not a sandbox.
+          </p>
+          <div class="tour-next">
+            <a class="pl-cat-item pl-cat-item--page" href="../terminal-apps/" data-reveal>
+              <span class="pl-cat-kind">Next tour</span>
+              <strong>Terminal applications with TurboFrame</strong>
+              <span>divide, turbodoo and Turbops, each as far along as it really is.</span>
+            </a>
+            <a class="pl-cat-item" href="../" data-reveal>
+              <span class="pl-cat-kind">Ecosystem map</span>
+              <strong>Every relation, with its source</strong>
+              <span>Dependencies, integrations, combinations and work in progress.</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Part of the <a href="../../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">Ecosystem map</a>
+          <a href="../../">All projects</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../../../script.js"></script>
+    <script src="../tour.js"></script>
+  </body>
+</html>

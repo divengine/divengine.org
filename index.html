@@ -254,7 +254,7 @@
               <ul>
                 <li>Templates, routing, and runtime tooling</li>
                 <li>Data modeling, storage, and knowledge mapping</li>
-                <li>Interop between server and browser</li>
+                <li>Terminal desktops that a browser can open too</li>
               </ul>
             </div>
           </div>
@@ -561,47 +561,6 @@
               <a href="projects/enum/">Discover Enum</a>
               <a href="https://github.com/divengine/enum" target="_blank" rel="noopener">Repository</a>
             </article>
-            <article class="project-card project-card--ajaxmap" data-reveal style="--delay: 0.6s">
-              <div class="project-tag">Interop</div>
-              <button
-                class="project-example-trigger"
-                type="button"
-                data-example="ajaxmap"
-                aria-label="Open code example for ajaxmap"
-                aria-haspopup="dialog"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M8 7 L3 12 L8 17" />
-                  <path d="M16 7 L21 12 L16 17" />
-                  <path d="M10 20 L14 4" />
-                </svg>
-              </button>
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 160 80" role="presentation">
-                  <rect class="fill" x="18" y="22" width="40" height="36" rx="6" />
-                  <rect class="stroke" x="18" y="22" width="40" height="36" rx="6" />
-                  <rect class="fill" x="102" y="18" width="40" height="44" rx="6" />
-                  <rect class="stroke" x="102" y="18" width="40" height="44" rx="6" />
-                  <path class="accent" d="M60 34 H100" />
-                  <path class="accent" d="M94 28 L100 34 L94 40" />
-                  <path class="stroke" d="M100 52 H60" />
-                  <path class="stroke" d="M66 46 L60 52 L66 58" />
-                </svg>
-              </div>
-              <h3>ajaxmap</h3>
-              <p>
-                Expose PHP functions and static methods to the browser through a
-                focused AJAX mapping layer.
-              </p>
-              <p class="project-warning"><strong>Security review needed</strong> before using version 1.3.0 in production: it evaluates what the browser sends.</p>
-              <a
-                href="https://github.com/divengine/ajaxmap"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-              </a>
-            </article>
             </div>
           </div>
           <div class="project-group" id="tools">
@@ -828,48 +787,6 @@ echo advise(new HOT());</code></pre>
           </div>
         </template>
 
-        <template id="example-ajaxmap">
-          <div class="example-block">
-            <div class="example-code">
-              <p class="example-label">server.php</p>
-              <pre><code class="language-php">&lt;?php
-
-require __DIR__ . '/vendor/autoload.php';
-
-use divengine\ajaxmap;
-
-function sum($x, $y) {
-    return $x + $y;
-}
-
-class Enterprise {
-    public static function getEmployees() {
-        return [
-            ["name" => "Thomas Hardy", "salary" => 1500],
-            ["name" => "Christina Berglund", "salary" => 1200],
-        ];
-    }
-}
-
-$server = new ajaxmap();
-$server->addMethod('sum');
-$server->addClass('Enterprise');
-$server->go();</code></pre>
-              <p class="example-label">index.html</p>
-              <pre><code class="language-html">&lt;script src="server.php?lib"&gt;&lt;/script&gt;
-&lt;script&gt;
-  var api = new ajaxmap("server.php");
-  var result = api.sum(20, 10);
-  var employees = api.Enterprise.getEmployees();
-  console.log(result, employees[0].name);
-&lt;/script&gt;</code></pre>
-            </div>
-            <div class="example-result">
-              <h4>Result</h4>
-              <p>The client logs 30 and the first employee name from PHP.</p>
-            </div>
-          </div>
-        </template>
 
         <template id="example-nodes">
           <div class="example-block">

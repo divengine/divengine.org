@@ -1,0 +1,5 @@
+runner: Error: The model is not valid:
+- fields[3] (downloads): "type" must be one of string, int, float, bool
+- field "name" twice
+error
+exit code 1
