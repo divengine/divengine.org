@@ -2047,13 +2047,6 @@ html:not(.js) .pl-events {
   overflow-x: auto;
 }
 
-.eco-scroll-hint {
-  display: none;
-  margin: 0 0 8px;
-  font-size: 0.8rem;
-  color: var(--gray-300);
-}
-
 .eco-svg {
   display: block;
   width: 100%;
@@ -2411,10 +2404,6 @@ html:not(.js) .pl-events {
 }
 
 @media (max-width: 760px) {
-  .eco-scroll-hint {
-    display: block;
-  }
-
   .eco-versus,
   .eco-rels {
     grid-template-columns: minmax(0, 1fr);
@@ -2908,5 +2897,222 @@ a.pl-cat-item:focus-visible strong {
   .pl-connect-list > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+}
+
+/* ---- the map on small screens: one project at a time (.eco-mobile, written by
+   _examples/ecosystem/build.py, driven by ecosystem.js). The desktop map stays as it is. */
+.eco-mobile {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .eco-explorer,
+  .eco-desktop-only {
+    display: none;
+  }
+
+  .eco-mobile {
+    display: block;
+  }
+}
+
+.eco-pick h3 {
+  margin: 0 0 6px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.3rem;
+}
+
+.eco-mobile-hint {
+  margin: 0 0 14px;
+  color: var(--gray-200);
+}
+
+.eco-pick-field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+
+.eco-pick-field label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.eco-pick-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 183, 208, 0.35);
+  background: rgba(15, 25, 48, 0.95);
+  color: var(--white);
+  font: inherit;
+}
+
+.eco-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.eco-chip {
+  display: flex;
+  flex-direction: column;
+  min-height: 46px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid rgba(169, 183, 208, 0.75);
+  background: rgba(15, 25, 48, 0.75);
+  color: var(--gray-100);
+  text-decoration: none;
+}
+
+.eco-chip strong {
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.eco-chip span {
+  font-size: 0.75rem;
+  color: var(--gray-300);
+}
+
+.eco-chip--active { border-left-color: rgba(120, 210, 160, 0.75); }
+.eco-chip--preview { border-left-color: rgba(220, 190, 110, 0.75); }
+.eco-chip--early { border-left-style: dashed; border-left-color: rgba(255, 255, 255, 0.5); }
+
+.eco-chip:hover,
+.eco-chip:focus-visible {
+  border-color: rgba(169, 183, 208, 0.45);
+}
+
+.eco-card {
+  margin: 0 0 16px;
+  padding: 20px 18px;
+  border-radius: var(--radius-m);
+  border: 1px solid rgba(169, 183, 208, 0.25);
+  background: linear-gradient(160deg, rgba(37, 54, 90, 0.85), rgba(15, 25, 48, 0.9));
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.eco-card h3 {
+  margin: 4px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+}
+
+.eco-card h3:focus {
+  outline: none;
+}
+
+.eco-card h3:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 4px;
+}
+
+.eco-card p {
+  margin: 0 0 12px;
+  color: var(--gray-200);
+}
+
+.eco-card-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eco-card-list li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(10, 17, 36, 0.55);
+  color: var(--gray-100);
+}
+
+.eco-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 32px;
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.eco-go::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.eco-source {
+  font-size: 0.8rem;
+  color: var(--accent-soft);
+}
+
+.eco-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0 !important;
+}
+
+.eco-card-links a {
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.eco-mobile.hide-dependency .eco-card-group[data-kind="dependency"],
+.eco-mobile.hide-integration .eco-card-group[data-kind="integration"],
+.eco-mobile.hide-combination .eco-card-group[data-kind="combination"],
+.eco-mobile.hide-development .eco-card-group[data-kind="development"] {
+  display: none;
+}
+
+/* With JavaScript: the chosen project's card only, and the list of projects while none is chosen. */
+.eco-mobile.is-stepped .eco-card {
+  display: none;
+}
+
+.eco-mobile.is-stepped .eco-card.is-current {
+  display: block;
+  animation: eco-card-in 0.35s ease both;
+}
+
+.eco-mobile.is-stepped.has-choice .eco-index,
+.eco-mobile.is-stepped.has-choice .eco-mobile-hint {
+  display: none;
+}
+
+@keyframes eco-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-mobile.is-stepped .eco-card.is-current {
+    animation: none;
   }
 }

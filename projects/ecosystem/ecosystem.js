@@ -2,7 +2,9 @@
 // with their sources, in the panel; the filter buttons show or hide a kind of relation. The data comes
 // from #eco-data, written by _examples/ecosystem/build.py with the map. ?project=<id> in the address opens
 // the map with that project chosen. Without JavaScript the map is a picture and the list of relations under
-// it says everything.
+// it says everything. On small screens the map is one project at a time: a card per project, with its
+// relations by kind and links to the projects at their other end, kept in step with the same selection,
+// filters and address.
 (() => {
   const source = document.getElementById("eco-data");
   const canvas = document.querySelector(".eco-canvas");
@@ -17,6 +19,13 @@
   const intro = panel.innerHTML;
   const hidden = new Set();
   let pinned = null;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Small screens: one project at a time (.eco-mobile), a card per project written with the map.
+  const mobile = document.querySelector(".eco-mobile");
+  const cards = mobile ? Array.from(mobile.querySelectorAll(".eco-card")) : [];
+  const pick = mobile ? mobile.querySelector("#eco-pick") : null;
+  const onMobile = () => Boolean(mobile) && mobile.offsetParent !== null;
 
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -124,6 +133,22 @@
       url.searchParams.delete("project");
     }
     window.history.replaceState(null, "", url);
+    if (mobile) {
+      cards.forEach((card) => card.classList.toggle("is-current", card.dataset.node === id));
+      mobile.classList.toggle("has-choice", Boolean(id));
+      pick.value = id || "";
+    }
+  };
+
+  // Each card says so when the filters hide all of its relations.
+  const refreshCards = () => {
+    cards.forEach((card) => {
+      const groups = Array.from(card.querySelectorAll(".eco-card-group"));
+      const none = card.querySelector(".eco-card-none");
+      if (groups.length && none) {
+        none.hidden = groups.some((g) => !hidden.has(g.dataset.kind));
+      }
+    });
   };
 
   nodes.forEach((node) => {
@@ -155,7 +180,7 @@
     if (event.key === "Escape" && pinned) {
       const node = canvas.querySelector(`[data-node="${pinned}"]`);
       choose(null);
-      node.focus();
+      (onMobile() ? pick : node).focus();
     }
   });
 
@@ -172,6 +197,10 @@
           hidden.add(kind);
         }
         canvas.classList.toggle(`hide-${kind}`, !show);
+        if (mobile) {
+          mobile.classList.toggle(`hide-${kind}`, !show);
+          refreshCards();
+        }
         light(pinned);
         if (pinned) {
           describe(pinned);
@@ -180,15 +209,39 @@
     });
   }
 
-  // The project pages link to the map with ?project=<id>#map: that project comes chosen.
+  // On small screens the list and the links of each card choose a project instead of jumping to its card,
+  // and the chosen card comes into view with the focus on its name. The select chooses too.
+  if (mobile) {
+    mobile.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-go]");
+      if (!link) {
+        return;
+      }
+      event.preventDefault();
+      const id = link.dataset.go || null;
+      choose(id);
+      mobile.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      const target = id ? document.getElementById(`project-${id}-title`) : pick;
+      target.focus({ preventScroll: true });
+    });
+    pick.addEventListener("change", () => choose(pick.value || null));
+    pick.parentElement.hidden = false;
+    mobile.classList.add("is-stepped");
+  }
+
+  // The project pages link to the map with ?project=<id>#map: that project comes chosen. Without
+  // JavaScript the cards are reached as #project-<id>, so that address chooses it too.
+  const has = (id) => Boolean(id) && Object.prototype.hasOwnProperty.call(data.nodes, id);
   const asked = new URLSearchParams(window.location.search).get("project");
-  if (asked && Object.prototype.hasOwnProperty.call(data.nodes, asked)) {
+  const anchored = window.location.hash.startsWith("#project-") ? window.location.hash.slice(9) : null;
+  if (has(asked)) {
     choose(asked);
+  } else if (has(anchored)) {
+    choose(anchored);
   }
 
   // The lines move while the map is on screen: integrations flow, work in progress pulses. They can be
   // paused, and under prefers-reduced-motion nothing moves.
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!still && "IntersectionObserver" in window) {
     const button = make("button", "motion-toggle eco-pause", "Pause");
     button.type = "button";

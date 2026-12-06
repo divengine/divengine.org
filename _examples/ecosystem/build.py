@@ -16,6 +16,9 @@ update CHECKED.
 
     python3 _examples/ecosystem/build.py
 
+On small screens the page shows, instead of the map, one project at a time (see cards()): a
+card per project with its relations by kind, each linking to the related project's card.
+
 It also writes the "In the ecosystem" block of every project page of the site (see connect()):
 its relations from the same tables, a link that opens the map with the project chosen
 (../ecosystem/?project=<id>#map) and the guided tours it takes part in.
@@ -148,7 +151,10 @@ def esc(s: str) -> str:
 
 def sentence(a: str, what: str) -> str:
     """The relation as a sentence that starts with the project's name."""
-    return NODES[a][0] + ("" if what.startswith("'") else " ") + what
+    name = NODES[a][0]
+    if what.startswith("'s ") and name.endswith("s"):
+        what = "'" + what[2:]  # Turbops' windows, not Turbops's
+    return name + ("" if what.startswith("'") else " ") + what
 
 
 def box(n: str):
@@ -347,10 +353,80 @@ def write_connect() -> None:
             print(f.relative_to(site))
 
 
+# Small screens get the map as one project at a time (.eco-mobile, styled in project.css and driven by
+# ecosystem.js): a list of every project, then a card per project with its relations grouped by kind,
+# each one linking to the related project's card. Without JavaScript every card is listed, one after the
+# other, and the links jump between them.
+def related(n: str):
+    """The relations of a project, grouped as the pages show them: (label, kind, [(other, edge)])."""
+    groups = []
+    for kind in KINDS:
+        for side in (0, 1):
+            label = NAMES.get((kind, side), "In development")
+            items = [(e[1 - side], e) for e in EDGES if e[2] == kind and e[side] == n]
+            if not items:
+                continue
+            if groups and groups[-1][0] == label and groups[-1][1] == kind:
+                groups[-1][2].extend(items)
+            else:
+                groups.append((label, kind, items))
+    return groups
+
+
+def cards() -> str:
+    pad = " " * 14
+    out = ['<div class="eco-mobile" id="projects" role="region" aria-labelledby="mobile-title">',
+           '  <div class="eco-pick" id="eco-index">',
+           '    <h3 id="mobile-title">One project at a time</h3>',
+           '    <p class="eco-mobile-hint">Choose a project to see what it relates to, grouped by kind, and '
+           'follow a relation to the project at its other end.</p>',
+           '    <p class="eco-pick-field" hidden><label for="eco-pick">Project</label>',
+           '      <select id="eco-pick">',
+           '        <option value="">Choose a project</option>']
+    for n, v in NODES.items():
+        out.append(f'        <option value="{n}">{esc(v[0])} ({esc(v[1])})</option>')
+    out += ['      </select></p>',
+            '    <ul class="eco-index" aria-label="Every project">']
+    for n, v in NODES.items():
+        out.append(f'      <li><a class="eco-chip eco-chip--{v[2]}" href="#project-{n}" data-go="{n}">'
+                   f'<strong>{esc(v[0])}</strong><span>{esc(v[1])}</span></a></li>')
+    out += ['    </ul>', '  </div>', '  <div class="eco-cards">']
+    for n, v in NODES.items():
+        name, kind, status, release, url = v[0], v[1], v[2], v[3], v[4]
+        out += [f'    <article class="eco-card" id="project-{n}" data-node="{n}" aria-labelledby="project-{n}-title">',
+                f'      <p class="eco-panel-kind">{esc(kind)}</p>',
+                f'      <h3 id="project-{n}-title" tabindex="-1">{esc(name)}</h3>',
+                f'      <p class="eco-panel-meta"><span class="pl-status pl-status--{status}">{STATUS[status]}</span> {esc(release)}</p>',
+                f'      <p>{esc(v[7])}</p>']
+        groups = related(n)
+        for label, k, items in groups:
+            out += [f'      <div class="eco-card-group" data-kind="{k}">',
+                    f'        <h4 class="eco-panel-head"><span class="eco-swatch eco-swatch--{k}" aria-hidden="true"></span>{label}</h4>',
+                    '        <ul class="eco-card-list">']
+            for o, (a, _b, _k, what, src, surl, _bend) in items:
+                out.append(f'          <li><a class="eco-go" href="#project-{o}" data-go="{o}">{esc(NODES[o][0])}</a>'
+                           f'<span>{html.escape(sentence(a, what), quote=False)}.</span> '
+                           f'<a class="eco-source" href="{esc(surl)}" target="_blank" rel="noopener">{esc(src)}</a></li>')
+            out += ['        </ul>', '      </div>']
+        if groups:
+            out.append('      <p class="eco-card-none" hidden>No relation of the kinds shown.</p>')
+        else:
+            out.append('      <p class="eco-card-none">No relation drawn.</p>')
+        if url.startswith("../"):
+            link = f'<a href="{esc(url)}">Discover {esc(name)}</a>'
+        else:
+            text = "divengine.com" if url.startswith("https://divengine.com") else "Repository"
+            link = f'<a href="{esc(url)}" target="_blank" rel="noopener">{text}</a>'
+        out += [f'      <p class="eco-card-links">{link} <a class="eco-back" href="#eco-index" data-go="">All projects</a></p>',
+                '    </article>']
+    out += ['  </div>', '</div>']
+    return "\n".join(pad + line for line in out)
+
+
 def build() -> None:
     check_crossings()
     counts = {k: sum(1 for e in EDGES if e[2] == k) for k in KINDS}
-    values = {"map": svg(), "relations": relations(), "data": data(), "checked": CHECKED,
+    values = {"map": svg(), "cards": cards(), "relations": relations(), "data": data(), "checked": CHECKED,
               "projects": str(len(NODES)), "edges": str(len(EDGES)),
               **{f"count:{k}": str(v) for k, v in counts.items()}}
 
