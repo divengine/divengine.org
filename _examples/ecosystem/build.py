@@ -54,7 +54,7 @@ NODES = {
                "Runner's own command line and has Dialector built in."),
     "dialector": ("Dialector", "Dialect creator", "preview", "no release", "../dialector/", 720, 80,
                   "A web app that creates Div dialects. divide has its own Dialector (Tools > Dialector)."),
-    "studio": ("Divengine Studio", "Engineering context platform", "early", "no release", "https://divengine.com", 935, 80,
+    "studio": ("Divengine Studio", "Engineering context platform", "early", "no release", "../studio/", 935, 80,
                "A self-hosted platform on Drupal 11, in development. Its main branch requires no other "
                "Divengine project. How it relates to the rest will be studied in a later iteration, so "
                "the map draws no line to it yet."),
@@ -265,6 +265,10 @@ TOURS = {
                       "divide, turbodoo and Turbops, each as far along as it really is.",
                       ("divide", "turboframe", "turbodoo")),
 }
+# Projects without lines on the map because their relations have not been studied yet: they do not
+# "work on their own", they are simply not drawn.
+UNSTUDIED = {"studio": "Divengine Studio's main branch requires no other Divengine project. How it relates "
+                       "to the rest will be studied later, so the map draws no line to it yet."}
 START = "<!-- connect: written by _examples/ecosystem/build.py from its tables, edit them there -->"
 END = "<!-- /connect -->"
 # Said next to a project's name wherever a page lists it.
@@ -320,7 +324,9 @@ def connect(n: str) -> str:
             out.append(f'        <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span>'
                        f'<span>{html.escape(sentence(a, what), quote=False)}.</span></li>')
         out.append('      </ul>')
-    if not mine:
+    if not mine and n in UNSTUDIED:
+        out.append(f'      <p>{esc(UNSTUDIED[n])}</p>')
+    elif not mine:
         out.append(f'      <p>{esc(name)} works on its own: it requires no other Divengine project, and none requires it.</p>')
     out += ['    </div>',
             '    <div class="pl-connect-links">',
@@ -342,7 +348,8 @@ def write_connect() -> None:
         if not v[4].startswith("../"):
             continue
         text = connect(n).strip()
-        files = [here.parent / n / "page.html", site / "projects" / n / "index.html"]
+        files = [here.parent / n / "page.html", here.parent / n / "pages" / "index.html",
+                 site / "projects" / n / "index.html"]
         for f in files:
             if not f.exists():
                 continue
@@ -415,8 +422,7 @@ def cards() -> str:
         if url.startswith("../"):
             link = f'<a href="{esc(url)}">Discover {esc(name)}</a>'
         else:
-            text = "divengine.com" if url.startswith("https://divengine.com") else "Repository"
-            link = f'<a href="{esc(url)}" target="_blank" rel="noopener">{text}</a>'
+            link = f'<a href="{esc(url)}" target="_blank" rel="noopener">Repository</a>'
         out += [f'      <p class="eco-card-links">{link} <a class="eco-back" href="#eco-index" data-go="">All projects</a></p>',
                 '    </article>']
     out += ['  </div>', '</div>']

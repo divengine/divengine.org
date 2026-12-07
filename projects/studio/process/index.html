@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- Built by _examples/studio/build.py from _examples/studio/pages/process.html: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
+      gtag("js", new Date());
+      gtag("config", "G-7EDBCRWMKM");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Unified Process in Studio: phases, readiness, change requests, baselines | Divengine Studio</title>
+    <meta name="description" content="Studio ships a tailorable Unified Process: phases, iterations and milestones, development cases, advisory readiness checks, change requests linked to the records they impact, and baselines of the exact revisions agreed. One supported process, built on process-independent records and traces." />
+    <link rel="canonical" href="https://divengine.org/projects/studio/process/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Divengine" />
+    <meta property="og:title" content="The Unified Process, supported by Divengine Studio" />
+    <meta property="og:description" content="Studio ships a tailorable Unified Process: phases, iterations and milestones, development cases, advisory readiness checks, change requests linked to the records they impact, and baselines of the exact revisions agreed. One supported process, built on process-independent records and traces." />
+    <meta property="og:url" content="https://divengine.org/projects/studio/process/" />
+    <meta property="og:image" content="https://divengine.org/projects/studio/og/process.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Unified Process, supported by Divengine Studio" />
+    <meta name="twitter:description" content="Studio ships a tailorable Unified Process: phases, iterations and milestones, development cases, advisory readiness checks, change requests linked to the records they impact, and baselines of the exact revisions agreed. One supported process, built on process-independent records and traces." />
+    <meta name="twitter:image" content="https://divengine.org/projects/studio/og/process.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/projects/studio/studio.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://divengine.org/projects/studio/#org",
+   "name": "Divengine Software Solutions",
+   "email": "contact@divengine.com",
+   "logo": "https://divengine.org/projects/studio/img/logo.svg",
+   "sameAs": [
+    "https://github.com/divengine"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Projects",
+     "item": "https://divengine.org/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Divengine Studio",
+     "item": "https://divengine.org/projects/studio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Process",
+     "item": "https://divengine.org/projects/studio/process/"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/projects/ecosystem/?project=studio#map">Map</a>
+          <a href="/projects/">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <nav class="st-subnav" aria-label="Divengine Studio">
+        <a class="st-subnav-brand" href="/projects/studio/"><img src="/projects/studio/img/logo.svg" alt="" width="28" height="26" />Divengine Studio</a>
+        <ul>
+          <li><a href="/projects/studio/">Overview</a></li>
+          <li><a href="/projects/studio/product/">Product</a></li>
+          <li><a href="/projects/studio/knowledge/">Knowledge</a></li>
+          <li><a href="/projects/studio/process/" aria-current="page">Process</a></li>
+          <li><a href="/projects/studio/quality/">Quality</a></li>
+          <li><a href="/projects/studio/code-and-data/">Code &amp; data</a></li>
+          <li><a href="/projects/studio/work/">Work</a></li>
+          <li><a href="/projects/studio/about/">About</a></li>
+          <li><a href="/projects/studio/get-studio/">Get Studio</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="st">
+<section class="st-hero st-page-hero">
+  <div class="st-wrap">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a> › <a href="/projects/studio/">Divengine Studio</a> › Process</nav>
+    <span class="st-eyebrow">The Unified Process</span>
+    <h1>A process you run, not a document you read</h1>
+    <p class="st-lead">Studio ships with the Unified Process: phases, iterations, milestones, disciplines, activities and work products are records, and the rules that connect them are explicit. Rigor stays lightweight because the software keeps track for you.</p>
+  </div>
+</section>
+
+<section class="st-alt">
+  <div class="st-wrap">
+    <div class="st-section-head" data-reveal>
+      <span class="st-eyebrow">Process and context</span>
+      <h2>One supported process, not the limit</h2>
+      <p class="st-lead">The Unified Process is the process Studio supports today. It governs <em>when</em> work happens and <em>who</em> decides. The engineering context it governs (records, typed traces, revisions, evidence and baselines) does not depend on it.</p>
+    </div>
+    <div class="st-cards">
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 16 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><h3>Records first</h3><p>Requirements, decisions, models, tests and their traces mean the same thing whatever process produced them.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3>Process on top</h3><p>Phases, milestones, readiness and change control add governance: who may change what, and when it was agreed.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 1 0 5 5"/></svg></span><h3>Methods alongside</h3><p>Process-orthogonal methods such as <a href="https://github.com/rafageist/explicit-software-engineering-method">ESEM</a> constrain what must be explicit, not the sequence of work, so they can apply within any process.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">Phases &amp; milestones</span>
+      <h2>Four phases, four milestones, as many iterations as you need</h2>
+      <p>Inception ends in <em>Lifecycle Objectives</em>, Elaboration in <em>Lifecycle Architecture</em>, Construction in <em>Initial Operational Capability</em> and Transition in <em>Product Release</em>. Each phase is planned in iterations with dates and goals.</p>
+      <ul class="st-ticks">
+        <li>Activities per iteration, with discipline, owner, state and deadline</li>
+        <li>Governed work products: the Vision, the architecture description, builds, reports</li>
+        <li>Process roles assigned to people, discipline by discipline</li>
+      </ul>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/process.jpg" width="1440" height="900" alt="The process of a Development: activities of the iteration and work products" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Readiness</span>
+      <h2>Know what is missing before the milestone meeting</h2>
+      <p>Readiness explains, criterion by criterion, what your process asks for and what is still missing: unapproved requirements, unreviewed use cases, work products without baseline, disciplines nobody covers, requirements without tests.</p>
+      <p>It is advice, not a gate: reaching a milestone stays a human decision, made with the facts in front of you.</p>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/readiness.jpg" width="1440" height="900" alt="Readiness of a Development: criteria met, missing and not yet" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">Development cases</span>
+      <h2>Tailor the method to the project</h2>
+      <p>A development case says how much each discipline, activity, work product and readiness criterion matters: required, recommended, optional or disabled, optionally per milestone. Studio ships a lightweight <strong>Standard</strong> case and an <strong>Existing System</strong> case for brownfield work, and you can create your own.</p>
+      <ul class="st-ticks">
+        <li>Each Development keeps a snapshot of the case it applied, with its version</li>
+        <li>Change the case later and re-apply it when you decide</li>
+      </ul>
+    </div>
+    <div class="st-card" data-reveal>
+      <h3>What a development case decides</h3>
+      <div class="st-table"><table class="st-specs">
+        <thead><tr><th>Level</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Required</td><td>Readiness reports it as “Missing” until it is there.</td></tr>
+          <tr><td>Recommended</td><td>Reported as “Not yet”, never as missing.</td></tr>
+          <tr><td>Optional</td><td>Available when useful, never reported as missing.</td></tr>
+          <tr><td>Disabled</td><td>Left out for this kind of Development.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Readiness is always advisory: reaching a milestone stays a human decision.</p>
+    </div>
+  </div>
+
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Change control</span>
+      <h2>Change requests with a memory</h2>
+      <p>A change goes from submitted to triaged, accepted or rejected (with a written rationale), scheduled in a target iteration, implemented, verified and closed. It <em>impacts</em> explicit records, and from those records the existing traces lead to the decisions, models, code and tests that may need to change.</p>
+      <ul class="st-ticks">
+        <li>Who decided, when and why, always recorded</li>
+        <li>Change requests waiting for you appear in My work</li>
+      </ul>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/change-requests.jpg" width="1440" height="900" alt="Change requests of a Development" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="st-alt" id="baselines">
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">Baselines</span>
+      <h2>Reproduce exactly what was agreed</h2>
+      <p class="st-lead">Traces point to records; baselines point to the exact revisions that were in force. Studio takes one automatically when a milestone is reached, and you can take your own at any time. A revision held by a baseline is never deleted, so the context of a past decision can always be reconstructed.</p>
+    </div>
+    <div class="st-cards">
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3>Automatic</h3><p>Every reached milestone freezes the baselined records and their traces.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Protected</h3><p>Revisions referenced by a baseline are kept, whatever happens next.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Complete</h3><p>Not just documents: the exact traces between them, so the picture is whole.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="st-dark-band st-cta">
+  <div class="st-narrow" data-reveal>
+    <h2>Process is only half of it</h2>
+    <p class="st-lead">The process governs records: see how requirements, decisions, models and knowledge are captured and connected.</p>
+    <div class="st-actions"><a class="button button-primary" href="/projects/studio/knowledge/">Requirements &amp; models</a><a class="button button-outline" href="/projects/studio/get-studio/">Get Studio</a></div>
+  </div>
+</section>
+      </main>
+
+      <footer class="site-footer st-footer">
+        <div class="st-footer-grid">
+          <div>
+            <p><strong>Divengine Studio</strong> is part of the <a href="/">Divengine open source ecosystem</a>. Open source platform for explicit, connected engineering knowledge, built on Drupal. Install it on your own server and make it yours.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="/projects/studio/product/">Records &amp; traceability</a></li>
+              <li><a href="/projects/studio/knowledge/">Requirements, decisions &amp; models</a></li>
+              <li><a href="/projects/studio/process/">Unified Process</a></li>
+              <li><a href="/projects/studio/quality/">Validation &amp; evidence</a></li>
+              <li><a href="/projects/studio/code-and-data/">Code, databases &amp; AI</a></li>
+              <li><a href="/projects/studio/work/">Projects &amp; time</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="/projects/studio/get-studio/">Download &amp; install</a></li>
+              <li><a href="https://github.com/divengine/studio/wiki">Documentation</a></li>
+              <li><a href="https://github.com/divengine/studio">Source code</a></li>
+              <li><a href="https://github.com/divengine/studio/blob/main/LICENSE">License (GPL-3.0)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Divengine</h2>
+            <ul>
+              <li><a href="/projects/studio/about/">Vision</a></li>
+              <li><a href="/projects/studio/about/#roadmap">Roadmap</a></li>
+              <li><a href="https://github.com/rafageist/explicit-software-engineering-method">ESEM (independent method)</a></li>
+              <li><a href="/projects/studio/about/#contribute">Contribute</a></li>
+              <li><a href="mailto:contact@divengine.com">contact@divengine.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom st-footer-bottom">
+          <span>&copy; 2026 Divengine Software Solutions. Divengine Studio is free software under the GNU GPL v3.</span>
+          <span>Drupal is a registered trademark of Dries Buytaert.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="/projects/">All projects</a>
+          <a href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

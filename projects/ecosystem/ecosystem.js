@@ -104,9 +104,6 @@
       body.append(make("p", "eco-panel-none", hidden.size ? "No relation of the kinds shown." : "No relation drawn."));
     }
     const link = make("a", "eco-panel-link", node.url.startsWith("../") ? `Discover ${node.name}` : "Repository");
-    if (node.url.startsWith("https://divengine.com")) {
-      link.textContent = "divengine.com";
-    }
     link.href = node.url;
     if (!node.url.startsWith("../")) {
       link.target = "_blank";

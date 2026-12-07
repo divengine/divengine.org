@@ -1,0 +1,481 @@
+<!doctype html>
+<!-- Built by _examples/studio/build.py from _examples/studio/pages/index.html: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
+      gtag("js", new Date());
+      gtag("config", "G-7EDBCRWMKM");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Divengine Studio: open source platform for explicit engineering context</title>
+    <meta name="description" content="Divengine Studio is an open source, self-hosted platform for engineering context: requirements, decisions, models, process, code, tests and evidence kept as connected, versioned records, so the reasoning behind a system can be followed and checked. Built on Drupal 11." />
+    <link rel="canonical" href="https://divengine.org/projects/studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Divengine" />
+    <meta property="og:title" content="Divengine Studio: engineering knowledge, explicit and connected" />
+    <meta property="og:description" content="Divengine Studio is an open source, self-hosted platform for engineering context: requirements, decisions, models, process, code, tests and evidence kept as connected, versioned records, so the reasoning behind a system can be followed and checked. Built on Drupal 11." />
+    <meta property="og:url" content="https://divengine.org/projects/studio/" />
+    <meta property="og:image" content="https://divengine.org/projects/studio/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Divengine Studio: engineering knowledge, explicit and connected" />
+    <meta name="twitter:description" content="Divengine Studio is an open source, self-hosted platform for engineering context: requirements, decisions, models, process, code, tests and evidence kept as connected, versioned records, so the reasoning behind a system can be followed and checked. Built on Drupal 11." />
+    <meta name="twitter:image" content="https://divengine.org/projects/studio/og/home.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/projects/studio/studio.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://divengine.org/projects/studio/#org",
+   "name": "Divengine Software Solutions",
+   "email": "contact@divengine.com",
+   "logo": "https://divengine.org/projects/studio/img/logo.svg",
+   "sameAs": [
+    "https://github.com/divengine"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Divengine Studio",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "Engineering context and traceability platform",
+   "operatingSystem": "Linux (self-hosted, PHP 8.4 and PostgreSQL)",
+   "softwareRequirements": "Drupal core 11.4 (installed with Composer), PHP 8.4, PostgreSQL 16+, Composer 2",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "url": "https://divengine.org/projects/studio/",
+   "downloadUrl": "https://github.com/divengine/studio",
+   "codeRepository": "https://github.com/divengine/studio",
+   "image": "https://divengine.org/projects/studio/og/home.png",
+   "description": "Open source, self-hosted platform for engineering context, built on Drupal: requirements, decisions, models, process, tests, evidence, code and database schemas kept as connected, versioned and traceable records.",
+   "publisher": {
+    "@id": "https://divengine.org/projects/studio/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Projects",
+     "item": "https://divengine.org/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Divengine Studio",
+     "item": "https://divengine.org/projects/studio/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is engineering context?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The structured, persistent, scoped and version-aware body of knowledge about an engineered solution: its problems, intentions, requirements, decisions, assumptions, trade-offs, models, implementation, validation, evidence and the relationships between them. Studio keeps that knowledge as records with codes, revisions and typed traces."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Studio an implementation of ESEM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Explicit Software Engineering Method (ESEM) is an independent, process-orthogonal method that defines obligations for making engineering reasoning explicit, traceable and evaluable. It does not require Studio, and Studio does not require it. Studio provides records, traces, revisions and baselines that a team following ESEM, or any other method, can use. An optional ESEM evaluator is a roadmap item, not a shipped feature."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Studio infer decisions or traces automatically?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Traces are explicit, typed links recorded by people, and decisions are records written by the people who make them. Studio keeps the history and makes the links navigable; it does not guess reasoning that nobody recorded."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Divengine Studio a SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Divengine Studio is software you download and install on your own server, on premises or in your cloud. Your engineering knowledge stays in your infrastructure, under your control."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Divengine Studio is free and open source software under the GNU GPL v3. You can use it, study it, change it and share it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I need to run it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Linux server with PHP 8.4, PostgreSQL 16 or newer with the pg_trgm extension, Composer 2, Git and a web server such as Caddy, nginx or Apache. Studio is a Drupal 11.4 distribution with its own web installer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it replace Git, my CI or my issue tracker?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Studio runs alongside the tools you already use. It reads your Git repositories, receives database schema snapshots and extracted code documentation from your pipelines, and can let AI assistants read them, but it is not a forge, a CI server or a replacement for your tracker."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can AI assistants use it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, optionally. An MCP server lets connected assistants read records, traces, diagrams, source code, extracted code documentation and database schemas of the Developments their account may see. People an administrator makes MCP writers can also let their assistant draft records and link external work, always as drafts. No assistant approves: approvals and test results stay with people."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why Drupal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Drupal gives Studio a mature, secure and extensible foundation: entities, revisions, workflows, permissions, an API and a large ecosystem. Studio adds the engineering model on top, following Drupal's own practices, so it is easy to extend and maintain."
+     }
+    }
+   ]
+  }
+ ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/projects/ecosystem/?project=studio#map">Map</a>
+          <a href="/projects/">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <nav class="st-subnav" aria-label="Divengine Studio">
+        <a class="st-subnav-brand" href="/projects/studio/"><img src="/projects/studio/img/logo.svg" alt="" width="28" height="26" />Divengine Studio</a>
+        <ul>
+          <li><a href="/projects/studio/" aria-current="page">Overview</a></li>
+          <li><a href="/projects/studio/product/">Product</a></li>
+          <li><a href="/projects/studio/knowledge/">Knowledge</a></li>
+          <li><a href="/projects/studio/process/">Process</a></li>
+          <li><a href="/projects/studio/quality/">Quality</a></li>
+          <li><a href="/projects/studio/code-and-data/">Code &amp; data</a></li>
+          <li><a href="/projects/studio/work/">Work</a></li>
+          <li><a href="/projects/studio/about/">About</a></li>
+          <li><a href="/projects/studio/get-studio/">Get Studio</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="st">
+<section class="st-hero">
+  <div class="st-wrap">
+    <span class="st-eyebrow">Open source · Self-hosted · Built on Drupal</span>
+    <h1>Engineering knowledge,<br>explicit and connected.</h1>
+    <p class="st-lead">Divengine Studio keeps the engineering context of your software: the requirements, decisions, models, code, tests and evidence behind it, as connected, versioned records. The reasoning behind a change can still be followed and checked long after the people, meetings and tools that produced it have moved on.</p>
+    <div class="st-actions">
+      <a class="button button-primary" href="/projects/studio/get-studio/">Get Studio, it's free</a>
+      <a class="button button-outline" href="#walkthrough">Follow one change</a>
+    </div>
+    <div class="st-pills" aria-label="Highlights">
+      <span class="st-pill">GPL-3.0 open source</span>
+      <span class="st-pill">Runs on your infrastructure</span>
+      <span class="st-pill">Typed, explicit traceability</span>
+      <span class="st-pill">Revisions and baselines</span>
+      <span class="st-pill">MCP for AI agents, approvals stay human</span>
+    </div>
+    <div class="st-hero-shot"><figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/development-overview.jpg" width="1440" height="900" alt="A Development in Divengine Studio: lifecycle phases, next milestone, readiness, current iteration and team" fetchpriority="high"></figure></div>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">The problem</span>
+      <h2>Code shows what a system does. Rarely why.</h2>
+      <p class="st-lead">Every system is the result of decisions made under constraints. Most of that reasoning is never written down where the next engineer will look for it.</p>
+    </div>
+    <div class="st-cards">
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><h3>Reasoning stays implicit</h3><p>Intent, assumptions, alternatives and trade-offs are settled in meetings, chats and people's heads. They shape the system, but they are not recorded as anything a reviewer can open.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="M13.5 4l-3 16"/></svg></span><h3>Code and documents are not enough</h3><p>Code holds the outcome of a decision, not the options rejected or the constraint that made it right. Documents drift, and seldom say which requirement, test or version they describe.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Context leaves with people and tools</h3><p>When people move on or a tool is replaced, its context goes too. Teams then reconstruct intent from code during a change, an incident or an audit, when it is most expensive.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="st-alt">
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">Three ideas, kept apart</span>
+      <h2>Context, method and platform</h2>
+      <p class="st-lead">The central thesis is simple: engineering knowledge should stay explicit, connected and usable beyond the individuals and tools that produced it. Three different things serve it.</p>
+    </div>
+    <div class="st-cards st-concepts">
+      <div class="st-card" data-reveal><h3>Engineering context</h3><p>The structured, persistent, scoped and version-aware body of knowledge about an engineered solution: problems, intentions, requirements, decisions, assumptions, trade-offs, models, implementation, validation, evidence and their relationships.</p><p><strong>What Studio keeps.</strong></p></div>
+      <div class="st-card" data-reveal><h3>Explicit Software Engineering Method</h3><p>ESEM is an independent, process-orthogonal method that defines obligations for making engineering reasoning explicit, traceable and evaluable. It does not depend on any tool.</p><p><a href="https://github.com/rafageist/explicit-software-engineering-method">Read the method →</a></p></div>
+      <div class="st-card" data-reveal><h3>Divengine Studio</h3><p>The software platform: it lets teams organize engineering artifacts, maintain traceability, preserve history and access engineering knowledge. It works with or without ESEM, and ships with the Unified Process.</p><p><strong>What you install.</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="walkthrough">
+  <div class="st-wrap">
+    <div class="st-section-head" data-reveal>
+      <span class="st-eyebrow">A concrete example</span>
+      <h2>One change, followed end to end</h2>
+      <p class="st-lead">An insurer wants to give storm-damage claims 60 days instead of 30. In Studio, that change request is not a ticket that disappears when it closes: it is linked to the records it affects, and those records are linked to everything that explains, implements and proves them.</p>
+    </div>
+    <div class="st-split">
+      <figure class="st-trace" data-reveal aria-labelledby="trace-caption">
+        <div class="st-node"><span class="st-rec">CR-0004 · Change request</span><strong>Allow 60 days to file storm-damage claims</strong><span class="st-kind">Accepted, with a written rationale; scheduled in Construction iteration 2</span></div>
+        <span class="st-edge">impacts ↓</span>
+        <div class="st-node st-focus"><span class="st-rec">REQ-0001 · Requirement</span><strong>Warn before the filing deadline</strong><span class="st-kind">Approved; revision 4 held by baseline BL-0002 (Lifecycle Architecture)</span></div>
+        <ul class="st-links">
+          <li><span class="st-edge">derives from</span><div class="st-node"><span class="st-rec">BR-0002 · Business rule</span><strong>Claims are filed within 30 days of the incident</strong></div></li>
+          <li><span class="st-edge">depends on</span><div class="st-node"><span class="st-rec">DEC-0003 · Decision</span><strong>Count the deadline from the incident date, not from submission</strong><span class="st-kind">Rationale and alternatives considered</span></div></li>
+          <li><span class="st-edge">is represented by</span><div class="st-node"><span class="st-rec">BPMN diagram</span><strong>Claim intake</strong><span class="st-kind">Its “Check deadline” task links back to the requirement</span></div></li>
+          <li><span class="st-edge">is implemented by</span><div class="st-node"><span class="st-rec">SRC-0001 · Repository</span><strong>claims-service, <code>src/Claims/Deadline.php</code></strong><span class="st-kind">Indexed from Git, with extracted code documentation</span></div></li>
+          <li><span class="st-edge">is verified by</span><div class="st-node"><span class="st-rec">Test case</span><strong>Deadline warning, 5 steps</strong><span class="st-kind">Last run passed; screenshots and logs kept as private evidence</span></div></li>
+        </ul>
+        <figcaption id="trace-caption">The trace of a change: the change request impacts one requirement, which is linked by typed traces to a business rule, a decision, a process model, the implementing repository and the test that verifies it. Invented demo data.</figcaption>
+      </figure>
+      <div class="st-walk-notes" data-reveal>
+        <h3>Impact analysis, before the change</h3>
+        <p>Open CR-0004 and follow what it impacts. From REQ-0001, the typed traces show the rule it comes from, the decision that would have to be revisited, the process model to update, the code that implements it and the test to run again. These links were recorded by people and can carry a rationale, so the list is the one the team agreed on, not a guess from text similarity.</p>
+        <h3>Reconstruction, years later</h3>
+        <p>Someone asks why deadlines are counted from the incident date. DEC-0003 keeps the rationale and the alternatives. The revision history of REQ-0001 shows who changed what and when. Baseline BL-0002 holds the exact revisions, and traces, that were in force at the Lifecycle Architecture milestone, and the test run keeps the evidence of what was verified.</p>
+        <h3>What Studio does not do</h3>
+        <p>It does not invent reasoning nobody wrote down, and it does not decide for you. It makes recorded knowledge persistent, navigable and permission-aware. Delivering these views as bounded, reproducible context for people and tools is <a href="/projects/studio/about/#roadmap">on the roadmap</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="st-alt">
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">Available today</span>
+      <h2>What Studio keeps, connected in one place</h2>
+      <p class="st-lead">Each module contributes a different part of the engineering context, and they all share the same records, codes, traces, revisions and permissions.</p>
+    </div>
+    <div class="st-cards">
+      <a class="st-card" data-reveal href="/projects/studio/product/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Engineering records &amp; traces</h3><p>Requirements, use cases, rules, decisions, risks and evidence with codes, lifecycles and revisions, linked by typed traces.</p><span class="st-more">Product →</span></a>
+      <a class="st-card" data-reveal href="/projects/studio/knowledge/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 16 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><h3>Knowledge &amp; models</h3><p>Business and system models, BPMN and UML diagrams whose elements link to records, and a knowledge base that knows what it talks about.</p><span class="st-more">Knowledge →</span></a>
+      <a class="st-card" data-reveal href="/projects/studio/process/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3>Process &amp; baselines</h3><p>The Unified Process with phases, milestones, readiness, change requests and baselines that freeze the exact revisions agreed.</p><span class="st-more">Process →</span></a>
+      <a class="st-card" data-reveal href="/projects/studio/quality/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>Validation &amp; evidence</h3><p>Test plans and runs with frozen snapshots, private evidence and QA issues, and requirements verified by the tests that cover them.</p><span class="st-more">Quality →</span></a>
+      <a class="st-card" data-reveal href="/projects/studio/code-and-data/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Code, docs &amp; schemas</h3><p>Git repositories, code documentation extracted from any language and database schema snapshots, next to the records they implement.</p><span class="st-more">Code &amp; data →</span></a>
+      <a class="st-card" data-reveal href="/projects/studio/work/"><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg></span><h3>Coordination</h3><p>Projects, Kanban boards and timesheets for the day-to-day work, linked to the engineering records it serves.</p><span class="st-more">Work →</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">Alongside your tools</span>
+      <h2>Not another IDE, forge or tracker</h2>
+      <p class="st-lead">Studio is not only project management, a document repository, a diagram editor or an AI product. It is where the engineering context lives, next to the tools your team already uses.</p>
+    </div>
+    <div class="st-compare">
+      <div class="st-card" data-reveal>
+        <h3>What Studio is</h3>
+        <ul class="st-ticks">
+          <li>A platform for explicit, connected and versioned engineering records</li>
+          <li>Server software you install, on premises or in your cloud</li>
+          <li>A reader of your Git repositories, code documentation and database schemas</li>
+          <li>Free software you can extend like any Drupal site</li>
+        </ul>
+      </div>
+      <div class="st-card" data-reveal>
+        <h3>What Studio is not</h3>
+        <ul class="st-ticks st-no">
+          <li>Not a SaaS: there is no account to rent, it's yours</li>
+          <li>Not a code editor nor a replacement for your Git host or CI</li>
+          <li>Not the method itself: ESEM and Studio are independent</li>
+          <li>Not a black box: traces are explicit, never inferred</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="st-dark-band">
+  <div class="st-wrap">
+    <div class="st-section-head" data-reveal>
+      <span class="st-eyebrow">Where it is going</span>
+      <h2>From connected records to delivered context</h2>
+      <p class="st-lead">The roadmap builds on the same explicit records. None of these capabilities exists yet; each is designed and reviewed in the open before it is built.</p>
+    </div>
+    <div class="st-cards">
+      <div class="st-card" data-reveal><span class="st-status st-planned">Planned</span><h3>Engineering context delivery</h3><p>Bounded, permission-aware and reproducible context views of a Development, a baseline or a change, for people and for MCP clients.</p></div>
+      <div class="st-card" data-reveal><span class="st-status st-planned">Planned</span><h3>Modeling Foundation</h3><p>A semantic model repository with UML, BPMN, IFML, ArchiMate, DMN and CMMN extensions, beside today's diagram modelers.</p></div>
+      <div class="st-card" data-reveal><span class="st-status st-planned">Planned</span><h3>Discovery &amp; evaluation</h3><p>Investigations, questions and conclusions linked to the process, and an optional evaluator for ESEM obligations.</p></div>
+    </div>
+    <div class="st-actions"><a class="button button-outline" href="/projects/studio/about/#roadmap">The full roadmap →</a></div>
+  </div>
+</section>
+
+<section class="st-alt">
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Self-hosted, open source</span>
+      <h2>Your engineering knowledge, on your servers</h2>
+      <p>Studio is a Drupal 11.4 distribution with its own web installer. Install the code with Composer, create a PostgreSQL database, open the installer in your browser and choose whether to add the optional MCP integration.</p>
+      <ul class="st-ticks">
+        <li>GNU GPL v3: use it, study it, change it, share it</li>
+        <li>PHP 8.4 and PostgreSQL 16 or newer</li>
+        <li>Roles from tester to Studio Manager, access by Development membership</li>
+      </ul>
+      <div class="st-actions"><a class="button button-primary" href="/projects/studio/get-studio/">Download &amp; install</a><a class="button button-outline" href="https://github.com/divengine/studio/wiki">Read the docs</a></div>
+    </div>
+    <pre aria-label="Installation commands"><code>git clone https://github.com/divengine/studio.git
+cd studio &amp;&amp; composer install
+createdb -O studio studio
+psql -d studio -c 'CREATE EXTENSION IF NOT EXISTS pg_trgm'
+# set the private file path in settings.php, then open
+# https://studio.example.com/core/install.php</code></pre>
+  </div>
+</section>
+
+<!-- connect: written by _examples/ecosystem/build.py from its tables, edit them there -->
+        <section class="pl-section" id="connect" aria-labelledby="connect-title">
+          <div class="pl-connect" data-reveal>
+            <div class="pl-connect-text">
+              <p class="eyebrow">In the ecosystem</p>
+              <h2 id="connect-title">How Divengine Studio connects</h2>
+              <p>Divengine Studio&#x27;s main branch requires no other Divengine project. How it relates to the rest will be studied later, so the map draws no line to it yet.</p>
+            </div>
+            <div class="pl-connect-links">
+              <a class="button button-primary" href="../ecosystem/?project=studio#map">See Divengine Studio on the map</a>
+            </div>
+          </div>
+        </section>
+        <!-- /connect -->
+
+<section>
+  <div class="st-narrow">
+    <div class="st-section-head st-center" data-reveal><span class="st-eyebrow">Questions</span><h2>Frequently asked</h2></div>
+    <div class="st-faq" data-reveal>
+<details><summary>What is engineering context?</summary><p>The structured, persistent, scoped and version-aware body of knowledge about an engineered solution: its problems, intentions, requirements, decisions, assumptions, trade-offs, models, implementation, validation, evidence and the relationships between them. Studio keeps that knowledge as records with codes, revisions and typed traces.</p></details>
+<details><summary>Is Studio an implementation of ESEM?</summary><p>No. The <a href="https://github.com/rafageist/explicit-software-engineering-method">Explicit Software Engineering Method</a> (ESEM) is an independent, process-orthogonal method that defines obligations for making engineering reasoning explicit, traceable and evaluable. It does not require Studio, and Studio does not require it. Studio provides records, traces, revisions and baselines that a team following ESEM, or any other method, can use. An optional ESEM evaluator is a roadmap item, not a shipped feature.</p></details>
+<details><summary>Does Studio infer decisions or traces automatically?</summary><p>No. Traces are explicit, typed links recorded by people, and decisions are records written by the people who make them. Studio keeps the history and makes the links navigable; it does not guess reasoning that nobody recorded.</p></details>
+<details><summary>Is Divengine Studio a SaaS?</summary><p>No. Divengine Studio is software you download and install on your own server, on premises or in your cloud. Your engineering knowledge stays in your infrastructure, under your control.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. Divengine Studio is free and open source software under the GNU GPL v3. You can use it, study it, change it and share it.</p></details>
+<details><summary>What do I need to run it?</summary><p>A Linux server with PHP 8.4, PostgreSQL 16 or newer with the pg_trgm extension, Composer 2, Git and a web server such as Caddy, nginx or Apache. Studio is a Drupal 11.4 distribution with its own web installer.</p></details>
+<details><summary>Does it replace Git, my CI or my issue tracker?</summary><p>No. Studio runs alongside the tools you already use. It reads your Git repositories, receives database schema snapshots and extracted code documentation from your pipelines, and can let AI assistants read them, but it is not a forge, a CI server or a replacement for your tracker.</p></details>
+<details><summary>Can AI assistants use it?</summary><p>Yes, optionally. An MCP server lets connected assistants read records, traces, diagrams, source code, extracted code documentation and database schemas of the Developments their account may see. People an administrator makes MCP writers can also let their assistant draft records and link external work, always as drafts. No assistant approves: approvals and test results stay with people.</p></details>
+<details><summary>Why Drupal?</summary><p>Drupal gives Studio a mature, secure and extensible foundation: entities, revisions, workflows, permissions, an API and a large ecosystem. Studio adds the engineering model on top, following Drupal's own practices, so it is easy to extend and maintain.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="st-dark-band st-cta">
+  <div class="st-narrow" data-reveal>
+    <h2>Keep the why next to the what</h2>
+    <p class="st-lead">Install Divengine Studio on your own server and give your team one place where intent, decisions, models, code and evidence stay connected.</p>
+    <div class="st-actions"><a class="button button-primary" href="/projects/studio/get-studio/">Get Studio</a><a class="button button-outline" href="/projects/studio/about/">Vision &amp; roadmap</a></div>
+  </div>
+</section>
+      </main>
+
+      <footer class="site-footer st-footer">
+        <div class="st-footer-grid">
+          <div>
+            <p><strong>Divengine Studio</strong> is part of the <a href="/">Divengine open source ecosystem</a>. Open source platform for explicit, connected engineering knowledge, built on Drupal. Install it on your own server and make it yours.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="/projects/studio/product/">Records &amp; traceability</a></li>
+              <li><a href="/projects/studio/knowledge/">Requirements, decisions &amp; models</a></li>
+              <li><a href="/projects/studio/process/">Unified Process</a></li>
+              <li><a href="/projects/studio/quality/">Validation &amp; evidence</a></li>
+              <li><a href="/projects/studio/code-and-data/">Code, databases &amp; AI</a></li>
+              <li><a href="/projects/studio/work/">Projects &amp; time</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="/projects/studio/get-studio/">Download &amp; install</a></li>
+              <li><a href="https://github.com/divengine/studio/wiki">Documentation</a></li>
+              <li><a href="https://github.com/divengine/studio">Source code</a></li>
+              <li><a href="https://github.com/divengine/studio/blob/main/LICENSE">License (GPL-3.0)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Divengine</h2>
+            <ul>
+              <li><a href="/projects/studio/about/">Vision</a></li>
+              <li><a href="/projects/studio/about/#roadmap">Roadmap</a></li>
+              <li><a href="https://github.com/rafageist/explicit-software-engineering-method">ESEM (independent method)</a></li>
+              <li><a href="/projects/studio/about/#contribute">Contribute</a></li>
+              <li><a href="mailto:contact@divengine.com">contact@divengine.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom st-footer-bottom">
+          <span>&copy; 2026 Divengine Software Solutions. Divengine Studio is free software under the GNU GPL v3.</span>
+          <span>Drupal is a registered trademark of Dries Buytaert.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="/projects/">All projects</a>
+          <a href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

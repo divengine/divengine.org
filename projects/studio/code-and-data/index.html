@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- Built by _examples/studio/build.py from _examples/studio/pages/code-and-data.html: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
+      gtag("js", new Date());
+      gtag("config", "G-7EDBCRWMKM");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code source, code documentation, database schemas and MCP | Divengine Studio</title>
+    <meta name="description" content="Bring implementation into the engineering context: browse Git repositories, search code documentation extracted from Java, TypeScript, PHP and other languages, explore database schema snapshots, and optionally connect AI assistants through MCP." />
+    <link rel="canonical" href="https://divengine.org/projects/studio/code-and-data/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Divengine" />
+    <meta property="og:title" content="Code, documentation, schemas and AI agents in Studio" />
+    <meta property="og:description" content="Bring implementation into the engineering context: browse Git repositories, search code documentation extracted from Java, TypeScript, PHP and other languages, explore database schema snapshots, and optionally connect AI assistants through MCP." />
+    <meta property="og:url" content="https://divengine.org/projects/studio/code-and-data/" />
+    <meta property="og:image" content="https://divengine.org/projects/studio/og/code-and-data.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Code, documentation, schemas and AI agents in Studio" />
+    <meta name="twitter:description" content="Bring implementation into the engineering context: browse Git repositories, search code documentation extracted from Java, TypeScript, PHP and other languages, explore database schema snapshots, and optionally connect AI assistants through MCP." />
+    <meta name="twitter:image" content="https://divengine.org/projects/studio/og/code-and-data.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/projects/studio/studio.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://divengine.org/projects/studio/#org",
+   "name": "Divengine Software Solutions",
+   "email": "contact@divengine.com",
+   "logo": "https://divengine.org/projects/studio/img/logo.svg",
+   "sameAs": [
+    "https://github.com/divengine"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Projects",
+     "item": "https://divengine.org/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Divengine Studio",
+     "item": "https://divengine.org/projects/studio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Code & data",
+     "item": "https://divengine.org/projects/studio/code-and-data/"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/projects/ecosystem/?project=studio#map">Map</a>
+          <a href="/projects/">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <nav class="st-subnav" aria-label="Divengine Studio">
+        <a class="st-subnav-brand" href="/projects/studio/"><img src="/projects/studio/img/logo.svg" alt="" width="28" height="26" />Divengine Studio</a>
+        <ul>
+          <li><a href="/projects/studio/">Overview</a></li>
+          <li><a href="/projects/studio/product/">Product</a></li>
+          <li><a href="/projects/studio/knowledge/">Knowledge</a></li>
+          <li><a href="/projects/studio/process/">Process</a></li>
+          <li><a href="/projects/studio/quality/">Quality</a></li>
+          <li><a href="/projects/studio/code-and-data/" aria-current="page">Code &amp; data</a></li>
+          <li><a href="/projects/studio/work/">Work</a></li>
+          <li><a href="/projects/studio/about/">About</a></li>
+          <li><a href="/projects/studio/get-studio/">Get Studio</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="st">
+<section class="st-hero st-page-hero">
+  <div class="st-wrap">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a> › <a href="/projects/studio/">Divengine Studio</a> › Code &amp; data</nav>
+    <span class="st-eyebrow">Code, databases &amp; AI</span>
+    <h1>The code and the data, next to the reasons</h1>
+    <p class="st-lead">Requirements and decisions say what to build and why; the code and the database are where it happens. Studio brings the implementation into the engineering context of a Development, so records can point to it, without becoming a Git host or touching a single row of your data.</p>
+    <div class="st-pills" aria-label="How each source reaches Studio">
+      <span class="st-pill">Code Source: reads your Git clones</span>
+      <span class="st-pill">Code docs: published from your scripts</span>
+      <span class="st-pill">Schemas: pushed from any analyzer</span>
+      <span class="st-pill">MCP: optional, never approves</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">Code source</span>
+      <h2>Browse your repositories, keep the code in Git</h2>
+      <p>Register the local Git clones of a Development and the branches or tags to follow. Studio indexes the file structure of each ref straight from Git's object database and reads files only when someone opens them. The code is never copied into Studio.</p>
+      <ul class="st-ticks">
+        <li>Ref switcher, folder tree, syntax highlighting, links to lines</li>
+        <li>Immutable indexing snapshots; indexed commits are pinned</li>
+        <li>Repositories follow the visibility of their Development</li>
+      </ul>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/code-browser.jpg" width="1440" height="900" alt="The code browser showing a repository at the main branch" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="st-alt" id="code-docs">
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Code documentation</span>
+      <h2>Every language, one documentation model</h2>
+      <p>Extract the technical documentation of a codebase and keep it next to the Development it describes. Browse classes, functions, parameters and references, search signatures, and see what changed between immutable snapshots.</p>
+      <ul class="st-ticks">
+        <li>Java and TypeScript adapters included; PHP and other extractors use a common JSON contract</li>
+        <li>Scripts publish in chunks, with safe retries and completed snapshots only</li>
+        <li>Documentation coverage, extracted HTTP calls and links to the matching source commit</li>
+        <li>Read-only MCP tools let agents search symbols, follow references and compare versions</li>
+      </ul>
+      <div class="st-actions"><a class="button button-outline" href="https://github.com/divengine/studio/wiki/Code-Docs">Code docs guide</a><a class="button button-outline" href="https://github.com/divengine/studio/tree/main/scripts/codedocs-demo">Runnable PHP &amp; TS examples</a></div>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/codedocs-snapshot.jpg" width="1440" height="1000" alt="Real TypeScript documentation in Studio: symbols, signatures, summaries and API coverage" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">From declaration to context</span>
+      <h2>The signature is only the beginning</h2>
+      <p>Open a symbol to read its parameters, documentation tags and relationships. Follow a reference to another declaration, or open its source at the documented commit. A PHP backend and a TypeScript frontend share the same browsing experience.</p>
+      <p>The included shop examples extract real documentation from small, invented projects. Refresh them with a script after committing a change; Studio keeps the history and connected agents can read the new snapshot.</p>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/codedocs-symbol.jpg" width="1440" height="1000" alt="A PHP checkout method with its parameters, documentation tags and source link" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="st-dark-band" id="databases">
+  <div class="st-wrap">
+    <div class="st-section-head" data-reveal>
+      <span class="st-eyebrow">Database schemas</span>
+      <h2>Any analyzer in, a living map out</h2>
+      <p class="st-lead">Studio keeps snapshots of your database schemas: tables, columns, keys, indexes, relationships and routines. It does not care which tool looked at your database: SchemaSpy works out of the box, and any analyzer can send the same normalized contract over HTTP from your CI.</p>
+    </div>
+    <figure class="st-frame st-dark" data-reveal><img src="/projects/studio/img/screens/schema-explorer.jpg" width="1440" height="900" alt="The schema explorer: tables with their columns and foreign keys drawn column to column" loading="lazy" decoding="async"></figure>
+    <div class="st-cards" style="margin-top: 3rem">
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Explorer for big schemas</h3><p>Hierarchical, organic and radial layouts, levels of detail, neighbourhoods, hub folding and a minimap keep thousands of tables readable.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8l4.3 7.6M17.5 8l-4.3 7.6"/></svg></span><h3>Schema evolution</h3><p>A semantic diff of two snapshots: added, removed and modified objects with before and after, and their technical impact.</p></div>
+      <div class="st-card" data-reveal><span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Structure only</h3><p>Metadata, never row data. Snapshots are hashed, immutable, and only real changes are kept.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Visual diff</span>
+      <h2>See what a migration really did</h2>
+      <p>Compare two snapshots and Studio draws both together: new tables in green, changed ones in amber, removed ones as red ghosts, changed columns marked. Export the diff as JSON or Markdown for a review or a change request.</p>
+      <ul class="st-ticks">
+        <li>Findings flag tables without indexes, orphans, suspicious defaults</li>
+        <li>Each table has its own page: columns, indexes, references both ways</li>
+      </ul>
+    </div>
+    <figure class="st-frame st-dark" data-reveal><img src="/projects/studio/img/screens/schema-visual-diff.jpg" width="1440" height="900" alt="The visual diff of two schema snapshots with added, modified and removed tables" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="st-alt" id="ai">
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">AI agents</span>
+      <h2>Access for AI assistants</h2>
+      <p>An optional recipe adds an MCP server. Connect any assistant that speaks MCP, with OAuth as yourself or with a service token, and it can read the records, traces, diagrams, source code, extracted code documentation and database schemas of the Developments that account is allowed to see.</p>
+      <ul class="st-ticks">
+        <li>Tools for code: list repositories, browse trees, find, read and search files</li>
+        <li>Tools for documentation: search symbols, read parameters and references, inspect endpoints and compare snapshots</li>
+        <li>Tools for databases: list databases, describe tables, findings and schema changes</li>
+        <li>Reading by default. People an administrator makes MCP writers can let their assistant draft requirements, decisions and evidence, register external work and write the content types the administrator enables</li>
+        <li>No assistant approves: approvals and test results stay in human hands</li>
+      </ul>
+      <p><span class="st-status st-planned">Planned</span> Engineering context delivery: bounded, reproducible and permission-aware context views of a Development, a baseline or a change, for the browser and for MCP clients. Today, assistants read the individual records and follow traces themselves.</p>
+    </div>
+    <pre aria-label="Example of an AI assistant using Studio through MCP"><code><span style="color:#7dd3fc">you</span>  Where do we check the filing deadline, and
+     which tables does a claim touch?
+
+<span style="color:#a5b4fc">agent</span> → code_search(SRC-0001, "deadline")
+      → database_table(DB-0001, "claim")
+      → records: REQ-0001 Warn before the filing deadline
+
+<span style="color:#86efac">agent</span> The check lives in src/Claims/Deadline.php:42.
+      It implements REQ-0001, follows decision
+      DEC-0003, and reads claim.incident_date…</code></pre>
+  </div>
+</section>
+
+<section class="st-dark-band st-cta">
+  <div class="st-narrow" data-reveal>
+      <h2>Connect your code, documentation and data</h2>
+    <div class="st-actions"><a class="button button-primary" href="/projects/studio/get-studio/">Get Studio</a><a class="button button-outline" href="https://github.com/divengine/studio/wiki/Database-Schemas">Database schemas docs</a></div>
+  </div>
+</section>
+      </main>
+
+      <footer class="site-footer st-footer">
+        <div class="st-footer-grid">
+          <div>
+            <p><strong>Divengine Studio</strong> is part of the <a href="/">Divengine open source ecosystem</a>. Open source platform for explicit, connected engineering knowledge, built on Drupal. Install it on your own server and make it yours.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="/projects/studio/product/">Records &amp; traceability</a></li>
+              <li><a href="/projects/studio/knowledge/">Requirements, decisions &amp; models</a></li>
+              <li><a href="/projects/studio/process/">Unified Process</a></li>
+              <li><a href="/projects/studio/quality/">Validation &amp; evidence</a></li>
+              <li><a href="/projects/studio/code-and-data/">Code, databases &amp; AI</a></li>
+              <li><a href="/projects/studio/work/">Projects &amp; time</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="/projects/studio/get-studio/">Download &amp; install</a></li>
+              <li><a href="https://github.com/divengine/studio/wiki">Documentation</a></li>
+              <li><a href="https://github.com/divengine/studio">Source code</a></li>
+              <li><a href="https://github.com/divengine/studio/blob/main/LICENSE">License (GPL-3.0)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Divengine</h2>
+            <ul>
+              <li><a href="/projects/studio/about/">Vision</a></li>
+              <li><a href="/projects/studio/about/#roadmap">Roadmap</a></li>
+              <li><a href="https://github.com/rafageist/explicit-software-engineering-method">ESEM (independent method)</a></li>
+              <li><a href="/projects/studio/about/#contribute">Contribute</a></li>
+              <li><a href="mailto:contact@divengine.com">contact@divengine.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom st-footer-bottom">
+          <span>&copy; 2026 Divengine Software Solutions. Divengine Studio is free software under the GNU GPL v3.</span>
+          <span>Drupal is a registered trademark of Dries Buytaert.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="/projects/">All projects</a>
+          <a href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

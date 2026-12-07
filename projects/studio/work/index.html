@@ -1,0 +1,261 @@
+<!doctype html>
+<!-- Built by _examples/studio/build.py from _examples/studio/pages/work.html: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
+      gtag("js", new Date());
+      gtag("config", "G-7EDBCRWMKM");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects, Kanban boards, tasks and timesheets | Divengine Studio</title>
+    <meta name="description" content="Coordinate the work of your Developments with projects and subprojects, tasks and subtasks on Kanban boards, comments, timers, weekly timesheets and reports, linked to the engineering records the work serves." />
+    <link rel="canonical" href="https://divengine.org/projects/studio/work/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Divengine" />
+    <meta property="og:title" content="Projects, boards and timesheets in Divengine Studio" />
+    <meta property="og:description" content="Coordinate the work of your Developments with projects and subprojects, tasks and subtasks on Kanban boards, comments, timers, weekly timesheets and reports, linked to the engineering records the work serves." />
+    <meta property="og:url" content="https://divengine.org/projects/studio/work/" />
+    <meta property="og:image" content="https://divengine.org/projects/studio/og/work.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects, boards and timesheets in Divengine Studio" />
+    <meta name="twitter:description" content="Coordinate the work of your Developments with projects and subprojects, tasks and subtasks on Kanban boards, comments, timers, weekly timesheets and reports, linked to the engineering records the work serves." />
+    <meta name="twitter:image" content="https://divengine.org/projects/studio/og/work.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/projects/studio/studio.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://divengine.org/projects/studio/#org",
+   "name": "Divengine Software Solutions",
+   "email": "contact@divengine.com",
+   "logo": "https://divengine.org/projects/studio/img/logo.svg",
+   "sameAs": [
+    "https://github.com/divengine"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Projects",
+     "item": "https://divengine.org/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Divengine Studio",
+     "item": "https://divengine.org/projects/studio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Work",
+     "item": "https://divengine.org/projects/studio/work/"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Open Source Ecosystem</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/projects/ecosystem/?project=studio#map">Map</a>
+          <a href="/projects/">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <nav class="st-subnav" aria-label="Divengine Studio">
+        <a class="st-subnav-brand" href="/projects/studio/"><img src="/projects/studio/img/logo.svg" alt="" width="28" height="26" />Divengine Studio</a>
+        <ul>
+          <li><a href="/projects/studio/">Overview</a></li>
+          <li><a href="/projects/studio/product/">Product</a></li>
+          <li><a href="/projects/studio/knowledge/">Knowledge</a></li>
+          <li><a href="/projects/studio/process/">Process</a></li>
+          <li><a href="/projects/studio/quality/">Quality</a></li>
+          <li><a href="/projects/studio/code-and-data/">Code &amp; data</a></li>
+          <li><a href="/projects/studio/work/" aria-current="page">Work</a></li>
+          <li><a href="/projects/studio/about/">About</a></li>
+          <li><a href="/projects/studio/get-studio/">Get Studio</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="st">
+<section class="st-hero st-page-hero">
+  <div class="st-wrap">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a> › <a href="/projects/studio/">Divengine Studio</a> › Work</nav>
+    <span class="st-eyebrow">Projects &amp; time</span>
+    <h1>Plan the work next to the reasons for it</h1>
+    <p class="st-lead">Tasks in Studio live next to the requirements, diagrams and tests they are about. Boards for the day to day, timesheets for the honest numbers.</p>
+  </div>
+</section>
+
+<section class="st-alt">
+  <div class="st-wrap">
+    <div class="st-section-head st-center" data-reveal>
+      <span class="st-eyebrow">Two different questions</span>
+      <h2>Coordination is not accountability</h2>
+      <p class="st-lead">A board tells you who is doing what this week. It does not tell you why the system is built the way it is. Studio keeps both, and keeps them apart.</p>
+    </div>
+    <div class="st-compare">
+      <div class="st-card" data-reveal>
+        <h3>Coordination: projects &amp; tasks</h3>
+        <ul class="st-ticks">
+          <li>Who works on what, by when, at which stage</li>
+          <li>Boards, subtasks, priorities and time spent</li>
+          <li>Short-lived: a task is done and closed</li>
+        </ul>
+      </div>
+      <div class="st-card" data-reveal>
+        <h3>Engineering accountability: records &amp; traces</h3>
+        <ul class="st-ticks">
+          <li>What the system must do, why, and how it is proven</li>
+          <li>Requirements, decisions, change requests, evidence and baselines</li>
+          <li>Long-lived: kept, revised and baselined</li>
+        </ul>
+      </div>
+    </div>
+    <p class="st-section-foot st-center" data-reveal>A task links to the diagrams and records it works on, so closing it never erases the reason it existed. Engineering decisions belong in <a href="/projects/studio/process/">change requests</a> and <a href="/projects/studio/knowledge/">decision records</a>, where they are kept and baselined.</p>
+  </div>
+</section>
+
+<section>
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">Boards</span>
+      <h2>Kanban boards for every project</h2>
+      <p>Projects and subprojects hold tasks of different types (stories, features, bugs, epics), with priorities, deadlines, assignees and stages. Drag cards across the board, split them into subtasks, relate them to each other.</p>
+      <ul class="st-ticks">
+        <li>Codes for every task (<code>BILL-0001</code>), linkable anywhere</li>
+        <li>Members per project, inherited by subprojects</li>
+        <li>Comments and attachments on every task</li>
+      </ul>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/kanban.jpg" width="1440" height="900" alt="A Kanban board with backlog, to do, in progress, review and done" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div class="st-wrap st-split st-reverse">
+    <div data-reveal>
+      <span class="st-eyebrow">Timesheets</span>
+      <h2>Time where it was spent</h2>
+      <p>Start a timer on a task or fill your weekly grid. Allocated time versus time spent is visible on each task, and reports group hours by person, project or task for any period.</p>
+      <ul class="st-ticks">
+        <li>Everyone logs their own time</li>
+        <li>Project managers see everyone's time on their projects</li>
+      </ul>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/timesheet-report.jpg" width="1440" height="900" alt="The timesheet report grouped by person with all entries" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div class="st-wrap st-split">
+    <div data-reveal>
+      <span class="st-eyebrow">Projects</span>
+      <h2>Projects that belong to Developments</h2>
+      <p>A project overview shows open, in-progress, done and overdue work, its subprojects and the time spent. Tasks link to the diagrams and artifacts they are about, so project work and engineering records stay connected.</p>
+    </div>
+    <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/project.jpg" width="1440" height="900" alt="Overview of a project with its stages and tasks" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="st-dark-band st-cta">
+  <div class="st-narrow" data-reveal>
+    <h2>And the code and data behind it all</h2>
+    <div class="st-actions"><a class="button button-primary" href="/projects/studio/code-and-data/">Code &amp; data</a><a class="button button-outline" href="/projects/studio/get-studio/">Get Studio</a></div>
+  </div>
+</section>
+      </main>
+
+      <footer class="site-footer st-footer">
+        <div class="st-footer-grid">
+          <div>
+            <p><strong>Divengine Studio</strong> is part of the <a href="/">Divengine open source ecosystem</a>. Open source platform for explicit, connected engineering knowledge, built on Drupal. Install it on your own server and make it yours.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="/projects/studio/product/">Records &amp; traceability</a></li>
+              <li><a href="/projects/studio/knowledge/">Requirements, decisions &amp; models</a></li>
+              <li><a href="/projects/studio/process/">Unified Process</a></li>
+              <li><a href="/projects/studio/quality/">Validation &amp; evidence</a></li>
+              <li><a href="/projects/studio/code-and-data/">Code, databases &amp; AI</a></li>
+              <li><a href="/projects/studio/work/">Projects &amp; time</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="/projects/studio/get-studio/">Download &amp; install</a></li>
+              <li><a href="https://github.com/divengine/studio/wiki">Documentation</a></li>
+              <li><a href="https://github.com/divengine/studio">Source code</a></li>
+              <li><a href="https://github.com/divengine/studio/blob/main/LICENSE">License (GPL-3.0)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Divengine</h2>
+            <ul>
+              <li><a href="/projects/studio/about/">Vision</a></li>
+              <li><a href="/projects/studio/about/#roadmap">Roadmap</a></li>
+              <li><a href="https://github.com/rafageist/explicit-software-engineering-method">ESEM (independent method)</a></li>
+              <li><a href="/projects/studio/about/#contribute">Contribute</a></li>
+              <li><a href="mailto:contact@divengine.com">contact@divengine.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom st-footer-bottom">
+          <span>&copy; 2026 Divengine Software Solutions. Divengine Studio is free software under the GNU GPL v3.</span>
+          <span>Drupal is a registered trademark of Dries Buytaert.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="/projects/">All projects</a>
+          <a href="https://github.com/divengine/studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
