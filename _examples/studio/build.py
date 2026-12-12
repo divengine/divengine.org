@@ -251,7 +251,7 @@ LAYOUT = """<!doctype html>
           />
           <div>
             <p class="brand-title">Divengine</p>
-            <p class="brand-subtitle">Open Source Ecosystem</p>
+            <p class="brand-subtitle">Software Solutions</p>
           </div>
         </a>
         <nav class="site-nav" aria-label="Primary">
