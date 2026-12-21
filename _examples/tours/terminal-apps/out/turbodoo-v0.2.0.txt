@@ -1,0 +1,4 @@
+textual[syntax]>=8.2,<9
+textual-vision==0.0.1
+pygls>=2.1,<3
+turboframe[lsp,web] @ git+https://github.com/divengine/turboframe@f512d87f57efa531f584106db060caa74f1caf6f

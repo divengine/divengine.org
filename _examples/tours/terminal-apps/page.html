@@ -22,7 +22,7 @@
     <title>Terminal applications with TurboFrame: divide, turbodoo and Turbops | Divengine</title>
     <meta
       name="description"
-      content="A guided tour of TurboFrame, the Python framework for desktop-style terminal applications, and of the applications that use it: divide in a release, turbodoo on its main branch, Turbops in its plans."
+      content="A guided tour of TurboFrame, the Python framework for desktop-style terminal applications, and of the applications built on it: divide, turbodoo and Turbops, each in a release."
     />
     <meta property="og:title" content="Terminal applications with TurboFrame" />
     <meta property="og:description" content="What TurboFrame gives an application, and how divide, turbodoo and Turbops use it, each as far along as it really is." />
@@ -72,9 +72,9 @@
             <p class="lead">
               TurboFrame gives a Python application a desktop in the terminal:
               windows, menus, dialogs, an editor with a language server, git,
-              a web mode and tests in a real terminal. divide is released on
-              it, turbodoo is moving to it on its main branch, and Turbops plans
-              to use it. This tour shows each one as far as it really is.
+              consoles, a web mode for one person or many, and tests in a real
+              terminal. divide, turbodoo and Turbops are released on it. This
+              tour shows each one as far as it really is.
             </p>
             <ul class="tour-legend" aria-label="What the badges mean">
               <li><span class="tour-badge tour-badge--shown">Demonstrated</span> in a published release</li>
@@ -85,7 +85,7 @@
               <a class="button button-primary" href="#tour">Start the tour</a>
               <a class="button button-ghost" href="#status">Where each one is</a>
             </div>
-            <p class="pl-hero-note">Checked on 6 December 2026: TurboFrame v0.3.0, divide v0.12.0, turbodoo v0.1.0 and main, Turbops main.</p>
+            <p class="pl-hero-note">Checked on 21 December 2026: TurboFrame v0.5.3, divide v0.12.0, turbodoo v0.2.0, Turbops v0.0.2.</p>
           </div>
         </section>
 
@@ -102,7 +102,7 @@
           <div class="tour" data-tour data-seconds="10">
             <div class="tour-stage" data-reveal>
               <svg class="tour-svg" viewBox="0 0 960 450" role="img" aria-labelledby="diagram-title">
-                <title id="diagram-title">Three applications over TurboFrame, which is built on Textual and textual-vision: divide, released on TurboFrame v0.3.0; turbodoo, whose main branch uses TurboFrame v0.3.0 while its release v0.1.0 uses Textual alone; Turbops, which plans to use TurboFrame.</title>
+                <title id="diagram-title">Three applications over TurboFrame, which is built on Textual and textual-vision: divide, released on TurboFrame v0.3.0; turbodoo, released on TurboFrame v0.5.1; Turbops, released on TurboFrame v0.5.1 and its console.</title>
                 <defs>
                   <marker id="ta" class="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker>
                 </defs>
@@ -114,25 +114,25 @@
                   <text class="t-sub" x="50" y="106">built on TurboFrame v0.3.0</text>
                   <text class="t-sub" x="50" y="126">IDE for generators</text>
                 </g>
-                <g class="tp tp--dev" data-part="turbodoo">
+                <g class="tp" data-part="turbodoo">
                   <rect x="340" y="26" width="280" height="124" rx="16" />
                   <text class="t-name" x="360" y="60">turbodoo</text>
-                  <text class="t-sub" x="360" y="86">main: TurboFrame v0.3.0</text>
-                  <text class="t-sub" x="360" y="106">release v0.1.0: Textual only</text>
+                  <text class="t-sub" x="360" y="86">release v0.2.0, 15 Dec 2026</text>
+                  <text class="t-sub" x="360" y="106">built on TurboFrame v0.5.1</text>
                   <text class="t-sub" x="360" y="126">IDE for Odoo</text>
                 </g>
-                <g class="tp tp--planned" data-part="turbops">
+                <g class="tp" data-part="turbops">
                   <rect x="650" y="26" width="280" height="124" rx="16" />
                   <text class="t-name" x="670" y="60">Turbops</text>
-                  <text class="t-sub" x="670" y="86">planning, no release</text>
-                  <text class="t-sub" x="670" y="106">SSH sessions in windows</text>
+                  <text class="t-sub" x="670" y="86">release v0.0.2, 11 Dec 2026</text>
+                  <text class="t-sub" x="670" y="106">SSH in TurboFrame consoles</text>
                   <text class="t-sub" x="670" y="126">infrastructure workspace</text>
                 </g>
 
                 <g class="tp" data-part="tf">
                   <rect x="30" y="226" width="900" height="144" rx="18" />
                   <text class="t-name" x="50" y="256">TurboFrame</text>
-                  <text class="t-sub" x="160" y="256">latest release v0.3.0 &middot; extracted from divide and turbodoo</text>
+                  <text class="t-sub" x="160" y="256">latest release v0.5.3 &middot; extracted from divide and turbodoo</text>
                 </g>
                 <g class="tp" data-part="tf-desktop"><rect x="48" y="274" width="100" height="36" rx="8" /><text class="t-chip" x="98" y="297">DesktopApp</text></g>
                 <g class="tp" data-part="tf-dialogs"><rect x="158" y="274" width="100" height="36" rx="8" /><text class="t-chip" x="208" y="297">dialogs</text></g>
@@ -142,7 +142,8 @@
                 <g class="tp" data-part="tf-editor"><rect x="598" y="274" width="100" height="36" rx="8" /><text class="t-chip" x="648" y="297">editor, LSP</text></g>
                 <g class="tp" data-part="tf-web"><rect x="708" y="274" width="100" height="36" rx="8" /><text class="t-chip" x="758" y="297">web mode</text></g>
                 <g class="tp" data-part="tf-tests"><rect x="818" y="274" width="100" height="36" rx="8" /><text class="t-chip" x="868" y="297">tests</text></g>
-                <g class="tp tp--planned" data-part="tf-terminal"><rect x="708" y="322" width="210" height="34" rx="8" /><text class="t-chip" x="813" y="344">embedded terminal: proposed</text></g>
+                <g class="tp" data-part="tf-terminal"><rect x="488" y="322" width="210" height="34" rx="8" /><text class="t-chip" x="593" y="344">console: a terminal in a window</text></g>
+                <g class="tp" data-part="tf-hosted"><rect x="708" y="322" width="210" height="34" rx="8" /><text class="t-chip" x="813" y="344">hosted web mode: accounts</text></g>
 
                 <g class="tp" data-part="textual">
                   <rect x="30" y="396" width="900" height="44" rx="12" />
@@ -151,8 +152,8 @@
                 </g>
 
                 <path class="tl" data-link="divide-tf" d="M170 150 V222" marker-end="url(#ta)" />
-                <path class="tl tl--dev" data-link="turbodoo-tf" d="M480 150 V222" marker-end="url(#ta)" />
-                <path class="tl tl--planned" data-link="turbops-tf" d="M790 150 V222" marker-end="url(#ta)" />
+                <path class="tl" data-link="turbodoo-tf" d="M480 150 V222" marker-end="url(#ta)" />
+                <path class="tl" data-link="turbops-tf" d="M790 150 V222" marker-end="url(#ta)" />
                 <path class="tl" data-link="tf-textual" d="M480 370 V392" marker-end="url(#ta)" />
               </svg>
             </div>
@@ -177,7 +178,7 @@
                   Textual and textual-vision.
                 </p>
                 <div class="tour-cols">
-                  <figure class="pl-code"><figcaption>Hello, desktop: TurboFrame v0.3.0's README</figcaption><pre data-lang="py">{{file:out/hello.py}}</pre></figure>
+                  <figure class="pl-code"><figcaption>Hello, desktop: TurboFrame v0.5.3's README</figcaption><pre data-lang="py">{{file:out/hello.py}}</pre></figure>
                   <figure class="tour-shot">
                     <img src="../../../images/turboframe/desktop.png" alt="A TurboFrame desktop: a menu bar, overlapping windows with shadows and a status line" width="1238" height="782" loading="lazy" />
                     <figcaption>A TurboFrame desktop.</figcaption>
@@ -229,61 +230,56 @@
                 <p class="tour-gain"><b>You get</b> an IDE you can install today whose desktop, editor and web mode are TurboFrame's.</p>
               </li>
 
-              <li class="tour-step" data-parts="turbodoo tf" data-links="turbodoo-tf">
-                <p class="tour-badges"><span class="tour-badge tour-badge--dev">In development</span></p>
-                <h3>4. turbodoo: moving to TurboFrame on main</h3>
+              <li class="tour-step" data-parts="turbodoo tf tf-web" data-links="turbodoo-tf">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>4. turbodoo: released on TurboFrame</h3>
                 <p>
-                  What you install today, turbodoo v0.1.0, is built on Textual
-                  alone. Its main branch is built on TurboFrame: on 1 December
-                  it took TurboFrame's processes, desktop, dialogs, themes, git
-                  and test utilities, pinned to commits; on 2 December it moved
-                  to TurboFrame's release v0.2.0, and on 4 December to v0.3.0.
-                  On 5 December main got <span class="pl-kbd">turbodoo --web</span>.
-                  No turbodoo release has any of it yet.
+                  turbodoo 0.2.0 is built on TurboFrame v0.5.1: its desktop,
+                  dialogs, themes, git windows, language servers and test
+                  utilities come from it, and
+                  <span class="pl-kbd">turbodoo --web</span> serves the same
+                  turbodoo to a browser on your own computer. Its main branch
+                  has moved on to v0.5.3.
                 </p>
-                <div class="tour-cols">
-                  <figure class="pl-code"><figcaption>v0.1.0, pyproject.toml: dependencies</figcaption><pre>{{file:out/turbodoo-v0.1.0.txt}}</pre></figure>
-                  <figure class="pl-code"><figcaption>main (6944bb5, 5 Dec), pyproject.toml: dependencies</figcaption><pre>{{file:out/turbodoo-main.txt}}</pre></figure>
-                </div>
+                <figure class="pl-code"><figcaption>turbodoo v0.2.0, pyproject.toml: dependencies</figcaption><pre>{{file:out/turbodoo-v0.2.0.txt}}</pre></figure>
                 <p>
-                  8d0a3a4 is the commit of TurboFrame's v0.3.0.
-                  <a href="../#turbodoo">The release and the main branch, day by day</a>
+                  f512d87 is the commit of TurboFrame's v0.5.1.
+                  <a href="../../turbodoo/">Discover turbodoo</a>
                 </p>
-                <p class="tour-gain"><b>You get</b>, today, turbodoo v0.1.0 as its page shows it; TurboFrame's parts reach you with its next release.</p>
+                <p class="tour-gain"><b>You get</b> an IDE for Odoo you can install today whose desktop and web mode are TurboFrame's.</p>
               </li>
 
-              <li class="tour-step" data-parts="turbops tf-terminal" data-links="turbops-tf">
-                <p class="tour-badges"><span class="tour-badge tour-badge--planned">Planned</span></p>
-                <h3>5. Turbops: planned on TurboFrame</h3>
+              <li class="tour-step" data-parts="turbops tf tf-terminal" data-links="turbops-tf">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+                <h3>5. Turbops: SSH in TurboFrame consoles</h3>
                 <p>
-                  Turbops is in planning and manages no server yet. Its first
-                  version is meant to open your own servers from one terminal
-                  desktop: hosts in groups, SSH with an agent or a key, host
-                  keys checked, several sessions in windows, saved commands shown
-                  before they are sent.
+                  Turbops 0.0.2 is an early release for looking after your own
+                  servers. It lists them on a TurboFrame desktop and opens each
+                  one in a TurboFrame console over SSH, after checking its host
+                  key. The console came from a prototype Turbops built, and
+                  became TurboFrame's in v0.4.0; SSH stays in Turbops.
                 </p>
-                <ul>
-                  <li>Its main branch declares TurboFrame only as an optional extra, pinned to the commit of v0.2.1.</li>
-                  <li>A prototype runs a terminal inside a TurboFrame window on Linux and Windows. Its automatic tests pass; no person has accepted it.</li>
-                  <li>An embedded terminal for TurboFrame is proposed in its issue 21, open, which asks for approval before any code.</li>
-                </ul>
-                <figure class="pl-code"><figcaption>Turbops main (0e6e883, 3 Dec), pyproject.toml: the optional tui extra</figcaption><pre>{{file:out/turbops-main.txt}}</pre></figure>
+                <figure class="pl-code"><figcaption>Turbops v0.0.2, pyproject.toml: dependencies</figcaption><pre>{{file:out/turbops-v0.0.2.txt}}</pre></figure>
+                <figure class="tour-shot">
+                  <img src="../../../images/turboframe/console.png" alt="Two TurboFrame consoles side by side: git's log in a shell, and Python's interactive prompt" width="1360" height="831" loading="lazy" />
+                  <figcaption>TurboFrame's console: any program in a window, on Linux and Windows.</figcaption>
+                </figure>
                 <p>
-                  <a href="https://github.com/divengine/turbops/blob/0e6e883aa0051a7fa9e671f55d2a99c0b7fca896/docs/mvp.md" target="_blank" rel="noopener">Turbops' MVP</a> &middot;
-                  <a href="https://github.com/divengine/turboframe/issues/21" target="_blank" rel="noopener">TurboFrame issue 21</a>
+                  <a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Turbops' repository</a>
                 </p>
-                <p class="tour-gain"><b>You get</b> nothing to install yet: the study, the plan and a prototype are public.</p>
+                <p class="tour-gain"><b>You get</b> a terminal inside your application, for a local shell or, as Turbops does, a channel of your own.</p>
               </li>
 
-              <li class="tour-step" data-parts="tf-tests tf-web divide turbodoo">
-                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span> <span class="tour-badge tour-badge--dev">In development</span></p>
+              <li class="tour-step" data-parts="tf-tests tf-web tf-hosted divide turbodoo">
+                <p class="tour-badges"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
                 <h3>6. Test it in a real terminal, serve it to a browser</h3>
                 <p>
                   Two parts of TurboFrame reach beyond the screen:
                 </p>
                 <ul>
-                  <li><strong>Tests:</strong> Pilot helpers, and a pytest plugin that drives the application in a real terminal. turbodoo's main branch runs its acceptance tests with it.</li>
-                  <li><strong>The web mode:</strong> the same application, served to a browser on the same machine. In divide's release (<span class="pl-kbd">divide --web</span>) and on turbodoo's main branch (<span class="pl-kbd">turbodoo --web</span>).</li>
+                  <li><strong>Tests:</strong> Pilot helpers, and a pytest plugin that drives the application in a real terminal. divide and turbodoo run their acceptance tests with it.</li>
+                  <li><strong>The web mode:</strong> the same application, served to a browser on the same machine. In divide (<span class="pl-kbd">divide --web</span>) and turbodoo (<span class="pl-kbd">turbodoo --web</span>).</li>
+                  <li><strong>The hosted web mode</strong> (TurboFrame v0.5.0): the application on a server for several people, each with an account, their own workspaces, and programs run in a sandbox. None of the three applications offers it yet.</li>
                 </ul>
                 <p class="tour-gain"><b>You get</b> an application you can test the way people use it, and open from a browser without writing a web interface.</p>
               </li>
@@ -304,20 +300,20 @@
               <a href="../../divide/">Discover divide</a>
             </div>
             <div class="eco-version eco-version--main" data-reveal>
-              <p class="eco-version-tag"><span class="tour-badge tour-badge--dev">In development</span></p>
-              <h3>turbodoo main</h3>
-              <p>On TurboFrame v0.3.0, not released. v0.1.0 is on Textual.</p>
-              <a href="../../turbodoo/">Discover turbodoo v0.1.0</a>
+              <p class="eco-version-tag"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+              <h3>turbodoo v0.2.0</h3>
+              <p>Released on TurboFrame v0.5.1, with its web mode; main is on v0.5.3.</p>
+              <a href="../../turbodoo/">Discover turbodoo</a>
             </div>
             <div class="eco-version" data-reveal>
-              <p class="eco-version-tag"><span class="tour-badge tour-badge--planned">Planned</span></p>
-              <h3>Turbops</h3>
-              <p>Planning; a terminal prototype in a TurboFrame window.</p>
+              <p class="eco-version-tag"><span class="tour-badge tour-badge--shown">Demonstrated</span></p>
+              <h3>Turbops v0.0.2</h3>
+              <p>Early, on TurboFrame v0.5.1: servers opened over SSH in TurboFrame consoles.</p>
               <a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Repository</a>
             </div>
             <div class="eco-version" data-reveal>
               <p class="eco-version-tag"><span class="pl-status pl-status--active">Active</span></p>
-              <h3>TurboFrame v0.3.0</h3>
+              <h3>TurboFrame v0.5.3</h3>
               <p>Installed from GitHub, not from PyPI. Python 3.11 or later, Linux or Windows.</p>
               <a href="../../turboframe/">Discover TurboFrame</a>
             </div>

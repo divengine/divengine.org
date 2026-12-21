@@ -1,3 +1,0 @@
-textual[syntax]>=8.2,<9
-textual-vision==0.0.1
-pygls>=2.1,<3

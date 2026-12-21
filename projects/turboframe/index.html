@@ -78,7 +78,7 @@
         <!-- Hero: the promise for application developers, and a whole application made with it -->
         <section class="pl-hero" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">TurboFrame 0.3.0 &middot; Framework for Python</p>
+            <p class="eyebrow">TurboFrame 0.5.3 &middot; Framework for Python</p>
             <h1 id="title">Desktop applications for the terminal, <span class="hero-mark">the Turbo Vision way</span></h1>
             <p class="lead">
               Build applications with overlapping windows, drop-down menus,
@@ -300,11 +300,7 @@
             </figure>
             <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turboframe/git-changes.png" alt="The Git changes window: changed and untracked files, and the diff of the selected file" width="1238" height="782" loading="lazy" />
-              <figcaption><strong>Git windows</strong>Changes, history, branches and blame, with a git service behind them.</figcaption>
-            </figure>
-            <figure class="pl-gallery-item" data-reveal>
-              <img src="../../images/turboframe/diff-side-by-side.png" alt="A diff viewer showing a file's changes side by side" width="1238" height="782" loading="lazy" />
-              <figcaption><strong>Diff viewer</strong>Unified or side by side.</figcaption>
+              <figcaption><strong>Git windows and diffs</strong>Changes, history, branches and blame, and diffs unified or side by side.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turboframe/palette-commands.png" alt="The command palette, listing the commands that match what was typed" width="1238" height="782" loading="lazy" />
@@ -313,6 +309,10 @@
             <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turboframe/progress.png" alt="A progress box for a long job, with its percentage and Press Esc to stop" width="1238" height="782" loading="lazy" />
               <figcaption><strong>Progress and processes</strong>A progress box with Esc to stop, and child processes that never outlive the app.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turboframe/console.png" alt="Two consoles side by side: git's log in a shell, and Python's interactive prompt" width="1360" height="831" loading="lazy" />
+              <figcaption><strong>Console</strong>A terminal in a window: a shell, vim, git or any program, on Linux and Windows.</figcaption>
             </figure>
           </div>
         </section>
@@ -327,6 +327,12 @@
               With the web mode, the same program opens in a browser on the
               same computer: the page is a terminal, and each tab runs its own
               copy of your application.
+            </p>
+            <p>
+              The hosted web mode serves it to several people on a server:
+              each signs in with an account, works in the workspaces you give
+              them, and runs programs inside a sandbox
+              (<a href="https://github.com/divengine/turboframe/wiki/Hosted-Web-Mode" target="_blank" rel="noopener">how to host it</a>).
             </p>
           </div>
           <div class="pl-pair">
@@ -355,8 +361,9 @@
                 Its components were extracted from
                 <a href="../divide/">divide</a> and
                 <a href="../turbodoo/">turbodoo</a>.
-                divide's release is built on it; so is turbodoo's main branch,
-                not yet in a release (<a href="../ecosystem/#turbodoo">release or main</a>).
+                Both are built on it in their releases, and so is
+                Turbops, whose server consoles are TurboFrame consoles
+                (<a href="../ecosystem/?project=turboframe#map">which versions</a>).
               </p>
             </div>
             <div class="pl-fact" data-reveal>
@@ -391,12 +398,8 @@
               <p class="eyebrow">In the ecosystem</p>
               <h2 id="connect-title">How TurboFrame connects</h2>
               <dl class="pl-connect-list">
-                <div><dt><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Required by</dt><dd><a href="../divide/">divide</a></dd></div>
+                <div><dt><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Required by</dt><dd><a href="../divide/">divide</a>, <a href="../turbodoo/">turbodoo</a>, <a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Turbops</a></dd></div>
               </dl>
-              <ul class="pl-connect-dev">
-                <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span><span>turbodoo's main branch is built on TurboFrame v0.3.0; its release v0.1.0 is not.</span></li>
-                <li><span class="eco-swatch eco-swatch--development" aria-hidden="true"></span><span>Turbops' windows are planned on TurboFrame: its optional tui extra pins v0.2.1.</span></li>
-              </ul>
             </div>
             <div class="pl-connect-links">
               <a class="button button-primary" href="../ecosystem/?project=turboframe#map">See TurboFrame on the map</a>
@@ -415,18 +418,18 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Install</p>
             <h2 id="install-title">Start in a few minutes</h2>
-            <p>TurboFrame is installed from GitHub (it is not on PyPI). Python 3.11 or newer.</p>
+            <p>TurboFrame is installed from GitHub (it is not on PyPI). Python 3.11 or newer, on Linux or Windows.</p>
           </div>
           <div class="pl-install">
             <div class="pl-install-card" data-reveal>
               <h3>The framework</h3>
               <p>Windows, menus, dialogs, themes and tasks.</p>
-              <pre data-lang="bash">pip<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s2">&quot;turboframe @ git+https://github.com/divengine/turboframe@v0.3.0&quot;</span></pre>
+              <pre data-lang="bash">pip<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s2">&quot;turboframe @ git+https://github.com/divengine/turboframe@v0.5.3&quot;</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>With extras</h3>
-              <p>Folder watching, language servers and the web mode.</p>
-              <pre data-lang="bash">pip<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s2">&quot;turboframe[watch,lsp,web] @ git+https://github.com/divengine/turboframe@v0.3.0&quot;</span></pre>
+              <p>Folder watching, language servers, the web mode, consoles and the hosted mode.</p>
+              <pre data-lang="bash">pip<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s2">&quot;turboframe[watch,lsp,web,console,hosted] @ git+https://github.com/divengine/turboframe@v0.5.3&quot;</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>The examples</h3>

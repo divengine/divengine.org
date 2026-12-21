@@ -35,19 +35,17 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 site = here.parent.parent
 
-CHECKED = "6 December 2026"
+CHECKED = "21 December 2026"
 GH = "https://github.com/divengine"
 
-TURBODOO_MAIN = "6944bb5dbe52f01f3d510e3c219e7299f165260b"  # 5 Dec 2026
-TURBOPS_MAIN = "0e6e883aa0051a7fa9e671f55d2a99c0b7fca896"   # 3 Dec 2026
 MATRIX_MAIN = "9eb6db870d54e21be230ba0b453eb104279f1690"    # 7 Jan 2026
 
 # id: name, what it is, status (the catalog's labels), release, page or repository, x, y, note
 W, H = 150, 50
 NODES = {
-    "turbodoo": ("turbodoo", "IDE for Odoo", "active", "v0.1.0", "../turbodoo/", 110, 80,
-                 "Its release, v0.1.0, is built on Textual alone. Its main branch is built on TurboFrame "
-                 "v0.3.0, which no release of turbodoo includes yet. Some of its files are adapted from "
+    "turbodoo": ("turbodoo", "IDE for Odoo", "active", "v0.2.0", "../turbodoo/", 110, 80,
+                 "Its release, v0.2.0, is built on TurboFrame v0.5.1; its main branch moved to v0.5.3. "
+                 "Some of its files are adapted from "
                  "divide; it does not depend on divide."),
     "divide": ("divide", "IDE for generators", "active", "v0.12.0", "../divide/", 420, 80,
                "Built on TurboFrame. It renders with the Div of your project, runs Runner's Flows with "
@@ -58,8 +56,8 @@ NODES = {
                "A self-hosted platform on Drupal 11, in development. Its main branch requires no other "
                "Divengine project. How it relates to the rest will be studied in a later iteration, so "
                "the map draws no line to it yet."),
-    "turboframe": ("TurboFrame", "Terminal app framework", "active", "v0.3.0", "../turboframe/", 110, 250,
-                   "The framework divide is built on. turbodoo's main branch and Turbops' plans use it too."),
+    "turboframe": ("TurboFrame", "Terminal app framework", "active", "v0.5.3", "../turboframe/", 110, 250,
+                   "The framework divide, turbodoo and Turbops are built on."),
     "runner": ("Runner", "Flow engine", "active", "v0.3.0", "../runner/", 330, 260,
                "Runs Flows written in YAML. It requires only PHP."),
     "div": ("Div", "Template engine", "active", "v6.1.4", "../div/", 600, 260,
@@ -67,8 +65,8 @@ NODES = {
     "matrix": ("Matrix", "Spreadsheet logic", "released", "v1.3.0", "../matrix/", 530, 560,
                "Release 1.3.0 requires only PHP. Its main branch adds Functions. Its README says it works "
                "with Div, Ways, Nodes, AjaxMap and ORM, none of which it requires."),
-    "turbops": ("Turbops", "Infrastructure workspace", "early", "planning", f"{GH}/turbops", 110, 420,
-                "Planned: nothing manages a server yet. Its windows will use TurboFrame."),
+    "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.2", f"{GH}/turbops", 110, 420,
+                "Early: a list of servers, each opened in a TurboFrame console over SSH."),
     "functions": ("Functions", "Utility functions", "released", "v1.0.1", "../functions/", 820, 400,
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
     "nodes": ("Nodes", "File-based database", "released", "v2.0.0", "../nodes/", 150, 560,
@@ -134,12 +132,12 @@ EDGES = [
      "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 0),
     ("matrix", "ajaxmap", "combination", "works with AjaxMap, says its README (mind AjaxMap's security warning)",
      "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 90),
-    ("turbodoo", "turboframe", "development", "'s main branch is built on TurboFrame v0.3.0; its release v0.1.0 is not",
-     "turbodoo main (5 Dec), pyproject.toml: turboframe @ 8d0a3a4, the commit of v0.3.0",
-     f"{GH}/turbodoo/blob/{TURBODOO_MAIN}/pyproject.toml", 0),
-    ("turbops", "turboframe", "development", "'s windows are planned on TurboFrame: its optional tui extra pins v0.2.1",
-     "Turbops main (3 Dec), pyproject.toml: turboframe @ 75dbdee, the commit of v0.2.1",
-     f"{GH}/turbops/blob/{TURBOPS_MAIN}/pyproject.toml", 0),
+    ("turbodoo", "turboframe", "dependency", "is built on TurboFrame v0.5.1",
+     "turbodoo v0.2.0, pyproject.toml: turboframe @ f512d87, the commit of v0.5.1",
+     f"{GH}/turbodoo/blob/v0.2.0/pyproject.toml", 0),
+    ("turbops", "turboframe", "dependency", "is built on TurboFrame v0.5.1 and its console",
+     "Turbops v0.0.2, pyproject.toml: turboframe[console] @ f512d87, the commit of v0.5.1",
+     f"{GH}/turbops/blob/v0.0.2/pyproject.toml", 0),
     ("matrix", "functions", "development", "'s main branch requires Functions 1.x; its release 1.3.0 does not",
      "Matrix main (7 Jan), composer.json: divengine/functions ^1.0", f"{GH}/matrix/blob/{MATRIX_MAIN}/composer.json", 0),
 ]
