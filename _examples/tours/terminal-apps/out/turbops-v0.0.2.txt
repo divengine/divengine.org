@@ -1,2 +1,0 @@
-turboframe[console] @ git+https://github.com/divengine/turboframe@f512d87f57efa531f584106db060caa74f1caf6f
-asyncssh[bcrypt]>=2.24.2,<3

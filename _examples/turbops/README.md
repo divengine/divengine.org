@@ -16,14 +16,14 @@ It is a compact page: `_examples/compact.py` runs the example and builds the pag
 
 ## Make the example again
 
-Needs Python 3.11 or newer, bash, and Pygments for the build. Turbops 0.0.2 is not on
+Needs Python 3.11 or newer, bash, and Pygments for the build. Turbops 0.0.3 is not on
 PyPI: install the wheel of the release.
 
 ```bash
 cd _examples/turbops
 python3 -m venv .venv
-gh release download v0.0.2 -R divengine/turbops -p 'turbops-0.0.2-py3-none-any.whl' -D .venv
-.venv/bin/pip install .venv/turbops-0.0.2-py3-none-any.whl
+gh release download v0.0.3 -R divengine/turbops -p 'turbops-0.0.3-py3-none-any.whl' -D .venv
+.venv/bin/pip install .venv/turbops-0.0.3-py3-none-any.whl
 cd ..
 python3 compact.py run turbops
 python3 compact.py build turbops

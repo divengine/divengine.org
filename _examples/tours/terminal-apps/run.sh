@@ -29,5 +29,5 @@ for extra, ds in p.get("optional-dependencies", {}).items():
 }
 deps divide v0.12.0 > "$out/divide-v0.12.0.txt"
 deps turbodoo v0.2.0 > "$out/turbodoo-v0.2.0.txt"
-deps turbops v0.0.2 > "$out/turbops-v0.0.2.txt"
+deps turbops v0.0.3 > "$out/turbops-v0.0.3.txt"
 wc -l "$out"/*.txt "$out/hello.py" | tail -1
