@@ -1,0 +1,28 @@
+version = 1
+
+[profiles.default]
+user = "admin"
+
+[profiles.office]
+user = "ops"
+credential = "file:~/.ssh/office_ed25519"
+
+[groups.web]
+description = "Public web servers"
+
+[groups.office]
+profile = "office"
+
+[hosts.web-01]
+address = "web-01.example.com"
+groups = ["web"]
+user = "deploy"
+
+[hosts.db-01]
+address = "db-01.example.com"
+description = "PostgreSQL primary"
+
+[hosts.files-01]
+address = "files.example.net"
+port = 2222
+groups = ["office"]

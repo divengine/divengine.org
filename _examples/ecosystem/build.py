@@ -65,8 +65,8 @@ NODES = {
     "matrix": ("Matrix", "Spreadsheet logic", "released", "v1.3.0", "../matrix/", 530, 560,
                "Release 1.3.0 requires only PHP. Its main branch adds Functions. Its README says it works "
                "with Div, Ways, Nodes, AjaxMap and ORM, none of which it requires."),
-    "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.2", f"{GH}/turbops", 110, 420,
-                "Early: a list of servers, each opened in a TurboFrame console over SSH."),
+    "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.2", "../turbops/", 110, 420,
+                "Early: a list of servers, each opened in a TurboFrame console over SSH, and local consoles."),
     "functions": ("Functions", "Utility functions", "released", "v1.0.1", "../functions/", 820, 400,
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
     "nodes": ("Nodes", "File-based database", "released", "v2.0.0", "../nodes/", 150, 560,
@@ -261,7 +261,7 @@ TOURS = {
                      ("divide", "div", "runner", "dialector")),
     "terminal-apps": ("Terminal applications with TurboFrame",
                       "divide, turbodoo and Turbops, each as far along as it really is.",
-                      ("divide", "turboframe", "turbodoo")),
+                      ("divide", "turboframe", "turbodoo", "turbops")),
 }
 # Projects without lines on the map because their relations have not been studied yet: they do not
 # "work on their own", they are simply not drawn.
