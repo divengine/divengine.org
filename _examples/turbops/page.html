@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Built by _examples/compact.py from _examples/turbops/page.html: edit that file, not projects/turbops/index.html.
+     Every example and every output below comes from _examples/turbops/examples and what they printed. -->
+<html lang="en">
+  <head>
+    <!-- Google Analytics: no cookies until the visitor accepts them (consent.js asks) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem("cookie-consent") === "granted"; } catch (e) {}
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: granted ? "granted" : "denied" });
+      })();
+      gtag("js", new Date());
+      gtag("config", "G-7EDBCRWMKM");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EDBCRWMKM"></script>
+    <script defer src="/consent.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turbops: your servers in terminal windows | Divengine</title>
+    <meta
+      name="description"
+      content="Turbops is a free terminal desktop for looking after your own servers: an inventory in one file, host keys checked before anything else, SSH consoles in windows you can tile, and local consoles beside them."
+    />
+    <meta property="og:title" content="Turbops: your servers in terminal windows" />
+    <meta property="og:description" content="An inventory, checked host keys and SSH consoles in windows, in the terminal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divengine.org/projects/turbops/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../../">
+          <img
+            class="brand-mark"
+            src="https://avatars.githubusercontent.com/u/16949635?s=200&v=4"
+            alt=""
+            width="42"
+            height="42"
+          />
+          <div>
+            <p class="brand-title">Divengine</p>
+            <p class="brand-subtitle">Software Solutions</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#tour">Tour</a>
+          <a href="#examples">Examples</a>
+          <a href="#install">Install</a>
+          <a href="#connect">Connections</a>
+          <a href="../">All projects</a>
+        </nav>
+        <a class="button button-ghost" href="https://github.com/divengine/turbops" target="_blank" rel="noopener">GitHub</a>
+      </header>
+
+      <main id="main">
+        <section class="pl-hero pl-hero--short" aria-labelledby="title">
+          <div data-reveal>
+            <p class="eyebrow">Turbops {{version}} &middot; Infrastructure workspace</p>
+            <h1 id="title">Your servers, <span class="hero-mark">in terminal windows</span></h1>
+            <p class="lead">
+              Turbops is a terminal desktop for looking after your own servers,
+              in the spirit of the Borland IDEs: your servers in one small file,
+              their host keys checked before anything else, and each one opened
+              in an SSH console, in windows you can tile and move between, next
+              to shells on your own machine. It is early: it connects and opens
+              consoles today; machines, files, services and logs are planned.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/divengine/turbops/releases/tag/v{{version}}" target="_blank" rel="noopener">Download {{version}}</a>
+              <a class="button button-outline" href="https://github.com/divengine/turbops/wiki" target="_blank" rel="noopener">Manual</a>
+              <a class="button button-ghost" href="https://github.com/divengine/turbops" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux and Windows &middot; SSH with AsyncSSH &middot; built on TurboFrame</p>
+          </div>
+          <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: your servers are listed in hosts.toml, with no secrets; a server's host key is checked before the login; each server opens in a console window, next to the others">
+            <li style="--n: 0"><small>hosts.toml</small><b>your servers, no secrets</b></li>
+            <li style="--n: 1"><small>host key</small><b>checked before the login</b></li>
+            <li style="--n: 2"><small>consoles</small><b>in windows, side by side</b></li>
+          </ol>
+        </section>
+
+        <section class="pl-section" id="tour" aria-labelledby="tour-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Tour</p>
+            <h2 id="tour-title">What {{version}} brings</h2>
+            <p>Screenshots from Turbops' manual, made with the program against demo SSH servers: the names, addresses and keys are invented.</p>
+          </div>
+          <div class="pl-gallery">
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbops/menu.png" alt="Turbops: the server list in a cyan window and the Servers menu open, with Connect, Local console, Add, Edit, Remove, Check host key, List, Reload and Exit" width="1482" height="929" loading="lazy" />
+              <figcaption><strong>Your servers, one list</strong>From one TOML file, edited in a dialog or by hand: groups, profiles and key files, and no secret in it.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbops/host-key.png" alt="The Unknown server key dialog: the server's ed25519 fingerprint, how to compare it, and a field where yes must be typed" width="1482" height="929" loading="lazy" />
+              <figcaption><strong>Host keys first</strong>A new key is trusted only when you type yes, and the trust is recorded first. A changed or revoked key stops the connection.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbops/console.png" alt="A console on web-01 beside the server list: the last lines of a web server's access log" width="1482" height="929" loading="lazy" />
+              <figcaption><strong>SSH consoles in windows</strong>A real terminal per server, with history, selection and copy, and a size the server follows.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbops/consoles-tiled.png" alt="Four windows tiled: the server list, htop on web-01, a shell on db-01 and Midnight Commander on web-02" width="1970" height="1173" loading="lazy" />
+              <figcaption><strong>Several at once</strong>On the same server or others, tiled with one command, each in its own window.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbops/mc.png" alt="Midnight Commander running on a server inside a Turbops console" width="1482" height="929" loading="lazy" />
+              <figcaption><strong>Full-screen programs</strong>Monitors, file managers, editors and other terminal desktops run in a console as in any terminal.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="pl-section" id="examples" aria-labelledby="examples-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Examples</p>
+            <h2 id="examples-title">One file, one check</h2>
+            <p>An inventory Turbops {{version}} reads, and its self-check. The output is what it printed.</p>
+          </div>
+          <div class="pl-mechs">
+            <div class="pl-mech" data-reveal>
+              <h3>Servers in one file</h3>
+              <p>A host takes its user, port and key from its own settings, then its profile (its own, its groups', or <span class="pl-kbd">default</span>). Here web-01 logs in as deploy with the SSH agent, db-01 as admin, and files-01 as ops with a key file, on port 2222.</p>
+              <figure class="pl-code"><figcaption>hosts.toml</figcaption><pre>{{file:hosts.toml}}</pre></figure>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>An installation that says it works</h3>
+              <p>The desktop, SSH and the console are loaded and the terminal emulator runs once, without a window, a folder or a network.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/check.sh</figcaption><pre data-lang="bash">{{file:examples/check.sh}}</pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>{{out:check}}</pre></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- connect: written by _examples/ecosystem/build.py from its tables, edit them there -->
+        <section class="pl-section" id="connect" aria-labelledby="connect-title">
+          <div class="pl-connect" data-reveal>
+            <div class="pl-connect-text">
+              <p class="eyebrow">In the ecosystem</p>
+              <h2 id="connect-title">How Turbops connects</h2>
+              <dl class="pl-connect-list">
+                <div><dt><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Requires</dt><dd><a href="../turboframe/">TurboFrame</a></dd></div>
+              </dl>
+            </div>
+            <div class="pl-connect-links">
+              <a class="button button-primary" href="../ecosystem/?project=turbops#map">See Turbops on the map</a>
+              <a class="pl-cat-item pl-cat-item--page" href="../ecosystem/terminal-apps/">
+                <span class="pl-cat-kind">Guided tour</span>
+                <strong>Terminal applications with TurboFrame</strong>
+                <span>divide, turbodoo and Turbops, each as far along as it really is.</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- /connect -->
+
+        <section class="pl-section" id="install" aria-labelledby="install-title">
+          <div class="pl-stage-head" data-reveal>
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Ready to run</h2>
+          </div>
+          <div class="pl-install">
+            <div class="pl-install-card" data-reveal>
+              <h3>Executables</h3>
+              <p>One file for Linux (x86_64, glibc 2.35 or later) and one for Windows (x86_64), with the license texts of everything inside, on the <a href="https://github.com/divengine/turbops/releases/tag/v{{version}}" target="_blank" rel="noopener">release page</a>. Check a download against <span class="pl-kbd">SHA256SUMS</span>.</p>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>As a Python tool</h3>
+              <p>Python 3.11 or newer. Turbops is not on PyPI: install the wheel of the release.</p>
+              <pre data-lang="bash">pipx install https://github.com/divengine/turbops/releases/download/v{{version}}/turbops-{{version}}-py3-none-any.whl</pre>
+            </div>
+            <div class="pl-install-card" data-reveal>
+              <h3>Start</h3>
+              <p>Check the installation, then open the desktop:</p>
+              <pre data-lang="bash">turbops --check
+turbops</pre>
+            </div>
+          </div>
+          <p class="pl-install-note" data-reveal>
+            Logins use the SSH agent or a key file; passwords, the system keyring,
+            jump hosts and <span class="pl-kbd">~/.ssh/config</span> are not supported yet.
+            Turbops reads <span class="pl-kbd">~/.ssh/known_hosts</span> and never writes it.
+            The inventory and the commands to run the example again with
+            Turbops {{version}} are in
+            <a href="https://github.com/divengine/divengine.org/tree/master/_examples/turbops" target="_blank" rel="noopener">the site's repository</a>.
+          </p>
+          <div class="pl-links" data-reveal>
+            <a class="button button-primary" href="https://github.com/divengine/turbops/wiki" target="_blank" rel="noopener">Manual</a>
+            <a class="button button-outline" href="https://github.com/divengine/turbops/releases" target="_blank" rel="noopener">Releases</a>
+            <a class="button button-ghost" href="https://github.com/divengine/turbops" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Turbops is part of the <a href="../../">Divengine open source ecosystem</a>.</p>
+        <div class="footer-links">
+          <a href="#main">Back to top</a>
+          <a href="../">All projects</a>
+          <a href="https://github.com/divengine/turbops" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </footer>
+    </div>
+    <script src="../../script.js"></script>
+  </body>
+</html>
