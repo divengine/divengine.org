@@ -178,7 +178,7 @@
   <div class="st-wrap st-split">
     <div data-reveal>
       <h3>BPMN</h3>
-      <p>A BPMN 2.0 modeler (bpmn-js) runs inside Studio, with the engine bundled, not loaded from a CDN. Elements link to the actors, rules and use cases they represent, and those records list the diagrams that reference them.</p>
+      <p>A BPMN 2.0 modeler (bpmn-js) runs inside Studio, served by your own site, not loaded from a CDN. Elements link to the actors, rules and use cases they represent, and those records list the diagrams that reference them.</p>
       <ul class="st-ticks">
         <li>Safe SVG previews with clickable links</li>
         <li>Embed any diagram in an article or a description</li>
@@ -193,6 +193,10 @@
       <p>Write PlantUML in a split editor and see the diagram live: use cases, classes, sequences, states, components. The engine runs in the browser, external includes are rejected, and bound elements link to real records.</p>
     </div>
     <figure class="st-frame" data-reveal><img src="/projects/studio/img/screens/uml.jpg" width="1440" height="900" alt="A UML use case diagram written in PlantUML in a split editor" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div class="st-wrap">
+    <p data-reveal>Studio does not include the two engines, PlantUML and bpmn-js, because whether their licenses can be distributed together with Studio's GPL has not been settled. One command installs the versions Studio pins, under their own licenses, and refuses any file whose checksum does not match. Without them, existing diagrams still show their saved previews, and everything else in Studio works. <a href="https://github.com/divengine/studio/blob/main/docs/engines.md">How the engines are installed and licensed</a>.</p>
   </div>
 </section>
 
