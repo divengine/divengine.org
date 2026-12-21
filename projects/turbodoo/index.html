@@ -22,10 +22,10 @@
     <title>turbodoo: an IDE for Odoo, in the terminal | Divengine</title>
     <meta
       name="description"
-      content="turbodoo is a free IDE for Odoo addons that runs in the terminal: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, module generation with a preview, and git."
+      content="turbodoo is a free IDE for Odoo addons that runs in the terminal or a browser: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, Odoo's own shell, module generation with a preview, and git."
     />
     <meta property="og:title" content="turbodoo: an IDE for Odoo, in the terminal" />
-    <meta property="og:description" content="Addons, models, Python intelligence, debugging and git for Odoo, in the terminal." />
+    <meta property="og:description" content="Addons, models, Python intelligence, debugging, the Odoo shell and git for Odoo, in the terminal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://divengine.org/projects/turbodoo/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,22 +68,24 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">turbodoo 0.1.0 &middot; IDE for Odoo</p>
+            <p class="eyebrow">turbodoo 0.3.0 &middot; IDE for Odoo</p>
             <h1 id="title">An IDE for Odoo, <span class="hero-mark">in your terminal</span></h1>
             <p class="lead">
               turbodoo is a keyboard-first workbench for Odoo addons, in the
               spirit of the Borland IDEs: an Explorer that unfolds addons into
               models, fields and methods; Python intelligence that knows Odoo; a
-              debugger for scripts and a local Odoo server; new modules and
-              fields generated after a preview; and git. It also reads a code
-              base from the command line, without running it.
+              debugger for scripts and a local Odoo server; Odoo's own shell in a
+              window, on a database you name or on an instance; new modules,
+              fields, controllers and OWL components generated after a preview;
+              and git. The same desktop runs in a browser on your machine, and it
+              reads a code base from the command line, without running it.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/divengine/turbodoo/releases/tag/v0.1.0" target="_blank" rel="noopener">Download 0.1.0</a>
+              <a class="button button-primary" href="https://github.com/divengine/turbodoo/releases/tag/v0.3.0" target="_blank" rel="noopener">Download 0.3.0</a>
               <a class="button button-outline" href="https://github.com/divengine/turbodoo/wiki" target="_blank" rel="noopener">Manual</a>
               <a class="button button-ghost" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux, macOS and Windows &middot; Odoo 19 and 20 &middot; built on Textual</p>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; Linux and Windows &middot; Odoo 19 and 20 &middot; built on TurboFrame</p>
           </div>
           <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: turbodoo addons reads every manifest without running anything; turbodoo models shows fields, extensions and relations; turbodoo alone opens the IDE in the terminal">
             <li style="--n: 0"><small>turbodoo addons</small><b>every manifest, nothing run</b></li>
@@ -95,8 +97,8 @@
         <section class="pl-section" id="tour" aria-labelledby="tour-title">
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Tour</p>
-            <h2 id="tour-title">What 0.1.0 brings</h2>
-            <p>Screenshots from turbodoo's own documentation for this release.</p>
+            <h2 id="tour-title">What 0.3.0 brings</h2>
+            <p>Screenshots from turbodoo's manual, taken from the real application on synthetic addons.</p>
           </div>
           <div class="pl-gallery">
             <figure class="pl-gallery-item" data-reveal>
@@ -104,19 +106,27 @@
               <figcaption><strong>A desktop for addons</strong>The Explorer, editors, the Outline of a model and Find in files, in overlapping windows.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
-              <img src="../../images/turbodoo/lsp-completion.png" alt="Completion of Odoo field types in a model, with the documentation of the selected one" width="1600" height="900" loading="lazy" />
+              <img src="../../images/turbodoo/lsp-completion.png" alt="Completion of Odoo field types in a model, with the documentation of the selected one" width="1604" height="978" loading="lazy" />
               <figcaption><strong>Python that knows Odoo</strong>Completion, signatures, F12 into Odoo's source, references and diagnostics, through basedpyright.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
-              <img src="../../images/turbodoo/debug-odoo.png" alt="The debugger stopped at a breakpoint in an Odoo controller, with the call stack, the variables and the server log" width="1600" height="900" loading="lazy" />
+              <img src="../../images/turbodoo/debug-odoo.png" alt="The debugger stopped at a breakpoint in an Odoo controller, with the call stack, the variables and the server log" width="1604" height="978" loading="lazy" />
               <figcaption><strong>A debugger</strong>Breakpoints, steps, the call stack and variables, for a script or a local Odoo server.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
-              <img src="../../images/turbodoo/new-module-preview.png" alt="The New Odoo module dialog previewing the six files it will write, with the views file open" width="1600" height="900" loading="lazy" />
+              <img src="../../images/turbodoo/odoo-shell.png" alt="An Odoo shell window on a library database: a book created, its computed summary, and the count of books" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>The Odoo shell</strong>Odoo's own <span class="pl-kbd">odoo-bin shell</span> beside the code, on a database you name or on an instance through docker or ssh, after a confirmation.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/odoo-models-live.png" alt="The models of the open addons compared with a running instance: what only the source has and what only the instance has" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>Models, source and instance</strong>Fields, extensions and relations across the addons, alone or compared with a running Odoo, read-only.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/new-module-preview.png" alt="The New Odoo module dialog previewing the files it will write" width="1726" height="1124" loading="lazy" />
               <figcaption><strong>New modules, previewed</strong>Every file is shown before it is written; changes to a module come as a diff first.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
-              <img src="../../images/turbodoo/git-changes.png" alt="The Git changes window: staged, changed and untracked files, and a side by side diff" width="1600" height="880" loading="lazy" />
+              <img src="../../images/turbodoo/git-changes.png" alt="The Git changes window: staged, changed and untracked files, and a side by side diff" width="1604" height="978" loading="lazy" />
               <figcaption><strong>Git</strong>Changes, diffs, commits and history.</figcaption>
             </figure>
           </div>
@@ -126,7 +136,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">Read a code base, run nothing</h2>
-            <p>Two small addons, read by turbodoo 0.1.0 from the command line. The output is what it printed.</p>
+            <p>Two small addons, read by turbodoo 0.3.0 from the command line. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -259,12 +269,12 @@ relations:
           <div class="pl-install">
             <div class="pl-install-card" data-reveal>
               <h3>Packages and binaries</h3>
-              <p>Linux (.deb, .rpm, .apk, Arch, AppImage), macOS (Apple silicon or Intel) and Windows (.msi or .zip), with the debugger inside, on the <a href="https://github.com/divengine/turbodoo/releases/tag/v0.1.0" target="_blank" rel="noopener">release page</a>. They are not signed yet.</p>
+              <p>Linux (.deb, .rpm, .apk, Arch, AppImage) and Windows (.msi or .zip), with the debugger, the web mode and the Odoo shell inside, on the <a href="https://github.com/divengine/turbodoo/releases/tag/v0.3.0" target="_blank" rel="noopener">release page</a>. They are not signed yet.</p>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>As a Python tool</h3>
               <p>Python 3.11 or newer; the <span class="pl-kbd">python</span> extra brings basedpyright and debugpy.</p>
-              <pre data-lang="bash">uv<span class="tk-w"> </span>tool<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s1">&#39;turbodoo[python] @ git+https://github.com/divengine/turbodoo@v0.1.0&#39;</span></pre>
+              <pre data-lang="bash">uv<span class="tk-w"> </span>tool<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s1">&#39;turbodoo[python] @ git+https://github.com/divengine/turbodoo@v0.3.0&#39;</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>Start</h3>
@@ -275,7 +285,7 @@ relations:
           <p class="pl-install-note" data-reveal>
             Python completion and navigation need basedpyright where turbodoo
             finds it. The sample addons and the commands to run the examples again
-            with turbodoo 0.1.0 are in
+            with turbodoo 0.3.0 are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/turbodoo" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>

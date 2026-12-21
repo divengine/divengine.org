@@ -43,8 +43,8 @@ MATRIX_MAIN = "9eb6db870d54e21be230ba0b453eb104279f1690"    # 7 Jan 2026
 # id: name, what it is, status (the catalog's labels), release, page or repository, x, y, note
 W, H = 150, 50
 NODES = {
-    "turbodoo": ("turbodoo", "IDE for Odoo", "active", "v0.2.0", "../turbodoo/", 110, 80,
-                 "Its release, v0.2.0, is built on TurboFrame v0.5.1; its main branch moved to v0.5.3. "
+    "turbodoo": ("turbodoo", "IDE for Odoo", "active", "v0.3.0", "../turbodoo/", 110, 80,
+                 "Its release, v0.3.0, is built on TurboFrame v0.5.3, whose console runs its Odoo shell. "
                  "Some of its files are adapted from "
                  "divide; it does not depend on divide."),
     "divide": ("divide", "IDE for generators", "active", "v0.12.0", "../divide/", 420, 80,
@@ -132,9 +132,9 @@ EDGES = [
      "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 0),
     ("matrix", "ajaxmap", "combination", "works with AjaxMap, says its README (mind AjaxMap's security warning)",
      "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 90),
-    ("turbodoo", "turboframe", "dependency", "is built on TurboFrame v0.5.1",
-     "turbodoo v0.2.0, pyproject.toml: turboframe @ f512d87, the commit of v0.5.1",
-     f"{GH}/turbodoo/blob/v0.2.0/pyproject.toml", 0),
+    ("turbodoo", "turboframe", "dependency", "is built on TurboFrame v0.5.3 and its console",
+     "turbodoo v0.3.0, pyproject.toml: turboframe[lsp,web,console] @ d05cba1, the commit of v0.5.3",
+     f"{GH}/turbodoo/blob/v0.3.0/pyproject.toml", 0),
     ("turbops", "turboframe", "dependency", "is built on TurboFrame v0.5.3 and its console",
      "Turbops v0.0.3, pyproject.toml: turboframe[console] @ d05cba1, the commit of v0.5.3",
      f"{GH}/turbops/blob/v0.0.3/pyproject.toml", 0),
