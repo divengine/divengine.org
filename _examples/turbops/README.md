@@ -3,7 +3,9 @@
 The example and its output on https://divengine.org/projects/turbops/ come from this folder.
 It is a compact page: `_examples/compact.py` runs the example and builds the page.
 
-- `requirements.txt` pins the Turbops version, installed in `.venv/` (ignored by git).
+- `requirements.txt` pins the Turbops version: the wheel of its release, by URL and SHA-256,
+  installed in `.venv/` (ignored by git). Turbops is not on PyPI, and the name `turbops` there
+  belongs to another project, so the line never names a PyPI version.
 - `hosts.toml` is an inventory Turbops reads: two profiles, two groups and three servers,
   with invented names and no secret. The page shows it as it is.
 - `examples/check.sh` runs `turbops --version` and `turbops --check`. Nothing connects,
@@ -16,14 +18,13 @@ It is a compact page: `_examples/compact.py` runs the example and builds the pag
 
 ## Make the example again
 
-Needs Python 3.11 or newer, bash, and Pygments for the build. Turbops 0.0.3 is not on
-PyPI: install the wheel of the release.
+Needs Python 3.11 or newer, bash, and Pygments for the build. pip downloads the wheel of
+the release and checks its SHA-256.
 
 ```bash
 cd _examples/turbops
 python3 -m venv .venv
-gh release download v0.0.3 -R divengine/turbops -p 'turbops-0.0.3-py3-none-any.whl' -D .venv
-.venv/bin/pip install .venv/turbops-0.0.3-py3-none-any.whl
+.venv/bin/pip install -r requirements.txt
 cd ..
 python3 compact.py run turbops
 python3 compact.py build turbops

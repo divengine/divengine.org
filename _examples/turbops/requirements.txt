@@ -1,1 +1,1 @@
-turbops==0.0.3
+turbops @ https://github.com/divengine/turbops/releases/download/v0.0.3/turbops-0.0.3-py3-none-any.whl#sha256=6b6777e5fda6b9155f819e96dab0542c86e13afd8fa113686843142a9319c390
