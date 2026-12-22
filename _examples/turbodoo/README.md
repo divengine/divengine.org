@@ -10,7 +10,7 @@ It is a compact page: `_examples/compact.py` runs the examples and builds the pa
   source and the manifests; nothing is run, and no Odoo is needed.
 - `out/` holds what each script printed, and the version that ran.
 - `page.html` is the page, with markers that `compact.py` fills. The screenshots in
-  `images/turbodoo/` come from the turbodoo wiki's `images/` (commit 850ecc6, for v0.3.0),
+  `images/turbodoo/` come from the turbodoo wiki's `images/` (commit 41b58b2, for v0.3.1),
   made by turbodoo's `tools/wiki_shots.py` from synthetic addons; `desktop.png` is still
   the one of v0.1.0's `docs/images/`, which the home page also uses, cropped.
 
@@ -22,8 +22,8 @@ install the wheel of the release.
 ```bash
 cd _examples/turbodoo
 python3 -m venv .venv
-gh release download v0.3.0 -R divengine/turbodoo -p 'turbodoo-0.3.0-py3-none-any.whl' -D .venv
-.venv/bin/pip install .venv/turbodoo-0.3.0-py3-none-any.whl
+gh release download v0.3.1 -R divengine/turbodoo -p 'turbodoo-0.3.1-py3-none-any.whl' -D .venv
+.venv/bin/pip install .venv/turbodoo-0.3.1-py3-none-any.whl
 cd ..
 python3 compact.py run turbodoo
 python3 compact.py build turbodoo
