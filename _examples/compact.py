@@ -7,7 +7,8 @@ _examples/<name>/ holds:
   examples/*.php  one script per example, each loading vendor/autoload.php
                   (a file they share, such as orm/connect.php, sits next to examples/)
   page.html       the page, with the markers below
-A Python tool has requirements.txt instead (one line: package==version), installed in
+A Python tool has requirements.txt instead (one line: package==version, or package @ the
+URL of a release's wheel, for a tool that is not on PyPI), installed in
 .venv/ (python3 -m venv .venv; .venv/bin/pip install -r requirements.txt), and its
 examples are examples/*.sh, run by bash with .venv/bin first on the PATH.
 
@@ -44,9 +45,20 @@ def python_tool(folder: Path) -> bool:
     return (folder / "requirements.txt").exists()
 
 
+def requirement(folder: Path) -> tuple[str, str]:
+    """The package and version of requirements.txt: package==version, or package @ URL, the
+    version then read from the wheel's file name (package-version-...whl, a #sha256= after it)."""
+    line = (folder / "requirements.txt").read_text().strip()
+    if " @ " in line:
+        dist, url = line.split(" @ ")
+        return dist, url.split("#")[0].rsplit("/", 1)[1].split("-")[1]
+    dist, version = line.split("==")
+    return dist, version
+
+
 def pinned(folder: Path, name: str) -> str:
     if python_tool(folder):
-        return (folder / "requirements.txt").read_text().strip().split("==")[1]
+        return requirement(folder)[1]
     return json.loads((folder / "composer.json").read_text())["require"][package(folder, name)]
 
 
@@ -65,7 +77,7 @@ def package(folder: Path, name: str) -> str:
 
 def installed(folder: Path, name: str) -> str:
     if python_tool(folder):
-        dist = (folder / "requirements.txt").read_text().strip().split("==")[0].replace("-", "_")
+        dist = requirement(folder)[0].replace("-", "_")
         found = sorted((folder / ".venv").glob(f"lib/python*/site-packages/{dist}-*.dist-info"))
         return found[0].name[len(dist) + 1:-len(".dist-info")] if found else "nothing"
     data = json.loads((folder / "vendor" / "composer" / "installed.json").read_text())
