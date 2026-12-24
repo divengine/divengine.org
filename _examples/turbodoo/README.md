@@ -22,8 +22,8 @@ install the wheel of the release.
 ```bash
 cd _examples/turbodoo
 python3 -m venv .venv
-gh release download v0.3.2 -R divengine/turbodoo -p 'turbodoo-0.3.2-py3-none-any.whl' -D .venv
-.venv/bin/pip install .venv/turbodoo-0.3.2-py3-none-any.whl
+gh release download v0.4.0 -R divengine/turbodoo -p 'turbodoo-0.4.0-py3-none-any.whl' -D .venv
+.venv/bin/pip install .venv/turbodoo-0.4.0-py3-none-any.whl
 cd ..
 python3 compact.py run turbodoo
 python3 compact.py build turbodoo

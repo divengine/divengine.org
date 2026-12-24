@@ -1,0 +1,5 @@
+textual[syntax]>=8.2,<9
+textual-vision==0.0.1
+pygls>=2.1,<3
+turboframe[lsp,web,console] @ git+https://github.com/divengine/turboframe@1757c0159c6849edb04da1849cc9de8596f2e881
+tzdata>=2024.1; sys_platform == 'win32'

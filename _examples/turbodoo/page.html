@@ -22,10 +22,10 @@
     <title>turbodoo: an IDE for Odoo, in the terminal | Divengine</title>
     <meta
       name="description"
-      content="turbodoo is a free IDE for Odoo addons that runs in the terminal or a browser: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, Odoo's own shell, module generation with a preview, and git."
+      content="turbodoo is a free IDE for Odoo addons that runs in the terminal or a browser: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, Odoo's own shell, OQL queries on an instance, module generation with a preview, and git."
     />
     <meta property="og:title" content="turbodoo: an IDE for Odoo, in the terminal" />
-    <meta property="og:description" content="Addons, models, Python intelligence, debugging, the Odoo shell and git for Odoo, in the terminal." />
+    <meta property="og:description" content="Addons, models, Python intelligence, debugging, the Odoo shell, OQL and git for Odoo, in the terminal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://divengine.org/projects/turbodoo/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -76,7 +76,9 @@
               models, fields and methods; Python intelligence that knows Odoo; a
               debugger for scripts and a local Odoo server; Odoo's own shell in a
               window, on a database you name or on an instance, with its models
-              and fields a keystroke away; new modules,
+              and fields a keystroke away; OQL, questions close to SQL asked of
+              an instance through its JSON-2 API, with changes previewed and
+              confirmed one by one; new modules,
               fields, controllers and OWL components generated after a preview;
               and git. The same desktop runs in a browser on your machine, and it
               reads a code base from the command line, without running it.
@@ -125,6 +127,14 @@
             <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turbodoo/odoo-models-live.png" alt="The models of the open addons compared with a running instance: what only the source has and what only the instance has" width="1604" height="978" loading="lazy" />
               <figcaption><strong>Models, source and instance</strong>Fields, extensions and relations across the addons, alone or compared with a running Odoo, read-only.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/oql-console.png" alt="The OQL console: a SELECT on res.partner and its results in a table, with the rows, the time and the instance, route, database and user" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>OQL on an instance</strong><span class="pl-kbd">SELECT name, country_id FROM res.partner</span>: Odoo's ORM calls through the JSON-2 API, under the API user's rights, in <span class="pl-kbd">.oql</span> files with completion or in a console whose table pages, sorts and filters.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/oql-confirm.png" alt="The confirmation of an UPDATE: the target, the statement, the domain and each record's old and new value, with Cancel as the default" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>Changes, confirmed one by one</strong>UPDATE, INSERT and DELETE only on routes you allowed, each previewed record by record with Cancel as the default, journaled, with an Undo written for you to read.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turbodoo/new-module-preview.png" alt="The New Odoo module dialog previewing the files it will write" width="1726" height="1124" loading="lazy" />
