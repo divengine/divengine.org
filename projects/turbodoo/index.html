@@ -22,10 +22,10 @@
     <title>turbodoo: an IDE for Odoo, in the terminal | Divengine</title>
     <meta
       name="description"
-      content="turbodoo is a free IDE for Odoo addons that runs in the terminal or a browser: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, Odoo's own shell, module generation with a preview, and git."
+      content="turbodoo is a free IDE for Odoo addons that runs in the terminal or a browser: an explorer of addons, models and fields, Python intelligence that knows Odoo, a debugger, Odoo's own shell, OQL queries on an instance, module generation with a preview, and git."
     />
     <meta property="og:title" content="turbodoo: an IDE for Odoo, in the terminal" />
-    <meta property="og:description" content="Addons, models, Python intelligence, debugging, the Odoo shell and git for Odoo, in the terminal." />
+    <meta property="og:description" content="Addons, models, Python intelligence, debugging, the Odoo shell, OQL and git for Odoo, in the terminal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://divengine.org/projects/turbodoo/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +68,7 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">turbodoo 0.3.2 &middot; IDE for Odoo</p>
+            <p class="eyebrow">turbodoo 0.4.0 &middot; IDE for Odoo</p>
             <h1 id="title">An IDE for Odoo, <span class="hero-mark">in your terminal</span></h1>
             <p class="lead">
               turbodoo is a keyboard-first workbench for Odoo addons, in the
@@ -76,13 +76,15 @@
               models, fields and methods; Python intelligence that knows Odoo; a
               debugger for scripts and a local Odoo server; Odoo's own shell in a
               window, on a database you name or on an instance, with its models
-              and fields a keystroke away; new modules,
+              and fields a keystroke away; OQL, questions close to SQL asked of
+              an instance through its JSON-2 API, with changes previewed and
+              confirmed one by one; new modules,
               fields, controllers and OWL components generated after a preview;
               and git. The same desktop runs in a browser on your machine, and it
               reads a code base from the command line, without running it.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/divengine/turbodoo/releases/tag/v0.3.2" target="_blank" rel="noopener">Download 0.3.2</a>
+              <a class="button button-primary" href="https://github.com/divengine/turbodoo/releases/tag/v0.4.0" target="_blank" rel="noopener">Download 0.4.0</a>
               <a class="button button-outline" href="https://github.com/divengine/turbodoo/wiki" target="_blank" rel="noopener">Manual</a>
               <a class="button button-ghost" href="https://github.com/divengine/turbodoo" target="_blank" rel="noopener">GitHub</a>
             </div>
@@ -98,7 +100,7 @@
         <section class="pl-section" id="tour" aria-labelledby="tour-title">
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Tour</p>
-            <h2 id="tour-title">What 0.3.2 brings</h2>
+            <h2 id="tour-title">What 0.4.0 brings</h2>
             <p>Screenshots from turbodoo's manual, taken from the real application on synthetic addons.</p>
           </div>
           <div class="pl-gallery">
@@ -127,6 +129,14 @@
               <figcaption><strong>Models, source and instance</strong>Fields, extensions and relations across the addons, alone or compared with a running Odoo, read-only.</figcaption>
             </figure>
             <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/oql-console.png" alt="The OQL console: a SELECT on res.partner and its results in a table, with the rows, the time and the instance, route, database and user" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>OQL on an instance</strong><span class="pl-kbd">SELECT name, country_id FROM res.partner</span>: Odoo's ORM calls through the JSON-2 API, under the API user's rights, in <span class="pl-kbd">.oql</span> files with completion or in a console whose table pages, sorts and filters.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
+              <img src="../../images/turbodoo/oql-confirm.png" alt="The confirmation of an UPDATE: the target, the statement, the domain and each record's old and new value, with Cancel as the default" width="1604" height="978" loading="lazy" />
+              <figcaption><strong>Changes, confirmed one by one</strong>UPDATE, INSERT and DELETE only on routes you allowed, each previewed record by record with Cancel as the default, journaled, with an Undo written for you to read.</figcaption>
+            </figure>
+            <figure class="pl-gallery-item" data-reveal>
               <img src="../../images/turbodoo/new-module-preview.png" alt="The New Odoo module dialog previewing the files it will write" width="1726" height="1124" loading="lazy" />
               <figcaption><strong>New modules, previewed</strong>Every file is shown before it is written; changes to a module come as a diff first.</figcaption>
             </figure>
@@ -141,7 +151,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">Read a code base, run nothing</h2>
-            <p>Two small addons, read by turbodoo 0.3.2 from the command line. The output is what it printed.</p>
+            <p>Two small addons, read by turbodoo 0.4.0 from the command line. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -274,12 +284,12 @@ relations:
           <div class="pl-install">
             <div class="pl-install-card" data-reveal>
               <h3>Packages and binaries</h3>
-              <p>Linux (.deb, .rpm, .apk, Arch, AppImage) and Windows (.msi or .zip), with the debugger, the web mode and the Odoo shell inside, on the <a href="https://github.com/divengine/turbodoo/releases/tag/v0.3.2" target="_blank" rel="noopener">release page</a>. They are not signed yet.</p>
+              <p>Linux (.deb, .rpm, .apk, Arch, AppImage) and Windows (.msi or .zip), with the debugger, the web mode and the Odoo shell inside, on the <a href="https://github.com/divengine/turbodoo/releases/tag/v0.4.0" target="_blank" rel="noopener">release page</a>. They are not signed yet.</p>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>As a Python tool</h3>
               <p>Python 3.11 or newer; the <span class="pl-kbd">python</span> extra brings basedpyright and debugpy.</p>
-              <pre data-lang="bash">uv<span class="tk-w"> </span>tool<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s1">&#39;turbodoo[python] @ git+https://github.com/divengine/turbodoo@v0.3.2&#39;</span></pre>
+              <pre data-lang="bash">uv<span class="tk-w"> </span>tool<span class="tk-w"> </span>install<span class="tk-w"> </span><span class="tk-s1">&#39;turbodoo[python] @ git+https://github.com/divengine/turbodoo@v0.4.0&#39;</span></pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>Start</h3>
@@ -290,7 +300,7 @@ relations:
           <p class="pl-install-note" data-reveal>
             Python completion and navigation need basedpyright where turbodoo
             finds it. The sample addons and the commands to run the examples again
-            with turbodoo 0.3.2 are in
+            with turbodoo 0.4.0 are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/turbodoo" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>
