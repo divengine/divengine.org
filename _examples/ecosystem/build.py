@@ -65,8 +65,9 @@ NODES = {
     "matrix": ("Matrix", "Spreadsheet logic", "released", "v1.3.0", "../matrix/", 530, 560,
                "Release 1.3.0 requires only PHP. Its main branch adds Functions. Its README says it works "
                "with Div, Ways, Nodes, AjaxMap and ORM, none of which it requires."),
-    "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.6", "../turbops/", 110, 420,
-                "Early: a list of servers, each opened in a TurboFrame console over SSH, and local consoles."),
+    "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.7", "../turbops/", 110, 420,
+                "Early: a list of servers, each opened in a TurboFrame console over SSH, local consoles, and a "
+                "health panel."),
     "functions": ("Functions", "Utility functions", "released", "v1.0.1", "../functions/", 820, 400,
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
     "nodes": ("Nodes", "File-based database", "released", "v2.0.0", "../nodes/", 150, 560,
@@ -136,8 +137,8 @@ EDGES = [
      "turbodoo v0.4.0, pyproject.toml: turboframe[lsp,web,console] @ 1757c01, the commit of v0.7.0",
      f"{GH}/turbodoo/blob/v0.4.0/pyproject.toml", 0),
     ("turbops", "turboframe", "dependency", "is built on TurboFrame v0.7.0 and its console",
-     "Turbops v0.0.6, pyproject.toml: turboframe[console] @ 1757c01, the commit of v0.7.0",
-     f"{GH}/turbops/blob/v0.0.6/pyproject.toml", 0),
+     "Turbops v0.0.7, pyproject.toml: turboframe[console] @ 1757c01, the commit of v0.7.0",
+     f"{GH}/turbops/blob/v0.0.7/pyproject.toml", 0),
     ("matrix", "functions", "development", "'s main branch requires Functions 1.x; its release 1.3.0 does not",
      "Matrix main (7 Jan), composer.json: divengine/functions ^1.0", f"{GH}/matrix/blob/{MATRIX_MAIN}/composer.json", 0),
 ]

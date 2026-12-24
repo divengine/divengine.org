@@ -17,6 +17,7 @@ profile = "office"
 address = "web-01.example.com"
 groups = ["web"]
 user = "deploy"
+tls = [443]
 
 [hosts.db-01]
 address = "db-01.example.com"
