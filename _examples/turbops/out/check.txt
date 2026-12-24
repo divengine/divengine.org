@@ -1,2 +1,2 @@
-turbops 0.0.5
-turbops 0.0.5: ok (Python 3.14.4, Linux; TurboFrame 0.6.1, AsyncSSH 2.25.0)
+turbops 0.0.6
+turbops 0.0.6: ok (Python 3.14.4, Linux; TurboFrame 0.7.0, AsyncSSH 2.25.0)

@@ -22,6 +22,11 @@ user = "deploy"
 address = "db-01.example.com"
 description = "PostgreSQL primary"
 
+[[hosts.db-01.tunnels]]
+name = "postgres"
+listen = 15432
+to = "localhost:5432"
+
 [hosts.files-01]
 address = "files.example.net"
 port = 2222
