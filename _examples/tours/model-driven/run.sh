@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# The real runs shown on projects/ecosystem/model-driven/: divide's example generator, at divide v0.12.0,
+# The real runs shown on projects/ecosystem/model-driven/: divide's example generator, at divide v0.13.0,
 # run with Runner's own command line, without divide. Writes out/: the generator's files the page quotes,
 # what each run printed, and the reports and class it wrote. Needs php, composer, curl and tar.
 #
 #     bash _examples/tours/model-driven/run.sh
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-tag=v0.12.0
+tag=v0.13.0
 work=$(mktemp -d "$here/.work.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 curl -sSL "https://codeload.github.com/divengine/divide/tar.gz/refs/tags/$tag" \

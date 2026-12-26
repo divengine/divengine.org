@@ -61,7 +61,7 @@
           <a href="../">Ecosystem map</a>
           <a href="../../">All projects</a>
         </nav>
-        <a class="button button-ghost" href="https://github.com/divengine/divide/tree/v0.12.0/examples/generator" target="_blank" rel="noopener">The generator</a>
+        <a class="button button-ghost" href="https://github.com/divengine/divide/tree/v0.13.0/examples/generator" target="_blank" rel="noopener">The generator</a>
       </header>
 
       <main id="main">
@@ -86,7 +86,7 @@
               <a class="button button-ghost" href="#try">Run it yourself</a>
             </div>
             <p class="pl-hero-note">
-              The generator is divide v0.12.0's <span class="pl-kbd">examples/generator</span>,
+              The generator is divide v0.13.0's <span class="pl-kbd">examples/generator</span>,
               run for this page with Div 6.1.4, Runner 0.3.0 and PHP 8.5.
             </p>
           </div>
@@ -111,7 +111,7 @@
                   <marker id="ta" class="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker>
                 </defs>
                 <rect class="tp-frame" data-part="divide" x="8" y="8" width="944" height="414" rx="22" />
-                <text class="t-frame" x="30" y="36">divide v0.12.0 &middot; the IDE around every stage</text>
+                <text class="t-frame" x="30" y="36">divide v0.13.0 &middot; the IDE around every stage</text>
 
                 <g class="tp" data-part="model">
                   <rect x="38" y="172" width="154" height="86" rx="14" />
@@ -394,7 +394,11 @@ final class <span class="tk-nv">{$class}</span>
                   <span class="pl-kbd">php</span>, <span class="pl-kbd">readme</span>
                   or <span class="pl-kbd">manifest</span> stage. Give the model a
                   wrong type and a field twice: validation ends the run before
-                  anything is written.
+                  anything is written. In divide the wrong type shows sooner,
+                  while you edit the model: the example names its
+                  <a href="https://github.com/divengine/divide/blob/v0.13.0/examples/generator/schemas/model.schema.json" target="_blank" rel="noopener">JSON Schema</a>
+                  in <span class="pl-kbd">.div/schemas.json</span>, and divide marks
+                  <span class="pl-kbd">fields[3].type</span> on its value.
                 </p>
                 <div class="tour-cols">
                   <figure class="pl-code pl-code--out"><figcaption>The second run: build/report.json</figcaption><pre data-lang="json"><span class="tk-p">{</span>
