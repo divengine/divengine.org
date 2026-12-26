@@ -32,3 +32,9 @@ to = "localhost:5432"
 address = "files.example.net"
 port = 2222
 groups = ["office"]
+
+[commands.restart-nginx]
+argv = ["systemctl", "restart", "nginx"]
+effect = "change"
+groups = ["web"]
+description = "Restart nginx"

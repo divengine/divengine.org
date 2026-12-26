@@ -68,19 +68,20 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">Turbops 0.0.7 &middot; Infrastructure workspace</p>
+            <p class="eyebrow">Turbops 0.0.8 &middot; Infrastructure workspace</p>
             <h1 id="title">Your servers, <span class="hero-mark">in terminal windows</span></h1>
             <p class="lead">
               Turbops is a terminal desktop for looking after your own servers,
               in the spirit of the Borland IDEs: your servers in one small file,
               their host keys checked before anything else, and each one opened
               in an SSH console, in windows you can tile and move between, next
-              to shells on your own machine. It is early: it connects, opens
-              consoles and shows a server's health today; machines, files and
-              changes to services are planned.
+              to shells on your own machine. It is early: it connects, through
+              bastions too, opens consoles, shows a server's health and runs
+              saved commands today, each login, command and change in an audit
+              record; machines and files are planned.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/divengine/turbops/releases/tag/v0.0.7" target="_blank" rel="noopener">Download 0.0.7</a>
+              <a class="button button-primary" href="https://github.com/divengine/turbops/releases/tag/v0.0.8" target="_blank" rel="noopener">Download 0.0.8</a>
               <a class="button button-outline" href="https://github.com/divengine/turbops/wiki" target="_blank" rel="noopener">Manual</a>
               <a class="button button-ghost" href="https://github.com/divengine/turbops" target="_blank" rel="noopener">GitHub</a>
             </div>
@@ -96,7 +97,7 @@
         <section class="pl-section" id="tour" aria-labelledby="tour-title">
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Tour</p>
-            <h2 id="tour-title">What 0.0.7 brings</h2>
+            <h2 id="tour-title">What 0.0.8 brings</h2>
             <p>Screenshots from Turbops' manual, made with the program against demo SSH servers: the names, addresses and keys are invented.</p>
           </div>
           <div class="pl-gallery">
@@ -127,7 +128,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">One file, one check</h2>
-            <p>An inventory Turbops 0.0.7 reads, and its self-check. The output is what it printed.</p>
+            <p>An inventory Turbops 0.0.8 reads, and its self-check. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -166,7 +167,13 @@ to = "localhost:5432"
 [hosts.files-01]
 address = "files.example.net"
 port = 2222
-groups = ["office"]</pre></figure>
+groups = ["office"]
+
+[commands.restart-nginx]
+argv = ["systemctl", "restart", "nginx"]
+effect = "change"
+groups = ["web"]
+description = "Restart nginx"</pre></figure>
             </div>
             <div class="pl-mech" data-reveal>
               <h3>An installation that says it works</h3>
@@ -177,8 +184,8 @@ groups = ["office"]</pre></figure>
 turbops<span class="tk-w"> </span>--version
 turbops<span class="tk-w"> </span>--check</pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
-                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>turbops 0.0.7
-turbops 0.0.7: ok (Python 3.14.4, Linux; TurboFrame 0.7.0, AsyncSSH 2.25.0)</pre></figure>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>turbops 0.0.8
+turbops 0.0.8: ok (Python 3.14.4, Linux; TurboFrame 0.7.0, AsyncSSH 2.25.0)</pre></figure>
               </div>
             </div>
           </div>
@@ -214,12 +221,12 @@ turbops 0.0.7: ok (Python 3.14.4, Linux; TurboFrame 0.7.0, AsyncSSH 2.25.0)</pre
           <div class="pl-install">
             <div class="pl-install-card" data-reveal>
               <h3>Executables</h3>
-              <p>One file for Linux (x86_64, glibc 2.35 or later) and one for Windows (x86_64), with the license texts of everything inside, on the <a href="https://github.com/divengine/turbops/releases/tag/v0.0.7" target="_blank" rel="noopener">release page</a>. Check a download against <span class="pl-kbd">SHA256SUMS</span>.</p>
+              <p>One file for Linux (x86_64, glibc 2.35 or later) and one for Windows (x86_64), with the license texts of everything inside, on the <a href="https://github.com/divengine/turbops/releases/tag/v0.0.8" target="_blank" rel="noopener">release page</a>. Check a download against <span class="pl-kbd">SHA256SUMS</span>.</p>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>As a Python tool</h3>
               <p>Python 3.11 or newer. Turbops is not on PyPI: install the wheel of the release.</p>
-              <pre data-lang="bash">pipx<span class="tk-w"> </span>install<span class="tk-w"> </span>https://github.com/divengine/turbops/releases/download/v0.0.7/turbops-0.0.7-py3-none-any.whl</pre>
+              <pre data-lang="bash">pipx<span class="tk-w"> </span>install<span class="tk-w"> </span>https://github.com/divengine/turbops/releases/download/v0.0.8/turbops-0.0.8-py3-none-any.whl</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>Start</h3>
@@ -233,7 +240,7 @@ turbops</pre>
             jump hosts and <span class="pl-kbd">~/.ssh/config</span> are not supported yet.
             Turbops reads <span class="pl-kbd">~/.ssh/known_hosts</span> and never writes it.
             The inventory and the commands to run the example again with
-            Turbops 0.0.7 are in
+            Turbops 0.0.8 are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/turbops" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>
