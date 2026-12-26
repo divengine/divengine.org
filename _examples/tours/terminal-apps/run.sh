@@ -27,7 +27,7 @@ for extra, ds in p.get("optional-dependencies", {}).items():
     if extra == "tui":
         for d in ds: print(f"[{extra}] {d}")'
 }
-deps divide v0.12.0 > "$out/divide-v0.12.0.txt"
+deps divide v0.13.0 > "$out/divide-v0.13.0.txt"
 deps turbodoo v0.4.0 > "$out/turbodoo-v0.4.0.txt"
 deps turbops v0.0.3 > "$out/turbops-v0.0.3.txt"
 wc -l "$out"/*.txt "$out/hello.py" | tail -1

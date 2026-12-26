@@ -80,7 +80,7 @@
         <section class="pl-hero" aria-labelledby="title">
           <div data-reveal>
             <img class="pl-hero-logo" src="../../images/divide/divide.svg" alt="" width="76" height="76" />
-            <p class="eyebrow">divide 0.12.0 &middot; Application</p>
+            <p class="eyebrow">divide 0.13.0 &middot; Application</p>
             <h1 id="title">The IDE for building <span class="hero-mark">code generators</span></h1>
             <p class="lead">
               divide is where you build, test and debug generators made with
@@ -172,6 +172,7 @@ class <span class="t">{$entity}</span>
                 <li>Errors before you render: unclosed loops, broken JSON, tags Div would leave as text.</li>
                 <li>Completion from your real data: <span class="pl-kbd">{$</span> offers the keys of the template's data.</li>
                 <li><span class="pl-kbd">Ctrl+F9</span> renders with PHP and Div, unsaved edits included, side by side with the template.</li>
+                <li>A model checked against its JSON Schema as you type, each problem marked on its value.</li>
               </ul>
             </div>
             <figure class="pl-frame" data-reveal>
@@ -222,6 +223,8 @@ class <span class="t">{$entity}</span>
                 <li>Blocks, steps and the jumps between them, on one screen.</li>
                 <li>Problems found as you edit, before anything runs.</li>
                 <li>A simulation that pauses at each step and shows the context (Runner 0.3 or newer).</li>
+                <li>After a run: what it changed in the output folder, and how the output differs from one you approved.</li>
+                <li>Test a Function with the context a real run had before one of its steps.</li>
               </ul>
             </div>
             <div class="pl-overlap" data-reveal>
@@ -336,7 +339,9 @@ class <span class="t">{$entity}</span>
                 everything else that takes effect is controlled too: the time,
                 random values, the PHP functions a template calls. divide
                 renders with the real engine, so what you check is what you
-                get.
+                get. It warns about inputs that change from one render to the
+                next, and on Linux it can generate twice in a sandbox and
+                compare the two outputs.
               </p>
             </div>
             <div class="pl-fact" data-reveal>
@@ -345,8 +350,8 @@ class <span class="t">{$entity}</span>
                 Its windows, menus, editor, search, Git windows and web mode
                 come from
                 <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">TurboFrame</a>,
-                the Divengine framework for terminal applications. turbodoo
-                shares it.
+                the Divengine framework for terminal applications (v0.7.0).
+                turbodoo and Turbops share it.
               </p>
             </div>
             <div class="pl-fact" data-reveal>
