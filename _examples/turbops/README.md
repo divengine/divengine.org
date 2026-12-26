@@ -8,7 +8,7 @@ It is a compact page: `_examples/compact.py` runs the example and builds the pag
   belongs to another project, so the line never names a PyPI version.
 - `hosts.toml` is an inventory Turbops reads: two profiles, two groups and three servers, one
   with a tunnel to its PostgreSQL and one with a certificate for the health panel to look at,
-  with invented names and no secret. The page shows it as it is.
+  and a saved command for the web group, with invented names and no secret. The page shows it as it is.
 - `examples/check.sh` runs `turbops --version` and `turbops --check`. Nothing connects,
   no window opens and no folder is touched.
 - `out/` holds what the script printed, and the version that ran.
