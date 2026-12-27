@@ -56,7 +56,7 @@ NODES = {
                "A self-hosted platform on Drupal 11, in development. Its main branch requires no other "
                "Divengine project. How it relates to the rest will be studied in a later iteration, so "
                "the map draws no line to it yet."),
-    "turboframe": ("TurboFrame", "Terminal app framework", "active", "v0.8.0", "../turboframe/", 110, 250,
+    "turboframe": ("TurboFrame", "Terminal app framework", "active", "v0.8.1", "../turboframe/", 110, 250,
                    "The framework divide, turbodoo and Turbops are built on."),
     "runner": ("Runner", "Flow engine", "active", "v0.3.0", "../runner/", 330, 260,
                "Runs Flows written in YAML. It requires only PHP."),
