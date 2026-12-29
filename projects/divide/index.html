@@ -80,7 +80,7 @@
         <section class="pl-hero" aria-labelledby="title">
           <div data-reveal>
             <img class="pl-hero-logo" src="../../images/divide/divide.svg" alt="" width="76" height="76" />
-            <p class="eyebrow">divide 0.13.0 &middot; Application</p>
+            <p class="eyebrow">divide 0.14.0 &middot; Application</p>
             <h1 id="title">The IDE for building <span class="hero-mark">code generators</span></h1>
             <p class="lead">
               divide is where you build, test and debug generators made with
@@ -172,7 +172,7 @@ class <span class="t">{$entity}</span>
                 <li>Errors before you render: unclosed loops, broken JSON, tags Div would leave as text.</li>
                 <li>Completion from your real data: <span class="pl-kbd">{$</span> offers the keys of the template's data.</li>
                 <li><span class="pl-kbd">Ctrl+F9</span> renders with PHP and Div, unsaved edits included, side by side with the template.</li>
-                <li>A model checked against its JSON Schema as you type, each problem marked on its value.</li>
+                <li>A model checked against its JSON Schema as you type, each problem marked on its value, and the keys and values the schema allows offered as you type.</li>
               </ul>
             </div>
             <figure class="pl-frame" data-reveal>
@@ -225,6 +225,7 @@ class <span class="t">{$entity}</span>
                 <li>A simulation that pauses at each step and shows the context (Runner 0.3 or newer).</li>
                 <li>After a run: what it changed in the output folder, and how the output differs from one you approved.</li>
                 <li>Test a Function with the context a real run had before one of its steps.</li>
+                <li>Each render a Function made, with the template and data it was given, traced in the render trace.</li>
               </ul>
             </div>
             <div class="pl-overlap" data-reveal>
@@ -350,7 +351,7 @@ class <span class="t">{$entity}</span>
                 Its windows, menus, editor, search, Git windows and web mode
                 come from
                 <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">TurboFrame</a>,
-                the Divengine framework for terminal applications (v0.7.0).
+                the Divengine framework for terminal applications (v0.8.2).
                 turbodoo and Turbops share it.
               </p>
             </div>
