@@ -22,6 +22,7 @@ $older = $db->getNodes(['where' => '{age} > 30', 'order' => 'age', 'limit' => 10
 echo 'Older than 30: ', implode(', ', array_keys($older)), "\n";
 echo 'Count: ', $db->getCount(), "\n";
 
+// each node is a file; a .lock stays while this object holds the node it read
 echo "Files in data/shop/contacts:\n";
 foreach (scandir(DIV_NODES_ROOT . 'shop/contacts') as $file) {
     if ($file[0] !== '.') echo "  $file\n";

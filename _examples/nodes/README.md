@@ -29,14 +29,9 @@ the diff of `out/` before publishing.
 
 - The examples write to `data/` (ignored by git) through the `DIV_NODES_ROOT` constant,
   and each one deletes its schema first, so every run starts empty.
-- Defects found in Nodes 2.0.0, recorded and not fixed here:
-  - `getNodes($params, $schema)` ignores `$schema` and reads the instance's own schema
-    (it calls `forEachNode()` with `null`). `getRecursiveNodes()` and `search()` depend
-    on it, so full text search finds nothing and raises warnings. No search example.
-  - `getNodes()` with `where` and no `limit` decrements a null limit: a warning on PHP
-    8.3 and newer. The example passes a limit.
-  - The delete cascade reads `$node->$rel['property']` for object nodes, which PHP 7 and
-    newer read as `($node->$rel)['property']`. The example uses array nodes.
-  - The README's `use divengine/nodes;` should be `use divengine\nodes;`.
-  - The order of `forEachNode()`, and so of `getNodes()` without `order`, is the order
-    of `readdir()`. The examples sort, or use `getNodesID()`, which sorts.
+- Since Nodes 3.0.1 the defects found here in 2.0.0 are fixed (search, a `where` without
+  `limit`, the cascade on object nodes, the README's `use`), so the page has a search
+  example. Nodes 3 replaced `getNodesID()` with `getIds()`, which does not sort: the
+  examples sort the ids themselves.
+- A node read by an object stays locked, with its `<id>.lock` file next to it, until the
+  object ends; the listing in `nodes.php` shows them.

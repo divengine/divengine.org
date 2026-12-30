@@ -22,5 +22,5 @@ $db->addTrigger(DIV_NODES_TRIGGER_BEFORE_ADD, function ($node, $id) {
 $db->addNode(['name' => 'Apple', 'price' => 10], 'apple');
 $db->addNode(['name' => 'Ghost', 'price' => 0], 'ghost');
 
-echo 'Saved: ', implode(', ', $db->getNodesID()), "\n";
+echo 'Saved: ', implode(', ', $db->getIds()), "\n";
 print_r($db->getNode('apple'));

@@ -8,5 +8,8 @@ Older than 30: ada, grace
 Count: 3
 Files in data/shop/contacts:
   ada
+  ada.lock
   grace
+  grace.lock
   linus
+  linus.lock

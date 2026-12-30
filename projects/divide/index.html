@@ -17,12 +17,12 @@
     <script defer src="/consent.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>divide: the IDE for building code generators | Divengine</title>
+    <title>divide: the IDE of the Divengine ecosystem | Divengine</title>
     <meta
       name="description"
-      content="divide is an open-source IDE for building, testing and debugging code generators made with Div templates. It runs in a terminal or in your browser, on Linux and Windows."
+      content="divide is the open-source IDE of the Divengine ecosystem: build, test and debug PHP projects on the Divengine libraries, from code generators made with Div templates to projects on Runner and Ways. It runs in a terminal or in your browser, on Linux and Windows."
     />
-    <meta property="og:title" content="divide: the IDE for building code generators" />
+    <meta property="og:title" content="divide: the IDE of the Divengine ecosystem" />
     <meta
       property="og:description"
       content="Check templates as you type, render with the real Div engine, and see how Div reached its output. In a terminal or in your browser."
@@ -80,13 +80,15 @@
         <section class="pl-hero" aria-labelledby="title">
           <div data-reveal>
             <img class="pl-hero-logo" src="../../images/divide/divide.svg" alt="" width="76" height="76" />
-            <p class="eyebrow">divide 0.13.0 &middot; Application</p>
-            <h1 id="title">The IDE for building <span class="hero-mark">code generators</span></h1>
+            <p class="eyebrow">divide 0.16.0 &middot; Application</p>
+            <h1 id="title">The IDE of the <span class="hero-mark">Divengine ecosystem</span></h1>
             <p class="lead">
-              divide is where you build, test and debug generators made with
-              Div templates. It checks templates as you type, renders them with
-              the real Div engine, and shows step by step how Div reached its
-              output. In a terminal or in your browser.
+              divide is where you build, test and debug PHP projects on the
+              Divengine libraries, and code generators above all. It checks Div
+              templates as you type, renders them with the real engine and shows
+              step by step how Div reached its output. It runs Runner's Flows
+              and reads and debugs projects on Ways, and shows and edits Nodes
+              databases. In a terminal or in your browser.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="https://github.com/divengine/divide/releases/latest" target="_blank" rel="noopener">Download</a>
@@ -172,7 +174,7 @@ class <span class="t">{$entity}</span>
                 <li>Errors before you render: unclosed loops, broken JSON, tags Div would leave as text.</li>
                 <li>Completion from your real data: <span class="pl-kbd">{$</span> offers the keys of the template's data.</li>
                 <li><span class="pl-kbd">Ctrl+F9</span> renders with PHP and Div, unsaved edits included, side by side with the template.</li>
-                <li>A model checked against its JSON Schema as you type, each problem marked on its value.</li>
+                <li>A model checked against its JSON Schema as you type, each problem marked on its value, and the keys and values the schema allows offered as you type.</li>
               </ul>
             </div>
             <figure class="pl-frame" data-reveal>
@@ -225,6 +227,7 @@ class <span class="t">{$entity}</span>
                 <li>A simulation that pauses at each step and shows the context (Runner 0.3 or newer).</li>
                 <li>After a run: what it changed in the output folder, and how the output differs from one you approved.</li>
                 <li>Test a Function with the context a real run had before one of its steps.</li>
+                <li>Each render a Function made, with the template and data it was given, traced in the render trace.</li>
               </ul>
             </div>
             <div class="pl-overlap" data-reveal>
@@ -257,6 +260,8 @@ class <span class="t">{$entity}</span>
               <ul class="pl-points">
                 <li>A PHP language server (phpactor or intelephense): hover, go to definition, completion.</li>
                 <li>PHP's built-in web server, for generators with an HTTP interface.</li>
+                <li>Projects on <a href="../ways/">Ways</a>: Tools &gt; Ways lists their ways, controllers, hooks and rules from the code, and the debugger shows what Ways registered where the program stopped.</li>
+                <li>Databases of <a href="../nodes/">Nodes</a>: Tools &gt; Nodes shows their schemas, nodes, index and orders from the files, each also as stored, and edits a node under Nodes' own lock.</li>
                 <li>Git, Composer and Find in files without leaving the IDE.</li>
               </ul>
             </div>
@@ -350,7 +355,7 @@ class <span class="t">{$entity}</span>
                 Its windows, menus, editor, search, Git windows and web mode
                 come from
                 <a href="https://github.com/divengine/turboframe" target="_blank" rel="noopener">TurboFrame</a>,
-                the Divengine framework for terminal applications (v0.7.0).
+                the Divengine framework for terminal applications (v0.8.2).
                 turbodoo and Turbops share it.
               </p>
             </div>
@@ -382,7 +387,7 @@ class <span class="t">{$entity}</span>
               <h2 id="connect-title">How divide connects</h2>
               <dl class="pl-connect-list">
                 <div><dt><span class="eco-swatch eco-swatch--dependency" aria-hidden="true"></span>Requires</dt><dd><a href="../turboframe/">TurboFrame</a></dd></div>
-                <div><dt><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span>Works with</dt><dd><a href="../div/">Div</a>, <a href="../runner/">Runner</a>, <a href="../dialector/">Dialector</a></dd></div>
+                <div><dt><span class="eco-swatch eco-swatch--integration" aria-hidden="true"></span>Works with</dt><dd><a href="../div/">Div</a>, <a href="../runner/">Runner</a>, <a href="../dialector/">Dialector</a>, <a href="../nodes/">Nodes</a>, <a href="../ways/">Ways</a></dd></div>
               </dl>
             </div>
             <div class="pl-connect-links">

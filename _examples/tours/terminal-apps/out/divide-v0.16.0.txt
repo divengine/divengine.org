@@ -1,7 +1,7 @@
 textual>=8.2,<9
 watchdog>=6,<8
 textual-vision==0.0.1
-turboframe[watch,lsp,web] @ git+https://github.com/divengine/turboframe@v0.7.0
+turboframe[watch,lsp,web] @ git+https://github.com/divengine/turboframe@v0.8.2
 tree-sitter>=0.25
 tree-sitter-php>=0.23
 pygls>=2.1,<3
