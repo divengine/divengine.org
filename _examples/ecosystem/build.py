@@ -47,10 +47,10 @@ NODES = {
                  "Its release, v0.4.0, is built on TurboFrame v0.7.0, whose console runs its Odoo shell. "
                  "Some of its files are adapted from "
                  "divide; it does not depend on divide."),
-    "divide": ("divide", "IDE for generators", "active", "v0.15.0", "../divide/", 420, 80,
+    "divide": ("divide", "IDE for generators", "active", "v0.16.0", "../divide/", 420, 80,
                "The IDE of the Divengine ecosystem, built on TurboFrame. It renders with the Div of your project, "
-               "runs Runner's Flows with Runner's own command line, reads and debugs Ways projects and has "
-               "Dialector built in."),
+               "runs Runner's Flows with Runner's own command line, reads and debugs Ways projects, views and edits "
+               "Nodes databases and has Dialector built in."),
     "dialector": ("Dialector", "Dialect creator", "preview", "no release", "../dialector/", 720, 80,
                   "A web app that creates Div dialects. divide has its own Dialector (Tools > Dialector)."),
     "studio": ("Divengine Studio", "Engineering context platform", "early", "no release", "../studio/", 935, 80,
@@ -107,23 +107,25 @@ KINDS = {
 # from, to, kind, what it is, source text, source link, bend of the line (0 is straight)
 EDGES = [
     ("divide", "turboframe", "dependency", "is built on TurboFrame v0.8.2",
-     "divide v0.15.0, pyproject.toml: turboframe @ v0.8.2", f"{GH}/divide/blob/v0.15.0/pyproject.toml", 0),
+     "divide v0.16.0, pyproject.toml: turboframe @ v0.8.2", f"{GH}/divide/blob/v0.16.0/pyproject.toml", 0),
     ("div", "functions", "dependency", "requires Functions 1.x",
      "Div v6.1.4, composer.json: divengine/functions ^1.0", f"{GH}/div/blob/v6.1.4/composer.json", 0),
     ("divide", "div", "integration", "renders and checks templates with the Div installed in your project",
-     "divide v0.15.0, README: rendering needs php and Div in your project", f"{GH}/divide/blob/v0.15.0/README.md", 0),
+     "divide v0.16.0, README: rendering needs php and Div in your project", f"{GH}/divide/blob/v0.16.0/README.md", 0),
     ("divide", "runner", "integration", "runs Flows with Runner's own command line (Runner 0.2), and simulates them (Runner 0.3)",
-     "divide v0.15.0, README: Runner Flows", f"{GH}/divide/blob/v0.15.0/README.md", 0),
+     "divide v0.16.0, README: Runner Flows", f"{GH}/divide/blob/v0.16.0/README.md", 0),
     ("divide", "dialector", "integration", "has Dialector built in: Tools > Dialector, validated by Div",
-     "divide v0.15.0, README: Your own dialects", f"{GH}/divide/blob/v0.15.0/README.md", 0),
+     "divide v0.16.0, README: Your own dialects", f"{GH}/divide/blob/v0.16.0/README.md", 0),
     ("dialector", "div", "integration", "creates the dialects Div reads",
      "Div v6.1.4, README: dialects, linked to Dialector", f"{GH}/div/blob/v6.1.4/README.md", 0),
     ("runner", "div", "combination", "and Div make a generator: a Runner Flow orders the stages and Div renders the code",
-     "divide v0.15.0, examples/generator: requires Div ^6.1 and Runner ^0.3", f"{GH}/divide/tree/v0.15.0/examples/generator", 0),
+     "divide v0.16.0, examples/generator: requires Div ^6.1 and Runner ^0.3", f"{GH}/divide/tree/v0.16.0/examples/generator", 0),
     ("div", "nodes", "combination", "can be combined with Nodes in a project, to keep its data",
-     "divide v0.15.0, README", f"{GH}/divide/blob/v0.15.0/README.md", 0),
+     "divide v0.16.0, README", f"{GH}/divide/blob/v0.16.0/README.md", 0),
+    ("divide", "nodes", "integration", "shows a project's Nodes databases from their files (schemas, nodes, index, orders) and edits a node under Nodes' own lock (Tools > Nodes)",
+     "divide v0.16.0, release note", f"{GH}/divide/blob/v0.16.0/releases/0.16.0.md", -200),
     ("div", "ways", "combination", "can be combined with Ways in a project, for control points and rules",
-     "divide v0.15.0, README", f"{GH}/divide/blob/v0.15.0/README.md", 0),
+     "divide v0.16.0, README", f"{GH}/divide/blob/v0.16.0/README.md", 0),
     ("divide", "ways", "integration", "reads a project's ways from its code (Tools > Ways) and shows what Ways registered in its debugger (Debug > Divengine libraries)",
      "divide v0.15.0, release note", f"{GH}/divide/blob/v0.15.0/releases/0.15.0.md", -60),
     ("matrix", "div", "combination", "works with Div, says its README",
