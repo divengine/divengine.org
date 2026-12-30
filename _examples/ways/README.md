@@ -4,7 +4,7 @@ The code and the outputs on https://divengine.org/projects/ways/ come from this 
 Nothing on that page is written by hand: `build.py` copies the files and the real
 outputs into the page.
 
-- `composer.json` pins the Ways version (2.5.0). `composer.lock` records what was installed.
+- `composer.json` pins the Ways version (2.6.0). `composer.lock` records what was installed.
 - `app/` is a small application. `ways.php` loads the control points in `points/`, the
   controller class `Greeter.php`, the control point `welcome.php` and the plugin
   `plugin.php`. Three entry scripts load it: `cli.php` (command line), `index.php`
@@ -44,5 +44,5 @@ text may need to change with it.
   reads the way from the URL relative to the script's folder, and a request for a file
   that does not exist goes to `index.php`. With another name the server reports the
   URL itself as the script, and Ways drops part of the way.
-- After-run hooks (`ways::AFTER_RUN`) are not shown: in Ways 2.5.0 they read the list
+- After-run hooks (`ways::AFTER_RUN`) are not shown: in Ways 2.5.0 and 2.6.0 they read the list
   of before-output hooks, so they do not run and PHP warns about a missing key.
