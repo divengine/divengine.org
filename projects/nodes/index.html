@@ -67,21 +67,21 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">Nodes 2.0.0 &middot; Library for PHP</p>
+            <p class="eyebrow">Nodes 3.0.1 &middot; Library for PHP</p>
             <h1 id="title">A database in folders, <span class="hero-mark">without a server</span></h1>
             <p class="lead">
               Nodes stores any PHP value, such as an array or an object, as a
               file in a folder: its schema. Query the values by their fields,
               tie schemas with references that delete in cascade, run triggers
-              before and after every change, and change a value through a queue
-              that keeps processes from overwriting each other.
+              before and after every change, search their words, and change a
+              value through a queue that keeps processes from overwriting each other.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#examples">See the examples</a>
               <a class="button button-outline" href="https://github.com/divengine/nodes/wiki" target="_blank" rel="noopener">Documentation</a>
               <a class="button button-ghost" href="https://github.com/divengine/nodes" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 5.4 or newer &middot; one class, no dependencies</p>
+            <p class="pl-hero-note">Free software (GPL 3) &middot; PHP 8.0 or newer &middot; one class, no dependencies</p>
           </div>
           <ol class="pl-seq" data-play data-reveal style="--steps: 3" aria-label="An illustration: addNode writes the file contacts/ada; setNode adds keys and keeps the others; getNodes with the condition age greater than 30 finds ada and grace">
             <li style="--n: 0"><small>addNode()</small><b>a file: contacts/ada</b></li>
@@ -94,7 +94,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">What sets it apart</h2>
-            <p>Each example is a complete script, run with Nodes 2.0.0. The output is what it printed.</p>
+            <p>Each example is a complete script, run with Nodes 3.0.1. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -125,6 +125,7 @@
 <span class="tk-k">echo</span> <span class="tk-s1">&#39;Older than 30: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nb">array_keys</span><span class="tk-p">(</span><span class="tk-nv">$older</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
 <span class="tk-k">echo</span> <span class="tk-s1">&#39;Count: &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getCount</span><span class="tk-p">(),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
 
+<span class="tk-c1">// each node is a file; a .lock stays while this object holds the node it read</span>
 <span class="tk-k">echo</span> <span class="tk-s2">&quot;Files in data/shop/contacts:</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
 <span class="tk-k">foreach</span> <span class="tk-p">(</span><span class="tk-nb">scandir</span><span class="tk-p">(</span><span class="tk-nx">DIV_NODES_ROOT</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;shop/contacts&#39;</span><span class="tk-p">)</span> <span class="tk-k">as</span> <span class="tk-nv">$file</span><span class="tk-p">)</span> <span class="tk-p">{</span>
     <span class="tk-k">if</span> <span class="tk-p">(</span><span class="tk-nv">$file</span><span class="tk-p">[</span><span class="tk-mi">0</span><span class="tk-p">]</span> <span class="tk-o">!==</span> <span class="tk-s1">&#39;.&#39;</span><span class="tk-p">)</span> <span class="tk-k">echo</span> <span class="tk-s2">&quot;  </span><span class="tk-si">$file</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
@@ -140,8 +141,11 @@ Older than 30: ada, grace
 Count: 3
 Files in data/shop/contacts:
   ada
+  ada.lock
   grace
-  linus</pre></figure>
+  grace.lock
+  linus
+  linus.lock</pre></figure>
               </div>
             </div>
             <div class="pl-mech" data-reveal>
@@ -174,9 +178,14 @@ Files in data/shop/contacts:
 <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;linus&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">80</span><span class="tk-p">],</span> <span class="tk-s1">&#39;order-2&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
 <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;customer&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;total&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">45</span><span class="tk-p">],</span> <span class="tk-s1">&#39;order-3&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
 
-<span class="tk-k">echo</span> <span class="tk-s1">&#39;Orders: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-nv">$orders</span> <span class="tk-o">=</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getIds</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+<span class="tk-nb">sort</span><span class="tk-p">(</span><span class="tk-nv">$orders</span><span class="tk-p">);</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Orders: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$orders</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+
 <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;ada&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;shop/customers&#39;</span><span class="tk-p">);</span>
-<span class="tk-k">echo</span> <span class="tk-s1">&#39;After deleting ada: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">)),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
+<span class="tk-nv">$orders</span> <span class="tk-o">=</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getIds</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/orders&#39;</span><span class="tk-p">);</span>
+<span class="tk-nb">sort</span><span class="tk-p">(</span><span class="tk-nv">$orders</span><span class="tk-p">);</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;After deleting ada: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$orders</span><span class="tk-p">),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>Orders: order-1, order-2, order-3
 After deleting ada: order-2</pre></figure>
@@ -210,7 +219,7 @@ After deleting ada: order-2</pre></figure>
 <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Apple&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;price&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">10</span><span class="tk-p">],</span> <span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">);</span>
 <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;name&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Ghost&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;price&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-mi">0</span><span class="tk-p">],</span> <span class="tk-s1">&#39;ghost&#39;</span><span class="tk-p">);</span>
 
-<span class="tk-k">echo</span> <span class="tk-s1">&#39;Saved: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNodesID</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+<span class="tk-k">echo</span> <span class="tk-s1">&#39;Saved: &#39;</span><span class="tk-p">,</span> <span class="tk-nb">implode</span><span class="tk-p">(</span><span class="tk-s1">&#39;, &#39;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getIds</span><span class="tk-p">()),</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
 <span class="tk-nb">print_r</span><span class="tk-p">(</span><span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNode</span><span class="tk-p">(</span><span class="tk-s1">&#39;apple&#39;</span><span class="tk-p">));</span></pre></figure>
                 <div class="pl-flow-arrow" aria-hidden="true"></div>
                 <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>refused ghost: the price must be positive
@@ -221,6 +230,44 @@ Array
     [price] =&gt; 10
     [code] =&gt; APPLE
 )</pre></figure>
+              </div>
+            </div>
+            <div class="pl-mech" data-reveal>
+              <h3>Full-text search</h3>
+              <p>An indexer picks the text of each node to index. A search finds the nodes with the words of a phrase, scored by how many they have.</p>
+              <div class="pl-compare">
+                <figure class="pl-code"><figcaption>examples/search.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
+<span class="tk-c1">// An indexer says which text of each node is indexed; search() finds the nodes</span>
+<span class="tk-c1">// with the words of a phrase, and the beginnings of words too.</span>
+<span class="tk-nb">define</span><span class="tk-p">(</span><span class="tk-s1">&#39;DIV_NODES_ROOT&#39;</span><span class="tk-p">,</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../data/&#39;</span><span class="tk-p">);</span>
+<span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
+
+<span class="tk-k">use</span> <span class="tk-nx">divengine\nodes</span><span class="tk-p">;</span>
+
+<span class="tk-nv">$db</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">nodes</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/notes&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">delSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/notes&#39;</span><span class="tk-p">);</span>   <span class="tk-c1">// start empty</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addSchema</span><span class="tk-p">(</span><span class="tk-s1">&#39;shop/notes&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addIndexer</span><span class="tk-p">(</span><span class="tk-s1">&#39;text&#39;</span><span class="tk-p">,</span> <span class="tk-k">function</span> <span class="tk-p">(</span><span class="tk-nv">$note</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">return</span> <span class="tk-nv">$note</span><span class="tk-p">[</span><span class="tk-s1">&#39;title&#39;</span><span class="tk-p">]</span> <span class="tk-o">.</span> <span class="tk-s1">&#39; &#39;</span> <span class="tk-o">.</span> <span class="tk-nv">$note</span><span class="tk-p">[</span><span class="tk-s1">&#39;body&#39;</span><span class="tk-p">];</span>
+<span class="tk-p">});</span>
+
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;title&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Kickoff&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;body&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Meeting with Acme about the roadmap&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;n1&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;title&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Invoice&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;body&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Send the invoice to Globex&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;n2&#39;</span><span class="tk-p">);</span>
+<span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">addNode</span><span class="tk-p">([</span><span class="tk-s1">&#39;title&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Roadmap&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;body&#39;</span> <span class="tk-o">=&gt;</span> <span class="tk-s1">&#39;Acme wants the new release in March&#39;</span><span class="tk-p">],</span> <span class="tk-s1">&#39;n3&#39;</span><span class="tk-p">);</span>
+
+<span class="tk-k">foreach</span> <span class="tk-p">([</span><span class="tk-s1">&#39;acme roadmap&#39;</span><span class="tk-p">,</span> <span class="tk-s1">&#39;invo&#39;</span><span class="tk-p">]</span> <span class="tk-k">as</span> <span class="tk-nv">$phrase</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+    <span class="tk-k">echo</span> <span class="tk-s2">&quot;</span><span class="tk-si">$phrase</span><span class="tk-s2">:</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+    <span class="tk-k">foreach</span> <span class="tk-p">(</span><span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">search</span><span class="tk-p">(</span><span class="tk-nv">$phrase</span><span class="tk-p">)</span> <span class="tk-k">as</span> <span class="tk-nv">$hit</span><span class="tk-p">)</span> <span class="tk-p">{</span>
+        <span class="tk-k">echo</span> <span class="tk-s2">&quot;  </span><span class="tk-si">{</span><span class="tk-nv">$hit</span><span class="tk-p">[</span><span class="tk-s1">&#39;id&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2">  score </span><span class="tk-si">{</span><span class="tk-nv">$hit</span><span class="tk-p">[</span><span class="tk-s1">&#39;score&#39;</span><span class="tk-p">]</span><span class="tk-si">}</span><span class="tk-s2">  &quot;</span><span class="tk-p">,</span> <span class="tk-nv">$db</span><span class="tk-o">-&gt;</span><span class="tk-na">getNode</span><span class="tk-p">(</span><span class="tk-nv">$hit</span><span class="tk-p">[</span><span class="tk-s1">&#39;id&#39;</span><span class="tk-p">])[</span><span class="tk-s1">&#39;title&#39;</span><span class="tk-p">],</span> <span class="tk-s2">&quot;</span><span class="tk-se">\n</span><span class="tk-s2">&quot;</span><span class="tk-p">;</span>
+    <span class="tk-p">}</span>
+<span class="tk-p">}</span></pre></figure>
+                <div class="pl-flow-arrow" aria-hidden="true"></div>
+                <figure class="pl-code pl-code--out"><figcaption>Output</figcaption><pre>acme roadmap:
+  n3  score 2  Roadmap
+  n1  score 2  Kickoff
+invo:
+  n2  score 1  Invoice</pre></figure>
               </div>
             </div>
             <div class="pl-mech" data-reveal>
@@ -291,7 +338,7 @@ Units left: 3</pre></figure>
             <div class="pl-install-card" data-reveal>
               <h3>1. Require it</h3>
               <p>With Composer.</p>
-              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/nodes:2.0.0</pre>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/nodes:3.0.1</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Run an example</h3>
@@ -303,7 +350,7 @@ Units left: 3</pre></figure>
             The examples write to a <span class="pl-kbd">data</span> folder
             next to them, set with the <span class="pl-kbd">DIV_NODES_ROOT</span>
             constant. The examples, with the commands to run them again with
-            Nodes 2.0.0, are in
+            Nodes 3.0.1, are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/nodes" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>

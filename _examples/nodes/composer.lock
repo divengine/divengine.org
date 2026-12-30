@@ -4,24 +4,28 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d0384977bf7c4578c999af7ef9f7eb66",
+    "content-hash": "f0d43dcbf4c818dfc2fcad8d8fc1331f",
     "packages": [
         {
             "name": "divengine/nodes",
-            "version": "2.0.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/divengine/nodes.git",
-                "reference": "66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4"
+                "reference": "f86606ed4450df9ccd06606bd5a01e307a339463"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/nodes/zipball/66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4",
-                "reference": "66e5e3efdb85e3c27d67eefdbb6e36d17abf8bd4",
+                "url": "https://api.github.com/repos/divengine/nodes/zipball/f86606ed4450df9ccd06606bd5a01e307a339463",
+                "reference": "f86606ed4450df9ccd06606bd5a01e307a339463",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.4.0"
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^10.5"
             },
             "type": "library",
             "autoload": {
@@ -33,7 +37,7 @@
             "license": [
                 "GPL-3.0-or-later"
             ],
-            "description": "Div PHP Nodes is a No-SQL Database System for PHP written in PHP",
+            "description": "Divengine PHP Nodes is a Database System for PHP written in PHP",
             "homepage": "https://divengine.com/nodes",
             "keywords": [
                 "database",
@@ -43,10 +47,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/nodes/issues",
-                "source": "https://github.com/divengine/nodes/tree/v2.0.0"
+                "source": "https://github.com/divengine/nodes/tree/v3.0.1"
             },
-            "time": "2019-07-04T05:51:15+00:00",
-            "published-time": "2019-07-04T04:52:49+00:00"
+            "time": "2026-12-30T10:53:28+00:00",
+            "published-time": "2026-12-30T10:53:51+00:00"
         }
     ],
     "packages-dev": [],

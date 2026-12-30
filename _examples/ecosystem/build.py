@@ -71,8 +71,8 @@ NODES = {
                 "health panel, saved commands and an audit record."),
     "functions": ("Functions", "Utility functions", "released", "v1.0.1", "../functions/", 820, 400,
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
-    "nodes": ("Nodes", "File-based database", "released", "v2.0.0", "../nodes/", 150, 560,
-              "Requires only PHP. divide's documentation names it as a library a generator may use."),
+    "nodes": ("Nodes", "File-based database", "released", "v3.0.1", "../nodes/", 150, 560,
+              "Requires only PHP. divide shows and edits its databases, shows its objects in the debugger and helps to write its calls."),
     "ways": ("Ways", "Routing and control", "active", "v2.5.0", "../ways/", 330, 560,
              "Requires only PHP (Functions only for its own tests). divide's documentation names it as a "
              "library a generator may use."),

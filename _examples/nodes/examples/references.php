@@ -24,6 +24,11 @@ $db->addNode(['customer' => 'ada', 'total' => 120], 'order-1', 'shop/orders');
 $db->addNode(['customer' => 'linus', 'total' => 80], 'order-2', 'shop/orders');
 $db->addNode(['customer' => 'ada', 'total' => 45], 'order-3', 'shop/orders');
 
-echo 'Orders: ', implode(', ', $db->getNodesID('shop/orders')), "\n";
+$orders = $db->getIds('shop/orders');
+sort($orders);
+echo 'Orders: ', implode(', ', $orders), "\n";
+
 $db->delNode('ada', 'shop/customers');
-echo 'After deleting ada: ', implode(', ', $db->getNodesID('shop/orders')), "\n";
+$orders = $db->getIds('shop/orders');
+sort($orders);
+echo 'After deleting ada: ', implode(', ', $orders), "\n";

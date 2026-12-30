@@ -5,6 +5,6 @@
     "license": "GPL-3.0-or-later",
     "require": {
         "php": ">=8.0",
-        "divengine/nodes": "2.0.0"
+        "divengine/nodes": "3.0.1"
     }
 }
