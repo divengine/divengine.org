@@ -38,7 +38,6 @@ site = here.parent.parent
 CHECKED = "21 December 2026"
 GH = "https://github.com/divengine"
 
-MATRIX_MAIN = "9eb6db870d54e21be230ba0b453eb104279f1690"    # 7 Jan 2026
 
 # id: name, what it is, status (the catalog's labels), release, page or repository, x, y, note
 W, H = 150, 50
@@ -63,8 +62,8 @@ NODES = {
                "Runs Flows written in YAML. It requires only PHP."),
     "div": ("Div", "Template engine", "active", "v6.1.4", "../div/", 600, 260,
             "Requires Functions. divide renders with it; Dialector creates its dialects."),
-    "matrix": ("Matrix", "Spreadsheet logic", "released", "v1.3.0", "../matrix/", 530, 560,
-               "Release 1.3.0 requires only PHP. Its main branch adds Functions. Its README says it works "
+    "matrix": ("Matrix", "Spreadsheet logic", "released", "v1.3.1", "../matrix/", 530, 560,
+               "Requires Functions. Its README says it works "
                "with Div, Ways, Nodes, AjaxMap and ORM, none of which it requires."),
     "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.8", "../turbops/", 110, 420,
                 "Early: a list of servers, each opened in a TurboFrame console over SSH, local consoles, a "
@@ -129,23 +128,23 @@ EDGES = [
     ("divide", "ways", "integration", "reads a project's ways from its code (Tools > Ways) and shows what Ways registered in its debugger (Debug > Divengine libraries)",
      "divide v0.15.0, release note", f"{GH}/divide/blob/v0.15.0/releases/0.15.0.md", -60),
     ("matrix", "div", "combination", "works with Div, says its README",
-     "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 0),
+     "Matrix v1.3.1, README", f"{GH}/matrix/blob/v1.3.1/README.md", 0),
     ("matrix", "ways", "combination", "works with Ways, says its README",
-     "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 0),
+     "Matrix v1.3.1, README", f"{GH}/matrix/blob/v1.3.1/README.md", 0),
     ("matrix", "nodes", "combination", "works with Nodes, says its README",
-     "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", -90),
+     "Matrix v1.3.1, README", f"{GH}/matrix/blob/v1.3.1/README.md", -90),
     ("matrix", "orm", "combination", "works with ORM, says its README",
-     "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 0),
+     "Matrix v1.3.1, README", f"{GH}/matrix/blob/v1.3.1/README.md", 0),
     ("matrix", "ajaxmap", "combination", "works with AjaxMap, says its README (mind AjaxMap's security warning)",
-     "Matrix v1.3.0, README", f"{GH}/matrix/blob/v1.3.0/README.md", 90),
+     "Matrix v1.3.1, README", f"{GH}/matrix/blob/v1.3.1/README.md", 90),
     ("turbodoo", "turboframe", "dependency", "is built on TurboFrame v0.7.0 and its console",
      "turbodoo v0.4.0, pyproject.toml: turboframe[lsp,web,console] @ 1757c01, the commit of v0.7.0",
      f"{GH}/turbodoo/blob/v0.4.0/pyproject.toml", 0),
     ("turbops", "turboframe", "dependency", "is built on TurboFrame v0.7.0 and its console",
      "Turbops v0.0.8, pyproject.toml: turboframe[console] @ 1757c01, the commit of v0.7.0",
      f"{GH}/turbops/blob/v0.0.8/pyproject.toml", 0),
-    ("matrix", "functions", "development", "'s main branch requires Functions 1.x; its release 1.3.0 does not",
-     "Matrix main (7 Jan), composer.json: divengine/functions ^1.0", f"{GH}/matrix/blob/{MATRIX_MAIN}/composer.json", 0),
+    ("matrix", "functions", "dependency", "requires Functions 1.x",
+     "Matrix v1.3.1, composer.json: divengine/functions ^1.0", f"{GH}/matrix/blob/v1.3.1/composer.json", 0),
 ]
 
 

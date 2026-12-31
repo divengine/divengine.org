@@ -4,27 +4,87 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcd44760a499082fc987656746d7b092",
+    "content-hash": "af230e50738f4a4db70686ebfabe2898",
     "packages": [
         {
-            "name": "divengine/matrix",
-            "version": "1.3.0",
+            "name": "divengine/functions",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/divengine/matrix.git",
-                "reference": "f2f19f5d6a7600d78600369aaf77757264101329"
+                "url": "https://github.com/divengine/functions.git",
+                "reference": "494165fbac064eb958324519b8c82bc237818269"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/matrix/zipball/f2f19f5d6a7600d78600369aaf77757264101329",
-                "reference": "f2f19f5d6a7600d78600369aaf77757264101329",
+                "url": "https://api.github.com/repos/divengine/functions/zipball/494165fbac064eb958324519b8c82bc237818269",
+                "reference": "494165fbac064eb958324519b8c82bc237818269",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.0.0"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.10"
+                "phpstan/phpstan": "^1.11",
+                "phpunit/phpunit": "^11.2"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "divengine\\": "src/",
+                    "divengine\\tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Rafa Rodriguez",
+                    "email": "rafageist@divengine.com",
+                    "homepage": "https://rafageist.com",
+                    "role": "Founder"
+                }
+            ],
+            "description": "Div PHP Functions",
+            "homepage": "https://divengine.org",
+            "keywords": [
+                "functions",
+                "helpers",
+                "php language",
+                "utilities"
+            ],
+            "support": {
+                "issues": "https://github.com/divengine/functions/issues",
+                "source": "https://github.com/divengine/functions/tree/v1.0.1"
+            },
+            "time": "2024-08-06T03:39:31+00:00",
+            "published-time": "2024-08-06T03:41:27+00:00"
+        },
+        {
+            "name": "divengine/matrix",
+            "version": "1.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/divengine/matrix.git",
+                "reference": "795ca60fa9a097ee62a963fbcdd1219e276a15e1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/divengine/matrix/zipball/795ca60fa9a097ee62a963fbcdd1219e276a15e1",
+                "reference": "795ca60fa9a097ee62a963fbcdd1219e276a15e1",
+                "shasum": ""
+            },
+            "require": {
+                "divengine/functions": "^1.0",
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^11.3"
             },
             "type": "library",
             "autoload": {
@@ -44,8 +104,8 @@
                     "role": "Founder"
                 }
             ],
-            "description": "Div PHP Matrix",
-            "homepage": "https://divengine.org/docs/div-php-matrix",
+            "description": "Divengine PHP Matrix",
+            "homepage": "https://divengine.org",
             "keywords": [
                 "backend logic",
                 "matrix manipulation",
@@ -53,10 +113,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/matrix/issues",
-                "source": "https://github.com/divengine/matrix/tree/v1.3.0"
+                "source": "https://github.com/divengine/matrix/tree/v1.3.1"
             },
-            "time": "2024-02-03T04:10:06+00:00",
-            "published-time": "2024-02-03T04:10:33+00:00"
+            "time": "2026-12-31T18:58:10+00:00",
+            "published-time": "2026-12-31T18:58:33+00:00"
         }
     ],
     "packages-dev": [],
