@@ -27,7 +27,7 @@ the diff of `out/` before publishing.
 
 ## Notes
 
-- `formatSQL()` is not shown: in Matrix 1.3.0 it writes the rows of `VALUES` without
+- `formatSQL()` is not shown: in Matrix 1.3.0 and 1.3.1 it writes the rows of `VALUES` without
   commas between them, which is not valid SQL.
 - Cells are addressed as `row.column`. Written as a number, `$m->{1.10}` is column 1,
   not 10 (1.10 is 1.1); the examples use strings, such as `$m->{'1.1'}`, or `get()`.
