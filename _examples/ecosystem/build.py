@@ -83,7 +83,7 @@ NODES = {
                 "in the browser): have it reviewed for security before using it in production."),
     "pyvault": ("pyvault", "Code knowledge graph", "released", "v1.0.3", "../pyvault/", 95, 690,
                 "A Python tool that works on its own."),
-    "laze": ("Laze", "Lazy values", "released", "v1.1.1", "../laze/", 265, 690,
+    "laze": ("Laze", "Lazy values", "released", "v1.1.2", "../laze/", 265, 690,
              "Requires only PHP."),
     "enum": ("Enum", "Class-based enums", "released", "v1.0.2", "../enum/", 435, 690,
              "Requires only PHP."),

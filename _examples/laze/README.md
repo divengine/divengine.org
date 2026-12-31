@@ -27,8 +27,8 @@ the diff of `out/` before publishing.
 
 ## Notes
 
-- The README packaged with Laze 1.1.1 has two examples that do not run as written:
+- The README packaged with Laze 1.1.1 had two examples that did not run as written:
   `fn() => return rand(1, 100)` (a syntax error) and `laze::constraint(name: ..., fn ...)`
-  (a positional argument after a named one). The examples here avoid both.
+  (a positional argument after a named one). The README of 1.1.2 no longer has them.
 - Values are kept for the whole PHP process, and a failed constraint leaves the value
   undefined until it is defined again.
