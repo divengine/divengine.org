@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1250fe20eecb5cc9c2930839d4b777d2",
+    "content-hash": "ceff3e855ea6b03ed8e7cdfcc1593466",
     "packages": [
         {
             "name": "divengine/ways",
-            "version": "2.5.0",
+            "version": "2.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/divengine/ways.git",
-                "reference": "78333630c0eadc8a6bf0829de3aad5d803f5eb29"
+                "reference": "e169cfa1f60bbc4cec412506075fd18114ebb1f8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/ways/zipball/78333630c0eadc8a6bf0829de3aad5d803f5eb29",
-                "reference": "78333630c0eadc8a6bf0829de3aad5d803f5eb29",
+                "url": "https://api.github.com/repos/divengine/ways/zipball/e169cfa1f60bbc4cec412506075fd18114ebb1f8",
+                "reference": "e169cfa1f60bbc4cec412506075fd18114ebb1f8",
                 "shasum": ""
             },
             "require": {
@@ -49,10 +49,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/ways/issues",
-                "source": "https://github.com/divengine/ways/tree/v2.5.0"
+                "source": "https://github.com/divengine/ways/tree/v2.6.1"
             },
-            "time": "2026-05-01T17:20:06+00:00",
-            "published-time": "2026-05-01T17:22:45+00:00"
+            "time": "2026-12-31T02:27:42+00:00",
+            "published-time": "2026-12-31T02:30:15+00:00"
         }
     ],
     "packages-dev": [],

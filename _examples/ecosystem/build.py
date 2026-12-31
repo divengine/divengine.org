@@ -73,7 +73,7 @@ NODES = {
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
     "nodes": ("Nodes", "File-based database", "released", "v3.0.1", "../nodes/", 150, 560,
               "Requires only PHP. divide shows and edits its databases, shows its objects in the debugger and helps to write its calls."),
-    "ways": ("Ways", "Routing and control", "active", "v2.5.0", "../ways/", 330, 560,
+    "ways": ("Ways", "Routing and control", "active", "v2.6.1", "../ways/", 330, 560,
              "Requires only PHP (Functions only for its own tests). divide's documentation names it as a "
              "library a generator may use."),
     "orm": ("ORM", "Object mapping", "released", "v1.0.0", "../orm/", 730, 560,
