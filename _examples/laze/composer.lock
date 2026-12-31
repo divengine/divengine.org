@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a0535cdeea8a5817322a15f0de0157ed",
+    "content-hash": "85c32b60ff0d03cb9cba729ebb3518ab",
     "packages": [
         {
             "name": "divengine/laze",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/divengine/laze.git",
-                "reference": "672efceb713f18825d02b6541c3306b0ec60d77f"
+                "reference": "c92918598fd92f42904cbacbc02c13ce15d48430"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/laze/zipball/672efceb713f18825d02b6541c3306b0ec60d77f",
-                "reference": "672efceb713f18825d02b6541c3306b0ec60d77f",
+                "url": "https://api.github.com/repos/divengine/laze/zipball/c92918598fd92f42904cbacbc02c13ce15d48430",
+                "reference": "c92918598fd92f42904cbacbc02c13ce15d48430",
                 "shasum": ""
             },
             "require": {
@@ -60,10 +60,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/laze/issues",
-                "source": "https://github.com/divengine/laze/tree/v1.1.1"
+                "source": "https://github.com/divengine/laze/tree/v1.1.2"
             },
-            "time": "2024-09-09T10:08:21+00:00",
-            "published-time": "2024-09-09T10:14:08+00:00"
+            "time": "2026-12-31T11:54:14+00:00",
+            "published-time": "2026-12-31T11:54:35+00:00"
         }
     ],
     "packages-dev": [],
