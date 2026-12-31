@@ -67,7 +67,7 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">Functions 1.0.1 &middot; Library for PHP</p>
+            <p class="eyebrow">Functions 1.1.0 &middot; Library for PHP</p>
             <h1 id="title">The helpers PHP lacks, <span class="hero-mark">one function at a time</span></h1>
             <p class="lead">
               Functions is a collection of standalone functions in the
@@ -94,7 +94,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">What sets it apart</h2>
-            <p>Each example is a complete script, run with Functions 1.0.1. The output is what it printed.</p>
+            <p>Each example is a complete script, run with Functions 1.1.0. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -102,7 +102,6 @@
               <p>cop() fills an object from decoded JSON, building nested objects from the property types and array items from their @var docblock.</p>
               <div class="pl-compare">
                 <figure class="pl-code"><figcaption>examples/cop.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
-<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
 <span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
 
 <span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\cop</span><span class="tk-p">;</span>
@@ -143,7 +142,6 @@ Ada Lovelace, #7, 2 addresses</pre></figure>
               <p>Any value in, the promised type out: no warnings, no surprises with null.</p>
               <div class="pl-compare">
                 <figure class="pl-code"><figcaption>examples/convert.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
-<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
 <span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
 
 <span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\</span><span class="tk-p">{</span><span class="tk-nx">string</span><span class="tk-p">,</span> <span class="tk-nx">boolean</span><span class="tk-p">,</span> <span class="tk-nx">len</span><span class="tk-p">,</span> <span class="tk-nx">teaser</span><span class="tk-p">,</span> <span class="tk-nx">int_or_default</span><span class="tk-p">,</span> <span class="tk-nx">first_not_empty</span><span class="tk-p">,</span> <span class="tk-nx">remove_accents</span><span class="tk-p">};</span>
@@ -177,7 +175,6 @@ teaser(): Div separates the template...</pre></figure>
               <p>divide() splits a value into pieces and conquer() joins them; map() renames and computes fields.</p>
               <div class="pl-compare">
                 <figure class="pl-code"><figcaption>examples/divide.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
-<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span> <span class="tk-c1">// Functions 1.0.1 on PHP 8.4+: see the notes</span>
 <span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/../vendor/autoload.php&#39;</span><span class="tk-p">;</span>
 
 <span class="tk-k">use</span> <span class="tk-k">function</span> <span class="tk-nf">divengine\</span><span class="tk-p">{</span><span class="tk-nx">divide</span><span class="tk-p">,</span> <span class="tk-nx">conquer</span><span class="tk-p">,</span> <span class="tk-nx">map</span><span class="tk-p">};</span>
@@ -238,7 +235,7 @@ conquer of two objects: {"a":1,"b":2}
             <div class="pl-install-card" data-reveal>
               <h3>1. Require it</h3>
               <p>With Composer.</p>
-              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/functions:1.0.1</pre>
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/functions:1.1.0</pre>
             </div>
             <div class="pl-install-card" data-reveal>
               <h3>2. Run an example</h3>
@@ -247,9 +244,8 @@ conquer of two objects: {"a":1,"b":2}
             </div>
           </div>
           <p class="pl-install-note" data-reveal>
-            Functions 1.0.1 raises two deprecation notices on PHP 8.4 and
-            newer, which the examples hide on their first line. The examples,
-            with the commands to run them again with Functions 1.0.1, are in
+            The examples,
+            with the commands to run them again with Functions 1.1.0, are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/functions" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>
