@@ -4,26 +4,30 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "96b752c914bcefb95ea90afd4b804191",
+    "content-hash": "bf7437f9c946eae076b4d9b2f37db13c",
     "packages": [
         {
             "name": "divengine/orm",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/divengine/orm.git",
-                "reference": "8ddd960a0e8a7737ce08127508fb97079f011e00"
+                "reference": "6d196b3d29cdfaf06e174a3358b8fdd5e200d1bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/orm/zipball/8ddd960a0e8a7737ce08127508fb97079f011e00",
-                "reference": "8ddd960a0e8a7737ce08127508fb97079f011e00",
+                "url": "https://api.github.com/repos/divengine/orm/zipball/6d196b3d29cdfaf06e174a3358b8fdd5e200d1bc",
+                "reference": "6d196b3d29cdfaf06e174a3358b8fdd5e200d1bc",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "ext-pdo": "*",
-                "php": ">=7.1.0"
+                "php": ">=8.0.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "phpunit/phpunit": "^11.3"
             },
             "type": "library",
             "autoload": {
@@ -35,7 +39,7 @@
             "license": [
                 "GPL-3.0-or-later"
             ],
-            "description": "Div PHP Object Relational Mapping",
+            "description": "Divengine PHP Object Relational Mapping",
             "homepage": "https://divengine.com/orm",
             "keywords": [
                 "Active Record",
@@ -46,10 +50,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/orm/issues",
-                "source": "https://github.com/divengine/orm/tree/master"
+                "source": "https://github.com/divengine/orm/tree/v1.1.0"
             },
-            "time": "2019-09-19T04:04:54+00:00",
-            "published-time": "2019-09-19T04:06:04+00:00"
+            "time": "2027-01-01T11:59:27+00:00",
+            "published-time": "2027-01-01T11:59:45+00:00"
         }
     ],
     "packages-dev": [],
