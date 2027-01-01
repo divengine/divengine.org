@@ -27,9 +27,8 @@ the diff of `out/` before publishing.
 
 ## Notes
 
-- Every example hides deprecation notices on its first line: Functions 1.0.1 marks two
-  optional parameters as nullable the implicit way (`string()` and `cop()`), which PHP
-  8.4 deprecates. The package loads all its functions through Composer's `files`, so the
-  notices come with `vendor/autoload.php`.
+- Functions 1.0.1 marked two optional parameters as nullable the implicit way (`string()`
+  and `cop()`), which PHP 8.4 deprecates, so loading it raised two notices and the examples
+  hid them. 1.1.0 declares them nullable, and the examples no longer hide anything.
 - `int_or_default()` returns the default only for empty values; any other string goes
   through `intval()` (`'12abc'` gives 12).

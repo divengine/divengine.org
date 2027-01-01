@@ -1,5 +1,4 @@
 <?php
-error_reporting(E_ALL & ~E_DEPRECATED); // Functions 1.0.1 on PHP 8.4+: see the notes
 require __DIR__ . '/../vendor/autoload.php';
 
 use function divengine\cop;

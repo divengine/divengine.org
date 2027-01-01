@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e094d42517d13d0d6c557759faaf0b57",
+    "content-hash": "818c0bdab485923bd734106a10a855b4",
     "packages": [
         {
             "name": "divengine/functions",
-            "version": "1.0.1",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/divengine/functions.git",
-                "reference": "494165fbac064eb958324519b8c82bc237818269"
+                "reference": "136b5c94045a5f84ce90ff6b5120031e933021a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/divengine/functions/zipball/494165fbac064eb958324519b8c82bc237818269",
-                "reference": "494165fbac064eb958324519b8c82bc237818269",
+                "url": "https://api.github.com/repos/divengine/functions/zipball/136b5c94045a5f84ce90ff6b5120031e933021a4",
+                "reference": "136b5c94045a5f84ce90ff6b5120031e933021a4",
                 "shasum": ""
             },
             "require": {
@@ -49,7 +49,7 @@
                     "role": "Founder"
                 }
             ],
-            "description": "Div PHP Functions",
+            "description": "Divengine PHP Functions",
             "homepage": "https://divengine.org",
             "keywords": [
                 "functions",
@@ -59,10 +59,10 @@
             ],
             "support": {
                 "issues": "https://github.com/divengine/functions/issues",
-                "source": "https://github.com/divengine/functions/tree/v1.0.1"
+                "source": "https://github.com/divengine/functions/tree/v1.1.0"
             },
-            "time": "2024-08-06T03:39:31+00:00",
-            "published-time": "2024-08-06T03:41:27+00:00"
+            "time": "2026-12-31T23:29:39+00:00",
+            "published-time": "2026-12-31T23:30:03+00:00"
         }
     ],
     "packages-dev": [],

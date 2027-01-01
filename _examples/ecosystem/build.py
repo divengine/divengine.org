@@ -68,7 +68,7 @@ NODES = {
     "turbops": ("Turbops", "Infrastructure workspace", "early", "v0.0.8", "../turbops/", 110, 420,
                 "Early: a list of servers, each opened in a TurboFrame console over SSH, local consoles, a "
                 "health panel, saved commands and an audit record."),
-    "functions": ("Functions", "Utility functions", "released", "v1.0.1", "../functions/", 820, 400,
+    "functions": ("Functions", "Utility functions", "released", "v1.1.0", "../functions/", 820, 400,
                   "Requires only PHP. Div requires it; Matrix's main branch too, and Ways uses it in its tests."),
     "nodes": ("Nodes", "File-based database", "released", "v3.0.1", "../nodes/", 150, 560,
               "Requires only PHP. divide shows and edits its databases, shows its objects in the debugger and helps to write its calls."),
