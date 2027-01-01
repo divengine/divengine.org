@@ -1,9 +1,6 @@
 <?php
 // Shared by the examples: connects to PostgreSQL and makes the tables again.
-// ORM 1.0.0 needs PostgreSQL: it reads inserted rows back with RETURNING.
-// Before PHP 8.4 there is nothing to hide; from 8.4 on, ORM 1.0.0's optional
-// parameters raise deprecation notices.
-error_reporting(E_ALL & ~E_DEPRECATED);
+// ORM reads inserted rows back with RETURNING, which PostgreSQL has.
 require __DIR__ . '/vendor/autoload.php';
 
 $pdo = new PDO('pgsql:dbname=divengine_orm_examples');

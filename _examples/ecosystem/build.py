@@ -75,7 +75,7 @@ NODES = {
     "ways": ("Ways", "Routing and control", "active", "v2.6.1", "../ways/", 330, 560,
              "Requires only PHP (Functions only for its own tests). divide's documentation names it as a "
              "library a generator may use."),
-    "orm": ("ORM", "Object mapping", "released", "v1.0.0", "../orm/", 730, 560,
+    "orm": ("ORM", "Object mapping", "released", "v1.1.0", "../orm/", 730, 560,
             "Requires PHP with PDO."),
     "ajaxmap": ("AjaxMap", "PHP from JavaScript", "released", "v1.3.0", f"{GH}/ajaxmap", 910, 560,
                 "Version 1.3.0 evaluates what the browser sends (unserialize and eval on the server, eval "

@@ -67,7 +67,7 @@
       <main id="main">
         <section class="pl-hero pl-hero--short" aria-labelledby="title">
           <div data-reveal>
-            <p class="eyebrow">ORM 1.0.0 &middot; Library for PHP</p>
+            <p class="eyebrow">ORM 1.1.0 &middot; Library for PHP</p>
             <h1 id="title">Rows as PHP objects, <span class="hero-mark">mapped by classes</span></h1>
             <p class="lead">
               ORM maps a database to PHP classes through inheritance: one class
@@ -95,7 +95,7 @@
           <div class="pl-stage-head" data-reveal>
             <p class="eyebrow">Examples</p>
             <h2 id="examples-title">What sets it apart</h2>
-            <p>Each example is a complete script, run with ORM 1.0.0. The output is what it printed.</p>
+            <p>Each example is a complete script, run with ORM 1.1.0. The output is what it printed.</p>
           </div>
           <div class="pl-mechs">
             <div class="pl-mech" data-reveal>
@@ -245,7 +245,7 @@ First with a grace@ email: Person #3 Grace</pre></figure>
             <div class="pl-install-card" data-reveal>
               <h3>1. Require it</h3>
               <p>With Composer, then create the database the examples use.</p>
-              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/orm:1.0.0
+              <pre data-lang="bash">composer<span class="tk-w"> </span>require<span class="tk-w"> </span>divengine/orm:1.1.0
 createdb<span class="tk-w"> </span>divengine_orm_examples</pre>
               <p>Save one of the scripts above in an <span class="pl-kbd">examples</span> folder, next to <span class="pl-kbd">connect.php</span>, and run it:</p>
               <pre data-lang="bash">php<span class="tk-w"> </span>examples/records.php</pre>
@@ -255,10 +255,7 @@ createdb<span class="tk-w"> </span>divengine_orm_examples</pre>
               <p>Every example loads this file first. It connects to PostgreSQL and makes the table again, so each run starts empty.</p>
               <figure class="pl-code"><figcaption>connect.php</figcaption><pre data-lang="php"><span class="tk-o">&lt;?</span><span class="tk-nx">php</span>
 <span class="tk-c1">// Shared by the examples: connects to PostgreSQL and makes the tables again.</span>
-<span class="tk-c1">// ORM 1.0.0 needs PostgreSQL: it reads inserted rows back with RETURNING.</span>
-<span class="tk-c1">// Before PHP 8.4 there is nothing to hide; from 8.4 on, ORM 1.0.0&#39;s optional</span>
-<span class="tk-c1">// parameters raise deprecation notices.</span>
-<span class="tk-nb">error_reporting</span><span class="tk-p">(</span><span class="tk-k">E_ALL</span> <span class="tk-o">&amp;</span> <span class="tk-o">~</span><span class="tk-nx">E_DEPRECATED</span><span class="tk-p">);</span>
+<span class="tk-c1">// ORM reads inserted rows back with RETURNING, which PostgreSQL has.</span>
 <span class="tk-k">require</span> <span class="tk-no">__DIR__</span> <span class="tk-o">.</span> <span class="tk-s1">&#39;/vendor/autoload.php&#39;</span><span class="tk-p">;</span>
 
 <span class="tk-nv">$pdo</span> <span class="tk-o">=</span> <span class="tk-k">new</span> <span class="tk-nx">PDO</span><span class="tk-p">(</span><span class="tk-s1">&#39;pgsql:dbname=divengine_orm_examples&#39;</span><span class="tk-p">);</span>
@@ -278,8 +275,9 @@ createdb<span class="tk-w"> </span>divengine_orm_examples</pre>
             </div>
           </div>
           <p class="pl-install-note" data-reveal>
-            ORM 1.0.0 needs PostgreSQL. The examples, with the commands to
-            run them again with ORM 1.0.0, are in
+            ORM reads inserted rows back with <code>RETURNING</code>: the
+            examples use PostgreSQL, and ORM's own tests SQLite. The examples, with the commands to
+            run them again with ORM 1.1.0, are in
             <a href="https://github.com/divengine/divengine.org/tree/master/_examples/orm" target="_blank" rel="noopener">the site's repository</a>.
           </p>
           <div class="pl-links" data-reveal>

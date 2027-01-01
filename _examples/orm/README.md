@@ -11,7 +11,7 @@ It is a compact page: `_examples/compact.py` runs the examples and builds the pa
 ## Make the examples again
 
 Needs PHP 8.0 or newer, Composer, Python 3 and Pygments.
-Needs PostgreSQL too: ORM 1.0.0 reads inserted rows back with `RETURNING`. Create the
+Needs PostgreSQL too: ORM reads inserted rows back with `RETURNING`. Create the
 database once with `createdb divengine_orm_examples`; `connect.php` makes the table again
 on every run.
 
@@ -30,14 +30,9 @@ the diff of `out/` before publishing.
 
 ## Notes
 
-- `connect.php` hides deprecation notices: ORM 1.0.0 marks optional parameters as
-  nullable the implicit way, which PHP 8.4 deprecates.
 - `insert()` sends every property that is not `AUTOMATIC`, null ones included, so a column
   default applies only to a property marked `AUTOMATIC` (as `created` here).
-- Defects found in ORM 1.0.0, recorded and not fixed here:
-  - `save()` writes only the first changed public property: `updateDataFromObject()` stops
-    reading properties once one has changed (getters are still read). The example changes
-    one field.
-  - `processMetaQuery()` echoes the query and its time with `<br/>`, debugging left in.
-  - `strBool()` is declared `bool` but returns the strings `'true'` and `'false'`.
-  - The README needs PostgreSQL without saying so, and its `new PDO()` has no arguments.
+- Defects found here in ORM 1.0.0 and fixed in 1.1.0: `save()` wrote only the first
+  changed public property; `processMetaQuery()` echoed the query and its time; `strBool()`
+  was declared `bool`; loading it on PHP 8.4 raised deprecation notices (`connect.php` used
+  to hide them). ORM's README now connects to PostgreSQL with `orm::buildPDO()`.
